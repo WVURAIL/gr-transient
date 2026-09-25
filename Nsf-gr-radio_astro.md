@@ -1,4 +1,4 @@
-# gr-radio_astro
+# NSF radio astronomy software
 
 ##  This repository contains Radio Astronomy designs for observations of Neutral Hydrogen.   
 
@@ -20,7 +20,7 @@ NsfIntegrate30 - RTL-SDR compatible devices operating with 3.0 MHz bandwidth
 4. NsfIntegrate80 - SDRPlay RSP 1A at 8.0 MHz
 5. NsfIntegrate100 - AIRSPY at 10.0 MHz.
 
-The data analysis tools for gr-radio_astro usually run on different computers than the data acqusition.   The analysis software and documentation have moved to the repository:
+Research data analysis usually runs on different computers than data acquisition.   The analysis software and documentation have moved to the repository:
 
 http://github.com/glangsto/analyze
 
@@ -39,11 +39,11 @@ the NsfIntegrate30.grc (and NsfIntegrate30.py) observer interface in this reposi
 During the observations, the interface can show spectra in raw counts or calibrated in Kelvins, as is shown by the screen
 captures of the interface during observations.
 
-<a href="https://github.com/WVURAIL/gr-radio_astro/blob/main/docs/Pi10SmallMetalHorn-HotCold.png">
-<img src="https://github.com/WVURAIL/gr-radio_astro/blob/main/docs/Pi10SmallMetalHorn-HotCold.png" width=600 alt="GnuRadio Observer Interfaces showing Raw Spectra in counts." align="center"> 
+<a href="https://github.com/WVURAIL/radio-research-software/blob/main/docs/Pi10SmallMetalHorn-HotCold.png">
+<img src="https://github.com/WVURAIL/radio-research-software/blob/main/docs/Pi10SmallMetalHorn-HotCold.png" width=600 alt="GnuRadio Observer Interfaces showing Raw Spectra in counts." align="center">
 </a>
-<a href="https://github.com/WVURAIL/gr-radio_astro/blob/main/docs/Pi10SmallMetalHorn-Kelvins.png"> 
-<img src="https://github.com/WVURAIL/gr-radio_astro/blob/main/docs/Pi10SmallMetalHorn-Kelvins.png" width=600 alt="GnuRadio Observer Interfaces showing Spectra calibrated in Kelvins." align="Center">
+<a href="https://github.com/WVURAIL/radio-research-software/blob/main/docs/Pi10SmallMetalHorn-Kelvins.png">
+<img src="https://github.com/WVURAIL/radio-research-software/blob/main/docs/Pi10SmallMetalHorn-Kelvins.png" width=600 alt="GnuRadio Observer Interfaces showing Spectra calibrated in Kelvins." align="Center">
 </a>
 
 # Example Data
@@ -72,14 +72,14 @@ The hot and cold load observations are shown with the Raw plot command,"R"
 
 `R 20-05-29T170*`
 
-<a href="https://github.com/WVURAIL/gr-radio_astro/blob/main/docs/SmallHornHotCold.png"> <img src="https://github.com/WVURAIL/gr-radio_astro/blob/main/docs/SmallHornHotCold.png" width=600 
+<a href="https://github.com/WVURAIL/radio-research-software/blob/main/docs/SmallHornHotCold.png"> <img src="https://github.com/WVURAIL/radio-research-software/blob/main/docs/SmallHornHotCold.png" width=600
 alt="Raw spectra, with intensity in Counts versus Frequency on the x axis." align="center"></a>
 
 The calibrated in Temperatre, Kelvins, spectra are shown with the "T" command.
 
 `T 120. 20-05-29T170*`
 
-<a href="https://github.com/WVURAIL/gr-radio_astro/blob/main/docs/SmallHornTcal.png"> <img src="https://github.com/WVURAIL/gr-radio_astro/blob/main/docs/SmallHornTcal.png" width=600 
+<a href="https://github.com/WVURAIL/radio-research-software/blob/main/docs/SmallHornTcal.png"> <img src="https://github.com/WVURAIL/radio-research-software/blob/main/docs/SmallHornTcal.png" width=600
 alt="Calibrated spectra, showing the intensity in Kelvins versus velocity on the x axis." align="center"></a>
 
 Glen Langston --- National Science Foundation, May 29, 2020
