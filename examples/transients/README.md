@@ -13,8 +13,9 @@ Use Python 3, Jupyter, NumPy, SciPy, and Matplotlib.
 Start Jupyter in this directory. Outputs go to generated/; the original samples in data/ stay untouched.
 The notebooks simulate high-rate signals and can allocate large arrays. Inspect sample counts before executing them.
 
-The migration changed local paths and integer sample counts, and cleared old outputs.
-It did not validate the research algorithms or execute the full simulations.
+The [research archive](../../reference/experiments/README.md#pulse-notebooks) preserves five original notebook states with saved outputs and the earlier detection blocks.
+The examples here use portable paths and integer sample counts, with old outputs cleared.
+The migration did not validate the research algorithms or execute the full simulations.
 Dependencies remain unpinned; random seeds and the original environment were not recorded.
 Circular shifts, peak-selection heuristics, and noise estimates need review before scientific use.
 The maintained C++ dedispersion and detect blocks are separate implementations, not drop-in reproductions of these notebooks.
