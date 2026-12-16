@@ -1,0 +1,545 @@
+{
+  "files": [
+    {
+      "source": "gr-transient",
+      "branch": "main",
+      "revision": "1b1ba13bdcd4498a070205c89ad14d58d552eec7",
+      "original": ".ipynb_checkpoints/Pulsar SImulator_10MHz_PSRB0329+54_DMed-checkpoint.ipynb",
+      "location": "pulse-notebooks-2019.zip",
+      "size": 1222396,
+      "sha256": "567b8709604f6c57c0d9f66be24026b5a0729789c8d04ce56abff912ed30a106",
+      "member": "checkpoint-dispersion.ipynb",
+      "cells": 61,
+      "outputs": 33
+    },
+    {
+      "source": "gr-transient",
+      "branch": "main",
+      "revision": "1b1ba13bdcd4498a070205c89ad14d58d552eec7",
+      "original": "jupyter/.ipynb_checkpoints/Pulsar SImulator_10MHz_PSRB0329+54_correct dispersion_technique-checkpoint.ipynb",
+      "location": "pulse-notebooks-2019.zip",
+      "size": 4182741,
+      "sha256": "79f40fa88b3e4fdc9bd3b9fc42ab35d91a5035a300300fc07463bc36c2fab050",
+      "member": "checkpoint-search.ipynb",
+      "cells": 105,
+      "outputs": 47
+    },
+    {
+      "source": "gr-transient",
+      "branch": "main",
+      "revision": "1b1ba13bdcd4498a070205c89ad14d58d552eec7",
+      "original": "jupyter/.ipynb_checkpoints/Pulsar SImulator_10MHz_PSRB0329+54_second_noise_reduction_technique-checkpoint.ipynb",
+      "location": "pulse-notebooks-2019.zip",
+      "size": 3568540,
+      "sha256": "9b48503a18b251db9539eb549b9e5463f68ed2087f996266eb629e6a2b81edab",
+      "member": "checkpoint-background.ipynb",
+      "cells": 106,
+      "outputs": 51
+    },
+    {
+      "source": "gr-transient",
+      "branch": "main",
+      "revision": "1b1ba13bdcd4498a070205c89ad14d58d552eec7",
+      "original": "jupyter/Pulsar SImulator_10MHz_PSRB0329+54_final_before_optimization.ipynb",
+      "location": "pulse-notebooks-2019.zip",
+      "size": 1856320,
+      "sha256": "51ab2a5e6603ae3c66d434bdf4ac7d58126b77771f85cae3def0ea469fff0e8f",
+      "member": "simulation-original.ipynb",
+      "cells": 105,
+      "outputs": 49
+    },
+    {
+      "source": "gr-transient",
+      "branch": "main",
+      "revision": "1b1ba13bdcd4498a070205c89ad14d58d552eec7",
+      "original": "jupyter/Pulsar SImulator_10MHz_PSRB0329+54_second_noise_reduction_technique.ipynb",
+      "location": "pulse-notebooks-2019.zip",
+      "size": 689111,
+      "sha256": "38d404e90866ed845eaf6373bc463af2a7f294793c2118d57d9cc1e931562fe9",
+      "member": "background-original.ipynb",
+      "cells": 105,
+      "outputs": 57
+    },
+    {
+      "source": "gr-transient",
+      "branch": "main",
+      "revision": "1b1ba13bdcd4498a070205c89ad14d58d552eec7",
+      "original": "gr_oot_modules/gr-dedispersion_oot/grc/dedispersion_oot_Kelvin_to_Janskey.xml",
+      "location": "pulse-blocks-2019.zip",
+      "size": 1157,
+      "sha256": "d43d793f87c915ed46ef535ebd5dcc635802f0fe01003d9b84f69bcb97aa05b0",
+      "member": "gr-transient/gr_oot_modules/gr-dedispersion_oot/grc/dedispersion_oot_Kelvin_to_Janskey.xml"
+    },
+    {
+      "source": "gr-transient",
+      "branch": "main",
+      "revision": "1b1ba13bdcd4498a070205c89ad14d58d552eec7",
+      "original": "gr_oot_modules/gr-dedispersion_oot/grc/dedispersion_oot_Pulse_Detection.xml",
+      "location": "pulse-blocks-2019.zip",
+      "size": 1505,
+      "sha256": "6297f9ff4f98c3d86fabe45c253869860be151e7e6416d52e023fe70c1e13d82",
+      "member": "gr-transient/gr_oot_modules/gr-dedispersion_oot/grc/dedispersion_oot_Pulse_Detection.xml"
+    },
+    {
+      "source": "gr-transient",
+      "branch": "main",
+      "revision": "1b1ba13bdcd4498a070205c89ad14d58d552eec7",
+      "original": "gr_oot_modules/gr-dedispersion_oot/grc/dedispersion_oot_dedisperse_roll.xml",
+      "location": "pulse-blocks-2019.zip",
+      "size": 1643,
+      "sha256": "15fbedb2d71095daa7af521e042d52d88a3ea8fadf1b21c2af99ac5583a4184d",
+      "member": "gr-transient/gr_oot_modules/gr-dedispersion_oot/grc/dedispersion_oot_dedisperse_roll.xml"
+    },
+    {
+      "source": "gr-transient",
+      "branch": "main",
+      "revision": "1b1ba13bdcd4498a070205c89ad14d58d552eec7",
+      "original": "gr_oot_modules/gr-dedispersion_oot/python/Kelvin_to_Janskey.py",
+      "location": "pulse-blocks-2019.zip",
+      "size": 1378,
+      "sha256": "ec3903f96fdd377f348889c02865a01b8b3e32b7ed41a19c543fc32ddb6483b2",
+      "member": "gr-transient/gr_oot_modules/gr-dedispersion_oot/python/Kelvin_to_Janskey.py"
+    },
+    {
+      "source": "gr-transient",
+      "branch": "main",
+      "revision": "1b1ba13bdcd4498a070205c89ad14d58d552eec7",
+      "original": "gr_oot_modules/gr-dedispersion_oot/python/Pulse_Detection.py",
+      "location": "pulse-blocks-2019.zip",
+      "size": 5649,
+      "sha256": "9fcb5f5155602bb1b04c1c93fda1464d5d1d169fb8eb0c6a9aedb07fe0dc2e0a",
+      "member": "gr-transient/gr_oot_modules/gr-dedispersion_oot/python/Pulse_Detection.py"
+    },
+    {
+      "source": "gr-transient",
+      "branch": "main",
+      "revision": "1b1ba13bdcd4498a070205c89ad14d58d552eec7",
+      "original": "gr_oot_modules/gr-dedispersion_oot/python/dedisperse_roll.py",
+      "location": "pulse-blocks-2019.zip",
+      "size": 5062,
+      "sha256": "337be589c36d71729656a75c5391f0503083014fe336539f1b34984b453176f5",
+      "member": "gr-transient/gr_oot_modules/gr-dedispersion_oot/python/dedisperse_roll.py"
+    },
+    {
+      "source": "gr-transient",
+      "branch": "main",
+      "revision": "1b1ba13bdcd4498a070205c89ad14d58d552eec7",
+      "original": "gr_testbenches/top_block.py",
+      "location": "pulse-blocks-2019.zip",
+      "size": 25297,
+      "sha256": "e0aa08d5bf3b7c8ece5375edc02d7720734efa15c9e9a56b43d3fe357bd4b0e2",
+      "member": "gr-transient/gr_testbenches/top_block.py"
+    },
+    {
+      "source": "gr-transient",
+      "branch": "main",
+      "revision": "1b1ba13bdcd4498a070205c89ad14d58d552eec7",
+      "original": "gr_oot_modules/gr-howto/grc/howto_Jans_to_Joule.xml",
+      "location": "pulse-blocks-2019.zip",
+      "size": 1085,
+      "sha256": "8391d3942566ac8efcbd17131b8f135ad13db6a120c5b3893c3d587cf91b60ae",
+      "member": "gr-transient/gr_oot_modules/gr-howto/grc/howto_Jans_to_Joule.xml"
+    },
+    {
+      "source": "gr-transient",
+      "branch": "main",
+      "revision": "1b1ba13bdcd4498a070205c89ad14d58d552eec7",
+      "original": "gr_oot_modules/gr-howto/grc/howto_square_ff.xml",
+      "location": "pulse-blocks-2019.zip",
+      "size": 668,
+      "sha256": "b257811e3ce3ca89e548b82e026f6c7cb88fd9db0946437c7f7ce36b25f0122d",
+      "member": "gr-transient/gr_oot_modules/gr-howto/grc/howto_square_ff.xml"
+    },
+    {
+      "source": "gr-transient",
+      "branch": "main",
+      "revision": "1b1ba13bdcd4498a070205c89ad14d58d552eec7",
+      "original": "gr_oot_modules/gr-howto/python/Jans_to_Joule.py",
+      "location": "pulse-blocks-2019.zip",
+      "size": 1426,
+      "sha256": "23d4bf59ca0fbd76236724aa36d04e0f0493ae6495748395ae96786941a2b33d",
+      "member": "gr-transient/gr_oot_modules/gr-howto/python/Jans_to_Joule.py"
+    },
+    {
+      "source": "gr-transient",
+      "branch": "main",
+      "revision": "1b1ba13bdcd4498a070205c89ad14d58d552eec7",
+      "original": "gr_oot_modules/gr-howto/python/qa_Jans_to_Joule.py",
+      "location": "pulse-blocks-2019.zip",
+      "size": 1575,
+      "sha256": "ec076764553dda158c02581ed646d4c5b761040d04ba1cf21dc3a12ec8e099a0",
+      "member": "gr-transient/gr_oot_modules/gr-howto/python/qa_Jans_to_Joule.py"
+    },
+    {
+      "source": "gr-transient",
+      "branch": "main",
+      "revision": "1b1ba13bdcd4498a070205c89ad14d58d552eec7",
+      "original": "gr_oot_modules/gr-howto/python/qa_square_ff.py",
+      "location": "pulse-blocks-2019.zip",
+      "size": 1556,
+      "sha256": "181e11bcd2f1d39db6d550f6e96f3b207e719e6a8f73b16fada8f4ee73e0a045",
+      "member": "gr-transient/gr_oot_modules/gr-howto/python/qa_square_ff.py"
+    },
+    {
+      "source": "gr-transient",
+      "branch": "main",
+      "revision": "1b1ba13bdcd4498a070205c89ad14d58d552eec7",
+      "original": "gr_oot_modules/gr-howto/python/square_ff.py",
+      "location": "pulse-blocks-2019.zip",
+      "size": 1326,
+      "sha256": "c82eec89bee738050fbf33fb44f675c6c0aaf40058b0a26280f8bbf54c0e8feb",
+      "member": "gr-transient/gr_oot_modules/gr-howto/python/square_ff.py"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "dedisperse",
+      "revision": "887e94dfb34783a065bb6b9febfe14650ca4b065",
+      "original": "python/Period_Pulse_detection.py",
+      "location": "pulse-blocks-2019.zip",
+      "size": 10784,
+      "sha256": "fe86b5b6bc70a395d89c1be3165e51c9e242e1a25b9421f372a2608d30711309",
+      "member": "gr-radio_astro/python/Period_Pulse_detection.py"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "dedisperse",
+      "revision": "887e94dfb34783a065bb6b9febfe14650ca4b065",
+      "original": "grc/radio_astro_Period_Pulse_detection.xml",
+      "location": "pulse-blocks-2019.zip",
+      "size": 1713,
+      "sha256": "355bf7a95f6d21e71780dc863911da3634169f4104155b2e93e5bacce05fd331",
+      "member": "gr-radio_astro/grc/radio_astro_Period_Pulse_detection.xml"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "dedisperse",
+      "revision": "887e94dfb34783a065bb6b9febfe14650ca4b065",
+      "original": "python/Pulse_detection.py",
+      "location": "pulse-blocks-2019.zip",
+      "size": 6599,
+      "sha256": "e0e9dce7b85d5797c96a3fdba04100d68313f2d4bab0ed18cbb35956243d5831",
+      "member": "gr-radio_astro/python/Pulse_detection.py"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "dedisperse",
+      "revision": "887e94dfb34783a065bb6b9febfe14650ca4b065",
+      "original": "grc/radio_astro_Pulse_detection.xml",
+      "location": "pulse-blocks-2019.zip",
+      "size": 1484,
+      "sha256": "40e773d48ed1ff0b48aa1fd10e9f1a6d9cf45a82390866291f80181162d38d2a",
+      "member": "gr-radio_astro/grc/radio_astro_Pulse_detection.xml"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "legacy-2021",
+      "revision": "5304ee189cfb31255bb78e1eb3d3a7af343aa524",
+      "original": "events/21-02-01T150541_807.eve",
+      "location": "records/21-02-01T150541_807.eve",
+      "size": 64691,
+      "sha256": "b4d4a8776429a28dc232749555b85a68bb7e8c7dbdafc92664567d74784d66c6"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "legacy-2021",
+      "revision": "5304ee189cfb31255bb78e1eb3d3a7af343aa524",
+      "original": "eventlog/Event-21-02-01.log",
+      "location": "records/Event-21-02-01.log",
+      "size": 1953,
+      "sha256": "8f61bd2be49797a24173cca8d04b081e06afdb7285749e3c72167e3d4715fb87"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "legacy-2021",
+      "revision": "5304ee189cfb31255bb78e1eb3d3a7af343aa524",
+      "original": "examples/Cold.ast",
+      "location": "records/Cold.ast",
+      "size": 52158,
+      "sha256": "bcd67234cf1eb2b72751bbeb96942d347a80ace5a7d82730656305a91320297f"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "legacy-2021",
+      "revision": "5304ee189cfb31255bb78e1eb3d3a7af343aa524",
+      "original": "examples/Hot.hot",
+      "location": "records/Hot.hot",
+      "size": 54143,
+      "sha256": "e6d39cf65297126626e1156a58e1ba7752e0990a912917f71ce0f3c8d0d02c44"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "gr310",
+      "revision": "320aed944146ecb7bcaf82fccdd781ec869794b8",
+      "original": "examples/nsf/NsfIntegrate60.grc",
+      "location": "receiver-experiments.zip",
+      "size": 30212,
+      "sha256": "6d08020aa28454d51d27a18b47addff3b621ee9ee6130244cbf08cf3903672a2",
+      "member": "gr310/examples/nsf/NsfIntegrate60.grc"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "gr310",
+      "revision": "320aed944146ecb7bcaf82fccdd781ec869794b8",
+      "original": "examples/nsf/NsfIntegrate60.py",
+      "location": "receiver-experiments.zip",
+      "size": 52085,
+      "sha256": "2c2a58eadf0acc54094027fdf44a129e6ab61540018c5335f4eb2ba1103fdf0e",
+      "member": "gr310/examples/nsf/NsfIntegrate60.py"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "gr310",
+      "revision": "320aed944146ecb7bcaf82fccdd781ec869794b8",
+      "original": "examples/nsf/NsfMap60.grc",
+      "location": "receiver-experiments.zip",
+      "size": 31742,
+      "sha256": "01273391b742941ad643962f22a742780084cd638be2fcf7d85cc6f3da76c485",
+      "member": "gr310/examples/nsf/NsfMap60.grc"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "gr310",
+      "revision": "320aed944146ecb7bcaf82fccdd781ec869794b8",
+      "original": "examples/nsf/NsfMap60.py",
+      "location": "receiver-experiments.zip",
+      "size": 52982,
+      "sha256": "ee8457a6fde3014b7f55ac17393a0e7f156b964e9d3e1dcc4a5b148e47966ed6",
+      "member": "gr310/examples/nsf/NsfMap60.py"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "gr310",
+      "revision": "320aed944146ecb7bcaf82fccdd781ec869794b8",
+      "original": "examples/nsf/map60.conf",
+      "location": "receiver-experiments.zip",
+      "size": 316,
+      "sha256": "88b245cd7c86787b4c0631605ea777c9fc7c3d55bb33a65d2a0f8c9fcbd8e9b4",
+      "member": "gr310/examples/nsf/map60.conf"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "gr310",
+      "revision": "320aed944146ecb7bcaf82fccdd781ec869794b8",
+      "original": "examples/nsf/map60.not",
+      "location": "receiver-experiments.zip",
+      "size": 48599,
+      "sha256": "cb8dcfaf0e933f726ccfdd53a1416155491fa6290b83ecb9df9d644a4fa1d61c",
+      "member": "gr310/examples/nsf/map60.not"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "gr310",
+      "revision": "320aed944146ecb7bcaf82fccdd781ec869794b8",
+      "original": "examples/nsf/Integrate60.conf",
+      "location": "receiver-experiments.zip",
+      "size": 313,
+      "sha256": "8825898b62d3aa1c1fa2dcc3d710438b4da0c818f422c9a3c0fc5055700be304",
+      "member": "gr310/examples/nsf/Integrate60.conf"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "gr310",
+      "revision": "320aed944146ecb7bcaf82fccdd781ec869794b8",
+      "original": "examples/nsf/Integrate60.not",
+      "location": "receiver-experiments.zip",
+      "size": 48588,
+      "sha256": "2aa465ece5f2674c276968a72240466663c54620a1e629b096c16f4c439c0e89",
+      "member": "gr310/examples/nsf/Integrate60.not"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "gr310",
+      "revision": "320aed944146ecb7bcaf82fccdd781ec869794b8",
+      "original": "examples/nsf/Integrate60Event.not",
+      "location": "receiver-experiments.zip",
+      "size": 33239,
+      "sha256": "498c08552bc2a1e907496c2f484fed69a0cb9008b8bbfe9fd34a3092a54621ff",
+      "member": "gr310/examples/nsf/Integrate60Event.not"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "gr310",
+      "revision": "320aed944146ecb7bcaf82fccdd781ec869794b8",
+      "original": "lib/vsum_python.cc",
+      "location": "receiver-experiments.zip",
+      "size": 1784,
+      "sha256": "541cd4c8eb52d368c2ff3b014b6e85759966155afaede5bce2d723f3c093ce96",
+      "member": "gr310/lib/vsum_python.cc"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "gr310",
+      "revision": "320aed944146ecb7bcaf82fccdd781ec869794b8",
+      "original": "grc/radio_astro_vselect.block.yml",
+      "location": "receiver-experiments.zip",
+      "size": 1565,
+      "sha256": "97001486c6afd4f929c39099afdf06cdfd38d48ac8a44b95936491c59ee4a357",
+      "member": "gr310/grc/radio_astro_vselect.block.yml"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "gr310",
+      "revision": "320aed944146ecb7bcaf82fccdd781ec869794b8",
+      "original": "include/gnuradio/radio_astro/vselect.h",
+      "location": "receiver-experiments.zip",
+      "size": 2355,
+      "sha256": "17a00f5cf34e5c7acbcfa787b37cedbf92126dfe5444b4aafc87aebaff0e0ad8",
+      "member": "gr310/include/gnuradio/radio_astro/vselect.h"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "gr310",
+      "revision": "320aed944146ecb7bcaf82fccdd781ec869794b8",
+      "original": "lib/vselect_impl.cc",
+      "location": "receiver-experiments.zip",
+      "size": 5035,
+      "sha256": "b5b7af69b8a66f393d91ced158c2d99748d0bb4d4c9f1216b01c7ffb14d02c0b",
+      "member": "gr310/lib/vselect_impl.cc"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "gr310",
+      "revision": "320aed944146ecb7bcaf82fccdd781ec869794b8",
+      "original": "lib/vselect_impl.h",
+      "location": "receiver-experiments.zip",
+      "size": 2098,
+      "sha256": "029549ad606e39b40e9d9b4d1ecf71d768e0d3c07a5cc47117eb1c83cd1c8514",
+      "member": "gr310/lib/vselect_impl.h"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "gr310",
+      "revision": "320aed944146ecb7bcaf82fccdd781ec869794b8",
+      "original": "grc/radio_astro_vsum.block.yml",
+      "location": "receiver-experiments.zip",
+      "size": 1500,
+      "sha256": "3de88d2eb56733efad75fa935fa10af3794ae8b768a3c1e39a24a4d0c2940697",
+      "member": "gr310/grc/radio_astro_vsum.block.yml"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "gr310",
+      "revision": "320aed944146ecb7bcaf82fccdd781ec869794b8",
+      "original": "include/gnuradio/radio_astro/vsum.h",
+      "location": "receiver-experiments.zip",
+      "size": 2176,
+      "sha256": "ad3b4499393a902f396322780108e7b9788db9054f58d3b9e12aa2e1e5c5b6ea",
+      "member": "gr310/include/gnuradio/radio_astro/vsum.h"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "gr310",
+      "revision": "320aed944146ecb7bcaf82fccdd781ec869794b8",
+      "original": "lib/vsum_impl.cc",
+      "location": "receiver-experiments.zip",
+      "size": 5172,
+      "sha256": "8d91477dcf124eb529fde1814071c375ec2c2d4ed573f2571c55be35301a68a3",
+      "member": "gr310/lib/vsum_impl.cc"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "gr310",
+      "revision": "320aed944146ecb7bcaf82fccdd781ec869794b8",
+      "original": "lib/vsum_impl.h",
+      "location": "receiver-experiments.zip",
+      "size": 2100,
+      "sha256": "7e6f808885b7f08964120731c0102bb64825dc3ea4b2d543ac5ae77fcd0c2f99",
+      "member": "gr310/lib/vsum_impl.h"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "legacy-2021",
+      "revision": "5304ee189cfb31255bb78e1eb3d3a7af343aa524",
+      "original": "grc/radio_astro_vmedian3.xml",
+      "location": "receiver-experiments.zip",
+      "size": 1250,
+      "sha256": "73178f928f178f80acbbd65940ed200a4cc64c8722b6e6f34abfd1efb4f37bf5",
+      "member": "legacy-2021/grc/radio_astro_vmedian3.xml"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "legacy-2021",
+      "revision": "5304ee189cfb31255bb78e1eb3d3a7af343aa524",
+      "original": "include/radio_astro/vmedian3.h",
+      "location": "receiver-experiments.zip",
+      "size": 2012,
+      "sha256": "26404703ed6d135f2d5783ad9c674b4ff32accbd35b5f0ba063b6d72370d4eaf",
+      "member": "legacy-2021/include/radio_astro/vmedian3.h"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "legacy-2021",
+      "revision": "5304ee189cfb31255bb78e1eb3d3a7af343aa524",
+      "original": "lib/vmedian3_impl.cc",
+      "location": "receiver-experiments.zip",
+      "size": 4718,
+      "sha256": "b993b8ee3e2240ec4e3da437b6689bcdf3ebae6a53aeb648f5a3c14eac7420b2",
+      "member": "legacy-2021/lib/vmedian3_impl.cc"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "legacy-2021",
+      "revision": "5304ee189cfb31255bb78e1eb3d3a7af343aa524",
+      "original": "lib/vmedian3_impl.h",
+      "location": "receiver-experiments.zip",
+      "size": 2104,
+      "sha256": "d146ef392f1973153e6b37f3eeabc2642a6b094e3e40b574278b1e45ed907e77",
+      "member": "legacy-2021/lib/vmedian3_impl.h"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "gr310-old",
+      "revision": "6c21972a86cf727a139d3d9d1469159247b73d8a",
+      "original": "python/ra_vmedian.py",
+      "location": "receiver-experiments.zip",
+      "size": 4903,
+      "sha256": "1b282179fbff09b9f1f228cbd486a584b4eff0356937966e3b409f3393a17937",
+      "member": "gr310-old/python/ra_vmedian.py"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "systemp_calibration",
+      "revision": "937617c50adf1e4715e8afd4f4a65afb796e22d6",
+      "original": "examples/spectrometer_w_cal.grc",
+      "location": "receiver-experiments.zip",
+      "size": 90746,
+      "sha256": "97400eac5268d06f73ca325c2da03eaa309bc4b68b5bef32336d3640fc50ce1f",
+      "member": "systemp_calibration/examples/spectrometer_w_cal.grc"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "systemp_calibration",
+      "revision": "937617c50adf1e4715e8afd4f4a65afb796e22d6",
+      "original": "grc/radio_astro_dedispersion.xml",
+      "location": "receiver-experiments.zip",
+      "size": 1531,
+      "sha256": "37d497b9b35382294683eb9d7d9da9aeaa6f99fa434232d777d4c7530f9c917e",
+      "member": "systemp_calibration/grc/radio_astro_dedispersion.xml"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "systemp_calibration",
+      "revision": "937617c50adf1e4715e8afd4f4a65afb796e22d6",
+      "original": "python/dedisperse.py",
+      "location": "receiver-experiments.zip",
+      "size": 3759,
+      "sha256": "34d7d8c01fcfc7b3f0f24335411e93f39c0946d12e6999489d14280ba9e664e1",
+      "member": "systemp_calibration/python/dedisperse.py"
+    },
+    {
+      "source": "gr-radio_astro",
+      "branch": "systemp_calibration",
+      "revision": "937617c50adf1e4715e8afd4f4a65afb796e22d6",
+      "original": "python/systemp_calibration.py",
+      "location": "receiver-experiments.zip",
+      "size": 6189,
+      "sha256": "bb4578c270ea7a4b66afa9e8934842f4b0383efbcf0b8fee66f6adfccb6e7baf",
+      "member": "systemp_calibration/python/systemp_calibration.py"
+    }
+  ],
+  "archives": {
+    "pulse-blocks-2019.zip": "f4326430e418b2edf06815ac4054944b61504399657857f8ca24e48ef68fc112",
+    "pulse-notebooks-2019.zip": "7d69d8737701f410e125eafbd375865c74a603d370f7a31019281f8aed6c00c3",
+    "receiver-experiments.zip": "629de4b657cf9bda2048ddf03c020f73ce2313df3d2d9ef3f4b97003a413531c"
+  }
+}

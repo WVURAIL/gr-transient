@@ -58,7 +58,7 @@ Keep the old repository name unused so GitHub's repository redirect continues wo
 | [scripts](scripts/) | Repository catalog and naming checks |
 | [data](data/) | Timestamped telescope spectra |
 | [docs](docs/) | Research notes, figures, migration guidance, and history |
-| [reference](reference/) | Older timing configuration and uninstalled Python utilities |
+| [reference](reference/) | Historical observations, research code, timing configuration and uninstalled Python utilities |
 
 Start with the [NSF application catalog](applications/nsf/README.md) or the [example catalog](examples/README.md).
 Some historical flowgraphs require retired blocks or an older GNU Radio environment.
@@ -67,6 +67,10 @@ Their catalogs distinguish these references from the tested library.
 See [organization and naming](docs/organization.md) for conventions and the old-to-new file map.
 
 ## History
+
+The [research archive](reference/experiments/README.md) connects a 2021 I/Q capture to its event log.
+It also includes original calibration spectra, saved pulsar notebooks and earlier GNU Radio block designs.
+Each source file has a recorded revision and SHA-256 checksum.
 
 Earlier import records and branch notes remain available in Git history.
 Old tags preserve earlier environments, including the GNU Radio 3.8 releases.
