@@ -6,6 +6,9 @@
 - [Imported bench procedure](transients/bench-notes.md)
 - [Imported plot descriptions](transients/plot-notes.md)
 - [Buckhannon RFI field test, 2018](rfi/buckhannon-field-test-2018/README.md)
+- [Telescope beams memo, 2018](interferometry/telescope-beams-2018/README.md)
+- [Interferometry and correlators memo, 2018](interferometry/interferometry-and-correlators-2018/README.md)
+- [Interferometry notebook](interferometry/interferometry-notebook/README.md)
 - [Classroom block migration](dspira-block-move.md)
 - [Repository organization](organization.md)
 
