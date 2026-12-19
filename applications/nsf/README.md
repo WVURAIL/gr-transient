@@ -86,7 +86,7 @@ Run any ported version from the same shared `configuration` directory.
 
 ## Background
 
-- [Observing notes](https://github.com/WVURAIL/radio-research-software/wiki/Nsf-gr-radio_astro)
+- [Observing notes](https://github.com/WVURAIL/gr-radio_astro/wiki/Nsf-gr-radio_astro)
 - [NSF instrument figures](../../docs/images/nsf/)
 - [LightWork memos](https://rail.wvu.edu/lightwork/)
 - [Former filenames](../../docs/file-map.json)
