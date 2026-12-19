@@ -10,3 +10,9 @@ and its plots in docs/images/rfi/buckhannon-field-test-2018 retain their source
 attributions and notices. See that record's README.md for the template license
 and original licensing status. Their inclusion does not apply the software's
 GPL license to these historical documents.
+
+The historical memos and notebook in docs/interferometry, imported from the same
+memo series, likewise retain their source attributions and notices. See each
+record's README.md for the template license, the GPL-2.0 course material in the
+notebook, and original licensing status. Their inclusion does not apply the
+software's GPL license to these historical documents.
