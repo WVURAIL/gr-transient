@@ -18,7 +18,7 @@ The report describes that experiment, not current instrument performance or a DS
 
 ## Sources and attribution
 
-Imported from [WVURAIL/memos at `8da9c9a`](https://github.com/WVURAIL/memos/tree/8da9c9a522b3934222913d00c295ffaf49cda47d/2018_05_18).
+Imported from directory `2018_05_18` of the former WVURAIL/memos repository at commit `8da9c9a`; that repository is no longer online.
 The PDF and both plot files retain their original bytes.
 The LaTeX changes only update the renamed style package and plot paths.
 The style changes only update its package name.
