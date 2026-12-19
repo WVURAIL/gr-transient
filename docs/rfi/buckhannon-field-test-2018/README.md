@@ -23,6 +23,7 @@ The PDF and both plot files retain their original bytes.
 The LaTeX changes only update the renamed style package and plot paths.
 The style changes only update its package name.
 Source text, author credits, component values, and plotted measurements are otherwise unchanged.
+The same series' [telescope beams](../../interferometry/telescope-beams-2018/README.md) and [interferometry and correlators](../../interferometry/interferometry-and-correlators-2018/README.md) memos build with this directory's style file, and the [interferometry notebook](../../interferometry/interferometry-notebook/README.md) came from the same repository.
 
 Run any LaTeX build from this directory so the relative image paths resolve.
 The historical source uses CircuitikZ, PSTricks, and other packages listed in the style file.
