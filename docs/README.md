@@ -1,5 +1,6 @@
 # Research documentation
 
+- [gr-transient pipeline, 2019](transients/gr-transient.md)
 - [Transient simulation notes](transients/simulation-notes.md)
 - [Transient processing pipeline and plots](transients/pipeline.md)
 - [Bench comparisons](transients/bench.md)
