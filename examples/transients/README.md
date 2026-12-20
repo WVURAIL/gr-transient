@@ -15,7 +15,7 @@ The notebooks simulate high-rate signals and can allocate large arrays. Inspect 
 
 The [research archive](../../reference/experiments/README.md#pulse-notebooks) preserves five original notebook states with saved outputs and the earlier detection blocks.
 The examples here use portable paths and integer sample counts, with old outputs cleared.
-The research algorithms have not been validated, and the full simulations have not been run.
+These files were moved here without validating the research algorithms or running the full simulations.
 Dependencies remain unpinned; random seeds and the original environment were not recorded.
 Circular shifts, peak-selection heuristics, and noise estimates need review before scientific use.
 The maintained C++ dedispersion and detect blocks are separate implementations. They do not reproduce these notebooks.
@@ -55,7 +55,7 @@ The [file map](../../docs/file-map.json) connects those paths to the current fil
 
 The original notes describe the older experiment and may reference its former paths.
 The full detection flowgraph uses retired GNU Radio 3.7 blocks and absolute file paths.
-It is kept as a design reference and has not been ported or run.
+It is kept as a design reference and has not been ported or tested.
 Use the current library for supported blocks. Do not install the retired OOT scaffolding alongside it.
 
 Original credits and notices are retained in CONTRIBUTORS.md and SOURCE-NOTICE.txt.

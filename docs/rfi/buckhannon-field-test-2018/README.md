@@ -18,7 +18,7 @@ The report covers that experiment only. It does not describe current instrument 
 
 ## Sources and attribution
 
-Imported from directory `2018_05_18` of the former WVURAIL/memos repository at commit `8da9c9a`; that repository has been deleted.
+Imported from directory `2018_05_18` of the former WVURAIL/memos repository at commit `8da9c9a`; that repository is no longer on GitHub.
 The PDF and both plot files retain their original bytes.
 The LaTeX changes only update the renamed style package and plot paths.
 The style changes only update its package name.

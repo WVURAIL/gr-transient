@@ -18,7 +18,7 @@ Start Jupyter in this directory so the notebook finds `vla_a.txt`.
 
 ## Sources and attribution
 
-Imported from directory `Jupyter` of the former WVURAIL/memos repository, from the copy kept in the lab's file library; that repository has been deleted.
+Imported from directory `Jupyter` of the former WVURAIL/memos repository, from the copy kept in the lab's file library; that repository is no longer on GitHub.
 The notebook, renamed from `Interferometry.ipynb`, and `vla_a.txt` retain their original bytes.
 The directory also held a Jupyter autosave of the notebook with the same cells and fewer saved outputs; it was not imported.
 
