@@ -16,3 +16,9 @@ memo series, likewise retain their source attributions and notices. See each
 record's README.md for the template license, the GPL-2.0 course material in the
 notebook, and original licensing status. Their inclusion does not apply the
 software's GPL license to these historical documents.
+
+The early transient notebooks in docs/transients/early-notebooks-2019 and their
+plots in docs/images/transients/early-notebooks-2019, imported from
+gr-transient, likewise retain their source attributions. See that record's
+README.md and examples/transients/SOURCE-NOTICE.txt. Their inclusion does not
+apply the software's GPL license to these historical documents.

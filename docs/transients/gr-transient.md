@@ -47,8 +47,9 @@ The [bench comparisons](bench.md) and [plot descriptions](plot-notes.md) show th
 
 | gr-transient folder | Location in this repository |
 | --- | --- |
-| `jupyter/` notebooks | [Transient examples](../../examples/transients/README.md): three notebooks with portable paths. Five saved notebook states with outputs are in the [pulse notebooks archive](../../reference/experiments/README.md#pulse-notebooks). |
+| `jupyter/` notebooks | [Transient examples](../../examples/transients/README.md): three notebooks with portable paths. Five saved notebook states with outputs are in the [pulse notebooks archive](../../reference/experiments/README.md#pulse-notebooks). Four June notebooks, with their original bytes, are in [early transient notebooks](early-notebooks-2019/README.md). |
 | `jupyter/` data files | [data/pulse-simulation-2019](../../examples/transients/data/pulse-simulation-2019/), original bytes under shorter names |
+| `jupyter/` plots | Two PDFs and two PNGs in [images/transients/early-notebooks-2019](../images/transients/early-notebooks-2019/), described in [early transient notebooks](early-notebooks-2019/README.md) |
 | `jupyter/README.md` | [Simulation notes](simulation-notes.md) |
 | `documentation/` | [Plot descriptions](plot-notes.md), with figures in [images/transients/simulations](../images/transients/simulations/) |
 | `gr_testbenches/` | [Historical transient benches](../../examples/transients/bench/README.md), the [bench procedure](bench-notes.md) and figures in [images/transients/bench](../images/transients/bench/) |
@@ -60,7 +61,7 @@ The library's own [dedispersion](../../lib/dedispersion_impl.cc) and [detect](..
 They do not reproduce the 2019 blocks or notebooks.
 The notebooks and blocks have not been validated; read the [example guide](../../examples/transients/README.md) before using them.
 
-The OOT module build files, generated Doxygen pages, the rest of the gr-howto template, three early notebooks and four rendered plots in `jupyter/` were not copied.
+The OOT module build files, generated Doxygen pages and the rest of the gr-howto template were not copied.
 They remain in the [original repository](https://github.com/WVURAIL/gr-transient/tree/1b1ba13bdcd4498a070205c89ad14d58d552eec7).
 
 ## Credits
