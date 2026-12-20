@@ -14,11 +14,11 @@ It contains plotted measurements; the original raw measurement files were not in
 The document labels the experiment **March 29, 2018**.
 Its original directory was `2018_05_18`, and the PDF header says May 25, 2018.
 These dates are retained as recorded; they are not treated as interchangeable.
-The report describes that experiment, not current instrument performance or a DSPIRA classroom procedure.
+The report covers that experiment only. It does not describe current instrument performance or a DSPIRA classroom procedure.
 
 ## Sources and attribution
 
-Imported from directory `2018_05_18` of the former WVURAIL/memos repository at commit `8da9c9a`; that repository is no longer online.
+Imported from directory `2018_05_18` of the former WVURAIL/memos repository at commit `8da9c9a`; that repository has been deleted.
 The PDF and both plot files retain their original bytes.
 The LaTeX changes only update the renamed style package and plot paths.
 The style changes only update its package name.

@@ -14,8 +14,8 @@
 The NSF settings retain their existing observation names.
 Applications read those settings, calibration samples, and the stylesheet from their working directory.
 Follow the [launch instructions](../applications/nsf/README.md) to select that directory.
-Application filenames and YAML graph IDs now agree, so regeneration produces consistently named Python files.
-Legacy XML graph IDs remain unchanged; those experiments still need porting.
+Each application filename matches its YAML graph ID, so regenerated Python files keep the same names.
+Legacy XML graphs keep their original IDs and need porting.
 
 ## File moves
 
@@ -24,7 +24,7 @@ It also records the source revision and removed, unused build scaffolding.
 Use that revision when following an old raw-file link or reproducing an earlier checkout.
 Repository file moves do not create GitHub redirects for individual files.
 
-Identical figures now share one file. Their former paths map to the same destination.
+Identical figures are stored once, and their former paths map to that one file.
 Distinct bench graphs and earlier application variants remain available.
 The unused flat Python build scaffold and empty application install target were removed.
 The active package and bindings remain under `python/radio_astro`.
@@ -40,4 +40,4 @@ The [transient catalog](../examples/transients/README.md) explains the known dat
 Credits, licenses, publication identifiers, and the public `gnuradio.radio_astro` API remain unchanged.
 
 Run `python3 scripts/check_repository.py` from the repository root to check catalogs, destinations, and application IDs.
-The build workflow runs this check alongside the existing software checks.
+The build workflow runs this check with the software checks.

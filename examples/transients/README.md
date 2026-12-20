@@ -15,10 +15,10 @@ The notebooks simulate high-rate signals and can allocate large arrays. Inspect 
 
 The [research archive](../../reference/experiments/README.md#pulse-notebooks) preserves five original notebook states with saved outputs and the earlier detection blocks.
 The examples here use portable paths and integer sample counts, with old outputs cleared.
-The migration did not validate the research algorithms or execute the full simulations.
+The research algorithms have not been validated, and the full simulations have not been run.
 Dependencies remain unpinned; random seeds and the original environment were not recorded.
 Circular shifts, peak-selection heuristics, and noise estimates need review before scientific use.
-The maintained C++ dedispersion and detect blocks are separate implementations, not drop-in reproductions of these notebooks.
+The maintained C++ dedispersion and detect blocks are separate implementations. They do not reproduce these notebooks.
 
 ## Reference data
 
@@ -40,7 +40,7 @@ The .bin and _noise.bin writers use interleaved signed 16-bit real and imaginary
 Later notebooks write _integrated_FFT.bin, _dispersed.bin, and _corr.bin as float32 arrays.
 The earlier search notebook instead writes integrated spectra as int16.
 The stored files have no headers; confirm layout, endianness, and producing version before analysis.
-The _SNR.bin producer was not identified during consolidation.
+The program that wrote _SNR.bin is not known.
 See [source-manifest.json](source-manifest.json) for original paths, byte counts, and checksums.
 The [file map](../../docs/file-map.json) connects those paths to the current filenames.
 
@@ -55,7 +55,7 @@ The [file map](../../docs/file-map.json) connects those paths to the current fil
 
 The original notes describe the older experiment and may reference its former paths.
 The full detection flowgraph uses retired GNU Radio 3.7 blocks and absolute file paths.
-It is retained as a design reference; it has not been ported or runtime-tested.
+It is kept as a design reference and has not been ported or run.
 Use the current library for supported blocks. Do not install the retired OOT scaffolding alongside it.
 
 Original credits and notices are retained in CONTRIBUTORS.md and SOURCE-NOTICE.txt.

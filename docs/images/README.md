@@ -7,5 +7,5 @@
 - [Transient observations](transients/observations/): figures labeled with PSR B0329+54 and related observation references.
 - [Early transient notebooks](transients/early-notebooks-2019/): plots kept with the [June 2019 notebooks](../transients/early-notebooks-2019/README.md).
 
-Figures retain their original bytes. Identical copies now share one file.
+Figures keep their original bytes. Identical copies are stored once.
 See the [file map](../file-map.json) for former filenames and locations.
