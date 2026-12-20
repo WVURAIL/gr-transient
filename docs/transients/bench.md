@@ -105,28 +105,27 @@ to a maximum of 10e6 samples per second when using 100 DMs. This is due to the P
 
 ## Archive note (2026)
 
-This directory came off the `dedisperse` branch, where it sat unmerged from
-October 2019 until the branch audit. That branch has since been replaced by the
-tag **`v2019.10-dedisperse`**, which holds all nine of its commits. The write-up
-and figures are retained as historical documentation; the flowgraphs need a
-compatibility caveat.
+This directory comes from the `dedisperse` branch, which stayed unmerged from
+October 2019 until the branch audit. The tag **`v2019.10-dedisperse`** holds
+all nine of that branch's commits. The write-up and figures are kept as
+historical documentation. The flowgraphs come with a compatibility caveat.
 
-**The five original `.grc` files in [the bench folder](../../examples/transients/bench/) are GNU Radio 3.7 XML** — `../../examples/transients/bench/pipeline-comparison.grc`,
+**The five original `.grc` files in [the bench folder](../../examples/transients/bench/) are GNU Radio 3.7 XML.** `../../examples/transients/bench/pipeline-comparison.grc`,
 `../../examples/transients/bench/full-detection-flowgraph.grc`, `../../examples/transients/bench/noise-collection.grc`,
 `../../examples/transients/bench/pulsar-file-detection.grc` and `../../examples/transients/bench/spectrometer-bench.grc` all carry
-`created='3.7.11'`. Current GNU Radio Companion releases can attempt to convert
+`created='3.7.11'`. Current GNU Radio Companion releases can try to convert
 that XML. With GNU Radio 3.10.9.2, `../../examples/transients/bench/spectrometer-bench.grc` converts with deprecated
-block warnings; the other four still have unresolved or disconnected legacy
-ports after conversion. Treat them as a record of what was built, not as
-supported examples. The generated `../../examples/transients/bench/legacy_bench.py` is likewise a Python 2-era
-artifact retained for provenance, not a current Python program.
+block warnings. The other four still have unresolved or disconnected legacy
+ports after conversion. Treat them as a record of what was built. They are not
+supported examples. The generated `../../examples/transients/bench/legacy_bench.py` is a Python 2-era
+file kept for provenance and is not a current Python program.
 
-The rest of the `dedisperse` branch — the `dedispersed` and `dedispersion_old`
-blocks, their SWIG bindings and the `.xml` block definitions — was **not**
-merged. It is 3.7-era code that would have dragged the pre-3.8 module layout
-back in: `swig/`, a flat `python/`, and `include/radio_astro/` alongside the
-current `include/gnuradio/radio_astro/`. Anyone reviving this work should start
-from `v2019.10-dedisperse` and port it, rather than expecting these figures to
-correspond to code in `main`:
+The rest of the `dedisperse` branch was **not** merged: the `dedispersed` and
+`dedispersion_old` blocks, their SWIG bindings and the `.xml` block
+definitions. It is 3.7-era code that would bring back the pre-3.8 module
+layout: `swig/`, a flat `python/`, and `include/radio_astro/` next to the
+current `include/gnuradio/radio_astro/`. To revive this work, start from
+`v2019.10-dedisperse` and port it. These figures do not correspond to code in
+`main`:
 
     git checkout -b dedisperse-port v2019.10-dedisperse

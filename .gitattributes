@@ -1,13 +1,12 @@
-# GNU Radio records an MD5 of each bound header inside the generated pybind
-# binding and compares it against the file on disk at configure time. If a
-# checkout rewrites line endings, that hash stops matching and cmake refuses to
-# configure with "Python bindings for <header> are out of sync" - on that
-# machine only, for a repository that is perfectly fine.
+# GNU Radio stores an MD5 of each bound header in the generated pybind
+# binding and checks it against the file on disk at configure time. A checkout
+# that rewrites line endings changes that hash, and cmake then stops with
+# "Python bindings for <header> are out of sync" on that machine.
 #
-# So the sources are LF everywhere, whatever core.autocrlf says locally.
+# Keep sources as LF regardless of the local core.autocrlf setting.
 * text=auto eol=lf
 
-# Binary, never touch.
+# Binary files: no line-ending conversion.
 *.png binary
 *.jpg binary
 *.jpeg binary

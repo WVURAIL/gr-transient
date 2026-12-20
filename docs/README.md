@@ -18,4 +18,4 @@ Research figures live in [images](images/README.md).
 Runnable material belongs in [applications](../applications/) or [examples](../examples/), alongside its usage notes.
 The [Doxygen sources](doxygen/) generate the native API documentation during the build.
 
-Historical research notes describe their original experiments; they are not a validation of the current library.
+Historical research notes describe their original experiments. They do not validate the current library.

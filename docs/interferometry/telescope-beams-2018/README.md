@@ -16,7 +16,7 @@ The memo is an unfinished draft; it records no measurements or results.
 
 ## Sources and attribution
 
-Imported from directory `2018_05_16` of the former WVURAIL/memos repository, from the copy kept in the lab's file library; that repository is no longer online.
+Imported from directory `2018_05_16` of the former WVURAIL/memos repository, from the copy kept in the lab's file library; that repository is no longer on GitHub.
 The PDF retains its original bytes.
 The LaTeX change only points the style package at the copy kept with the [Buckhannon field test](../../rfi/buckhannon-field-test-2018/README.md).
 That style file matches this memo's own copy apart from the package name, which the Buckhannon import updated.

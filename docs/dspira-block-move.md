@@ -3,7 +3,7 @@
 The research repository was renamed from `gr-radio_astro` to `radio-research-software`.
 Its research applications and installed `gnuradio.radio_astro` module remain here.
 
-The twelve classroom blocks now have one maintained home in
+The twelve classroom blocks are maintained in
 [dspira-software](https://github.com/WVURAIL/dspira-software):
 
 `chart_recorder`, `comparator`, `correlate`, `csv_filesink`, `hdf5_sink`,
@@ -22,7 +22,7 @@ Previously generated Python files do not update themselves.
 The historical `examples/transients/bench/noise-collection.grc` and
 `examples/transients/bench/pulsar-file-detection.grc` use the HDF5 recorder. Install DSPIRA software to obtain
 that block when porting those older examples. They already require compatibility
-work and are not part of the supported application test set.
+work and are outside the supported application test set.
 
 The remaining research and DSPIRA packages install separate Python modules and
 disjoint GRC definitions. Neither repository duplicates the moved block implementations.

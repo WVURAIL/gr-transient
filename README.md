@@ -11,7 +11,7 @@ This repository was formerly named `gr-radio_astro`.
 - Research blocks for integration, event detection, median filtering, and dedispersion.
 - Transient simulation notebooks, reference data, and historical bench experiments.
 
-Classroom telescope applications and all twelve DSPIRA processing blocks now live in
+Classroom telescope applications and all twelve DSPIRA processing blocks are in
 [dspira-software](https://github.com/WVURAIL/dspira-software).
 They are installed together from that repository.
 Board designs belong in [dspira-hardware](https://github.com/WVURAIL/dspira-hardware).
@@ -43,7 +43,7 @@ python3 -c "from gnuradio import radio_astro; print(radio_astro.__file__)"
 
 The Python module remains `gnuradio.radio_astro` for compatibility with research applications.
 The repository name does not change the research block identifiers or C++ interface.
-Keep the old repository name unused so GitHub's repository redirect continues working.
+Leave the old repository name unused so that GitHub keeps redirecting it here.
 
 ## Find what you need
 
