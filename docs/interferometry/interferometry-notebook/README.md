@@ -13,12 +13,12 @@ The notebook does not record its author or a date.
 
 The saved outputs, including plots and widget states, are kept as recorded.
 The notebook was written for Python 2.7 and uses Python 2 `print` statements, so it does not run unchanged under Python 3.
-It is a historical record, not a maintained example.
+It is a historical record and is not maintained.
 Start Jupyter in this directory so the notebook finds `vla_a.txt`.
 
 ## Sources and attribution
 
-Imported from directory `Jupyter` of the former WVURAIL/memos repository, from the copy kept in the lab's file library; that repository is no longer online.
+Imported from directory `Jupyter` of the former WVURAIL/memos repository, from the copy kept in the lab's file library; that repository is no longer on GitHub.
 The notebook, renamed from `Interferometry.ipynb`, and `vla_a.txt` retain their original bytes.
 The directory also held a Jupyter autosave of the notebook with the same cells and fewer saved outputs; it was not imported.
 

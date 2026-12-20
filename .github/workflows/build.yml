@@ -34,9 +34,8 @@ jobs:
             pybind11-dev python3-pybind11 doxygen
           echo "gnuradio: $(python3 -c 'from gnuradio import gr; print(gr.version())')"
 
-      # A stale binding hash fails at configure time with a message that reads
-      # like a build error rather than a "somebody edited a header" error, so
-      # say which file and what to do about it before cmake gets there.
+      # A stale binding hash fails at configure time with an unclear message.
+      # Name the file and the fix before cmake runs.
       - name: Python bindings are in step with their headers
         run: |
           set -euo pipefail
@@ -54,7 +53,7 @@ jobs:
               echo "::error::$hdr changed since $(basename "$cc") was generated."
               echo "  recorded $rec, header is now $act."
               echo "  If the public API changed, regenerate with 'gr_modtool bind'."
-              echo "  If it did not - a comment or licence header moved - update"
+              echo "  If it did not (a comment or licence header moved), update"
               echo "  BINDTOOL_HEADER_FILE_HASH in $cc to $act."
               fail=1
             fi
@@ -80,19 +79,17 @@ jobs:
           files=$(ls python/radio_astro/*.py tests/qa_*.py)
           echo "$files" | sed 's|^|  checking |'
           python3 -m pyflakes $files > /tmp/pyflakes.txt || true
-          # "undefined name 'np'" is a real one. "unable to detect undefined
-          # names" is pyflakes noting a star import in __init__.py, which is
-          # how a re-export module is supposed to look. The quote tells them
-          # apart.
+          # "undefined name 'np'" is an error. "unable to detect undefined
+          # names" is pyflakes reporting the star import in __init__.py, which
+          # is expected for a re-export module. The quote separates the two.
           if grep -E "undefined name '" /tmp/pyflakes.txt; then
             echo "::error::a block uses a name it never defined or imported"
             exit 1
           fi
           echo "no undefined names in $(echo "$files" | wc -l) files"
 
-      # Weaker than the check above and worth keeping anyway: this one proves
-      # the package that was actually built loads, which catches a missing
-      # file or a broken relative import that pyflakes cannot see.
+      # Load the built package. This catches a missing file or a broken
+      # relative import, which pyflakes cannot see.
       - name: The built package imports
         working-directory: build
         run: |

@@ -1,6 +1,6 @@
 # Telescope timing configuration references
 
-These configurations and the setup notes below are retained from the 2020 radio-telescope timing experiment. They originally lived in `gr-radio_astro/misc` and now live in `reference/timing/`. The kernel version, host address, and hardware assumptions describe that historical setup.
+These configurations and the setup notes below are retained from the 2020 radio-telescope timing experiment. They come from `gr-radio_astro/misc`. The kernel version, host address, and hardware assumptions describe that historical setup.
 
 ## Original setup notes
 

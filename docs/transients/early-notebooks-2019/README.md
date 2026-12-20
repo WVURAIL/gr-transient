@@ -1,7 +1,7 @@
 # Early transient notebooks, 2019
 
 Andrew Dyck wrote these four notebooks in June 2019, early in the [gr-transient](../gr-transient.md) project.
-They show the simulation taking shape: a pulse is generated at radio frequency, mixed to baseband, dispersed, channelized and searched over trial dispersion measures (DMs).
+Together they build up the simulation: a pulse is generated at radio frequency, mixed to baseband, dispersed, channelized and searched over trial dispersion measures (DMs).
 Four plots saved in the same folder are kept with them.
 
 ## Read the record
@@ -20,7 +20,7 @@ Plots in [images/transients/early-notebooks-2019](../../images/transients/early-
 - [Dispersed pulse (PDF)](../../images/transients/early-notebooks-2019/dispersed-pulse.pdf) and [with noise (PDF)](../../images/transients/early-notebooks-2019/dispersed-pulse-with-noise.pdf), written by the correct-dispersion notebook
 - [Dispersed pulse, labelled DM 400](../../images/transients/early-notebooks-2019/dispersed-pulse-dm-400.png) and [with noise](../../images/transients/early-notebooks-2019/dispersed-pulse-with-noise-dm-400.png)
 
-All four plots are titled "Dispersed downsampled mixed pulsar (DM=600)", whatever their filename says.
+All four plots are titled "Dispersed downsampled mixed pulsar (DM=600)", regardless of filename.
 The similarly named figures in [images/transients/simulations](../../images/transients/simulations/) are different files.
 
 ## Use
@@ -29,7 +29,7 @@ The notebooks hold no saved outputs except one number in the detection notebook.
 They were written for Python 3.6.
 Three of them pass float sample counts to `numpy.linspace`, which current NumPy rejects.
 The two simulators save their output to absolute paths under the author's home directory.
-These notebooks are a historical record, not maintained examples; for a working simulation, use the [transient examples](../../../examples/transients/README.md).
+These notebooks are a historical record and are not maintained. For a working simulation, use the [transient examples](../../../examples/transients/README.md).
 The correct-dispersion notebook is the original of [pulsar-search-development.ipynb](../../../examples/transients/pulsar-search-development.ipynb), which has portable paths and integer sample counts.
 
 ## Sources and attribution
