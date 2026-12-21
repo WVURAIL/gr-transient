@@ -22,7 +22,7 @@ The maintained C++ dedispersion and detect blocks are separate implementations. 
 
 ## Reference data
 
-The six files in [data/pulse-simulation-2019](data/pulse-simulation-2019/) preserve their original bytes.
+The six 2019 files in [data/pulse-simulation-2019](data/pulse-simulation-2019/) preserve their original bytes.
 Shorter filenames describe each processing stage; the original names remain in the source manifest.
 
 | Current filename | Original suffix | Recorded writer format |
@@ -33,6 +33,9 @@ Shorter filenames describe each processing stage; the original names remain in t
 | [dispersed.bin](data/pulse-simulation-2019/dispersed.bin) | `_dispersed.bin` | Later notebook writes float32 |
 | [correlation.bin](data/pulse-simulation-2019/correlation.bin) | `_corr.bin` | Later notebook writes float32 |
 | [snr.bin](data/pulse-simulation-2019/snr.bin) | `_SNR.bin` | Producer not identified |
+
+[noise-dedispersed-dm20.bin](data/pulse-simulation-2019/noise-dedispersed-dm20.bin) was made in 2026 from `noise-int16.bin` with [noise-collection.grc](bench/noise-collection.grc).
+It holds one frame of 750 float32 samples, dedispersed at DM 20.
 
 The filename parameters are historical labels, not independently verified metadata.
 Notebook parameters changed during development, so rerunning them need not reproduce these samples.
@@ -50,16 +53,15 @@ The [file map](../../docs/file-map.json) connects those paths to the current fil
 - [Original bench procedure](../../docs/transients/bench-notes.md)
 - [Plot descriptions](../../docs/transients/plot-notes.md)
 - [Existing diagnostic plots](../../docs/transients/pipeline.md)
-- [Existing bench examples](bench/README.md)
+- [Bench graphs for GNU Radio 3.10](bench/README.md)
 - [Full detection flowgraph](bench/dual-stream-detection.grc)
 
 The original notes describe the older experiment and may reference its former paths.
-The full detection flowgraph uses retired GNU Radio 3.7 blocks and absolute file paths.
-It is kept as a design reference and has not been ported or tested.
-Use the current library for supported blocks. Do not install the retired OOT scaffolding alongside it.
+The bench graphs run in GNU Radio 3.10 on the 2019 samples. They hold their own copies of the retired blocks.
+Do not install the retired block packages.
 
 Original credits and notices are retained in CONTRIBUTORS.md and SOURCE-NOTICE.txt.
 See LICENSE.txt and notices within individual files for licensing.
 
-The imported dual-stream graph retains separate signal and noise processing paths.
-The existing bench/full-detection-flowgraph.grc uses a different shared-block variant.
+The dual-stream graph has separate signal and noise processing paths.
+The other detection graph, bench/full-detection-flowgraph.grc, compares the signal with recorded noise.

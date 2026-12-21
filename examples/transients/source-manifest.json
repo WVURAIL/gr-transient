@@ -88,8 +88,8 @@
       "source_sha256": "9ed7f6a1f14dc001505aad93890d7be5dc6dd63593f679d9279aeceaa22c1c99",
       "bytes": 106480,
       "destination": "examples/transients/dual-stream-detection.grc",
-      "changes": "Variable sinc renamed to sinc_window; note added to vec_length.",
-      "destination_sha256": "c3d8a7a55f1e307d779392d8afbe525e4f211189d4b1fff0425d91dc17f118bb"
+      "changes": "Converted to GNU Radio 3.10; retired blocks replaced by embedded Python blocks; data paths made relative; blocks rearranged; variable sinc renamed to sinc_window.",
+      "destination_sha256": "e3225a30d5685f09ffd3fa3c3e46da31836d576df36d11b4de9b6a938c5ebb4a"
     },
     {
       "source_repository": "gr-transient",
