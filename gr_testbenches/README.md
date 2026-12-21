@@ -2,6 +2,7 @@
 
 The three flowgraphs open and run in GNU Radio 3.10. The dedispersion and detection code is inside each graph, so the modules in `gr_oot_modules` are not needed.
 `top_block.py` is the same test as `Benchtesting.grc`, as a Python program. Run it with `python3 top_block.py`.
+`bench testing trial and error python3.ipynb` is a Python 3 copy of the 2019 notebook beside it. It needs two output files that are not included; [radio-research-software](https://github.com/WVURAIL/radio-research-software/tree/main/examples/transients/bench#python-3-copy-of-the-notebook) explains them and lists the changes.
 Keep the folders together: the graphs and the program read the samples in `../jupyter`.
 The other bench graphs and a list of changes are in [radio-research-software](https://github.com/WVURAIL/radio-research-software/tree/main/examples/transients/bench).
 The figures and notes below are from 2019.
