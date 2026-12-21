@@ -54,7 +54,10 @@ JOBS = {
              RA + '_0': ('dedisperse_noise', 'dedisperse', dict(dms='dms', f_obs='1420.0')),
              PER: ('detect_periodic', 'periodic', dict(n_dms='DM_number', rate='1/.005', harmonics='3', first='0', time_length='0.15')),
              SPE: ('detect_spectral', 'spectral', dict(n_dms='DM_number', width='25', sigma='.9'))},
-        change={'radio_astro_hdf5_sink_0': dict(intype='float')}),
+        change={'import_0': dict(imports='from datetime import datetime; import os'),
+                'prefix': dict(value='os.path.join(os.path.expanduser(os.environ.get("DSPIRA_OUTPUT_DIR", "~")), "spectrum_")'),
+                'recfile': dict(value='prefix + timenow + ".h5"'),
+                'radio_astro_hdf5_sink_0': dict(intype='float', fname='recfile')}),
     'spectrometer-bench': dict(title='Spectrometer bench', files={'blocks_file_source_0': 'signal'}, new={}, change={}),
 }
 OUT = {n: [('smoke/bench/%s.grc' % n, HERE)] for n in JOBS}
@@ -89,6 +92,12 @@ for name, job in JOBS.items():
         for old, key in job['files'].items():
             blocks[old]['parameters']['file'] = 'data_path + ' + files[key]
         gone = job.get('drop', []) + (['dms'] if 'dms' in blocks else [])
+        if name not in ('noise-collection', 'pulsar-file-detection'):
+            assert 'datetime' in blocks['import_0']['parameters'].get('imports', blocks['import_0']['parameters'].get('import', '')), blocks['import_0']
+            gone += ['prefix', 'timenow', 'recfile', 'import_0']
+        for b in data['blocks']:
+            if b['parameters'].get('comment') == 'mhlcyilc':
+                b['parameters']['comment'] = ''
         data['blocks'] = [b for b in data['blocks'] if b['name'] not in gone]
         links = [[rename.get(c[0], c[0]), c[1], rename.get(c[2], c[2]), c[3]] for c in data['connections']]
         data['connections'] = [c for c in links if c[0] not in gone and c[2] not in gone] + job.get('join', [])
