@@ -159,7 +159,7 @@ try:
         app.processEvents()
         for w in filter(ours, tb.findChildren(Qt.QLineEdit)):
             if w.objectName() != "qt_spinbox_lineedit":
-                press("text box", w.returnPressed.emit)
+                press("text box", (w.editingFinished if "_line_edit.editingFinished" in src else w.returnPressed).emit)
         for w in filter(ours, tb.findChildren(Qt.QComboBox)):
             press("menu", w.currentIndexChanged[int].emit, w.currentIndex())
         for w in filter(ours, tb.findChildren(Qt.QPushButton)):
