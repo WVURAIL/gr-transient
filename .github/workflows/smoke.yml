@@ -10,4 +10,4 @@ jobs:
       - run: |
           python3 -m venv /tmp/v && /tmp/v/bin/pip install -q numpy scipy matplotlib jupyter ipywidgets nbclient 2>&1 | tail -2
           /tmp/v/bin/pip list 2>/dev/null | grep -iE "^(numpy|scipy|matplotlib|ipywidgets|jupyterlab|ipython) " | sed 's/^/N|/'; /tmp/v/bin/python --version | sed 's/^/N|/'
-          cd docs/interferometry/interferometry-notebook; for m in plain move; do timeout 100 /tmp/v/bin/python ../../../smoke/nb.py $m > /tmp/$m 2>&1 & done; wait; for m in plain move; do echo "N|--- $m"; grep -aE '^N.|rror' /tmp/$m | cut -c1-400; done
+          cd docs/interferometry/interferometry-notebook; for g in 1 2 3; do for m in a b; do timeout 90 /tmp/v/bin/python ../../../smoke/raw.py $g$m 2>&1 | grep -aE '^N.|rror' & done; wait; done
