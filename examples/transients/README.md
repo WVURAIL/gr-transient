@@ -62,4 +62,4 @@ Original credits and notices are retained in CONTRIBUTORS.md and SOURCE-NOTICE.t
 See LICENSE.txt and notices within individual files for licensing.
 
 The imported dual-stream graph retains separate signal and noise processing paths.
-The existing bench/full-detection-flowgraph.grc uses a different shared-block variant and remains unchanged.
+The existing bench/full-detection-flowgraph.grc uses a different shared-block variant.
