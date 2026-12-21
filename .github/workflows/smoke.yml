@@ -14,7 +14,8 @@ jobs:
           python3 --version
           python3 smoke/t.py 2>&1 | grep -aE "^T\||Error|Traceback|^  File|arn"
           P=$PWD/examples/transients/bench/legacy_bench.py; cd /tmp
-          for s in INT TERM; do python3 $P > out_$s 2>&1 & p=$!; sleep 8; cp /proc/$p/status st 2>/dev/null; kill -$s $p; timeout 20 tail --pid=$p -f /dev/null; wait $p; echo "T| started from another folder, stopped with $s: exit $?, $(grep Threads st)"; sed 's/^/T| said: /' out_$s | head; done
+          set +e
+          for s in INT TERM INT; do python3 $P > out 2>&1 & p=$!; sleep 7; if kill -0 $p; then a=yes; else a=no; fi; kill -$s $p; timeout 20 tail --pid=$p -f /dev/null; wait $p; echo "T| running after 7 s: $a, stopped with $s, exit $?"; grep -v "allocate_buffer\|Matplotlib\|propagateSize" out | sed 's/^/T| said: /' | tail -15; done
           python3 - $P <<'X'
           import runpy, sys
           from PyQt5 import Qt

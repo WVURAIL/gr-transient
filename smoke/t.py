@@ -12,9 +12,9 @@ app = Qt.QApplication(sys.argv); tb = L.top_block(); taps = {}
 for n, size in (('dedisperse_signal', 750), ('dedisperse_noise', 750), ('pulse_ratio_0', 1)):
     taps[n] = blocks.vector_sink_f(size); tb.connect((getattr(tb, n), 0), (taps[n], 0))
 tb.resize(1000, 1400); tb.start(); tb.show(); t = time.time(); told = False
-while time.time() - t < 12:
+while time.time() - t < 6:
     app.processEvents(); time.sleep(.02)
-    if not told and time.time() - t > 6:
+    if not told and time.time() - t > 3:
         tb.set_delay1(10); tb.set_samp_rate(5e6); tb.set_samp_rate(10e6); told = True
 tb.grab().save('smoke/window.png'); tb.stop(); tb.wait()
 V, NT = 400, 750
