@@ -68,12 +68,14 @@ The build tests the research library; hardware acquisition requires a separate o
 
 ## Historical variants
 
-The XML graphs remain as design references and need conversion before use with GNU Radio 3.10.
-The saved Python programs run on GNU Radio 3.10 and use the same radio drivers as the current programs: [gr-sdrplay3](https://github.com/fventuri/gr-sdrplay3) for the SDRplay and [SoapyPlutoSDR](https://github.com/pothosware/SoapyPlutoSDR) for the Pluto.
+The Detect 90, Watch 90 and 45 histogram graphs open and generate in GNU Radio 3.10.
+The two 60 graphs are still GNU Radio 3.7 XML and need conversion before use.
+The saved Python programs also run on GNU Radio 3.10. The SDRplay and Pluto variants use the same radio drivers as the current programs: [gr-sdrplay3](https://github.com/fventuri/gr-sdrplay3) for the SDRplay and [SoapyPlutoSDR](https://github.com/pothosware/SoapyPlutoSDR) for the Pluto.
 They have been tested with simulated radios only.
 In the 90 programs, `Gain1` is the RSP1A's LNA step, 0 to 8 near 1420 MHz. In the 80 programs it is an attenuation in dB.
 The earlier Integrate 90 source graph is available from the historical source link below.
-The saved Python program and historical graph are separate revisions; their behavior has not been established as identical.
+The saved Integrate 90 Python program and its historical graph are separate revisions; their behavior has not been established as identical.
+The Detect 90 graph loads and saves its `nsigma` threshold in the configuration file; the saved Python program always starts at 5.
 Run any ported version from the same shared `configuration` directory.
 
 | Application | Source graph | Saved Python |
@@ -98,7 +100,7 @@ Run any ported version from the same shared `configuration` directory.
 Checked with GNU Radio 3.10.9.2, the research blocks, and available receiver block definitions.
 Results match the original files before reorganization. Generation does not test hardware acquisition.
 
-21 of 28 YAML graphs generated successfully in that environment.
+21 of 28 YAML graphs outside `legacy` generated successfully in that environment.
 The following graphs retain existing disconnected ports, unresolved expressions, or dependencies that require follow-up:
 
 - [nsf_detect_80](flowgraphs/nsf_detect_80.grc)
