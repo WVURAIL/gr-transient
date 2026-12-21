@@ -52,7 +52,7 @@ The [bench comparisons](bench.md) and [plot descriptions](plot-notes.md) show th
 | `jupyter/` plots | Two PDFs and two PNGs in [images/transients/early-notebooks-2019](../images/transients/early-notebooks-2019/), described in [early transient notebooks](early-notebooks-2019/README.md) |
 | `jupyter/README.md` | [Simulation notes](simulation-notes.md) |
 | `documentation/` | [Plot descriptions](plot-notes.md), with figures in [images/transients/simulations](../images/transients/simulations/) |
-| `gr_testbenches/` | [Historical transient benches](../../examples/transients/bench/README.md), the [bench procedure](bench-notes.md) and figures in [images/transients/bench](../images/transients/bench/) |
+| `gr_testbenches/` | [Transient bench graphs](../../examples/transients/bench/README.md), the [bench procedure](bench-notes.md) and figures in [images/transients/bench](../images/transients/bench/) |
 | `gr_oot_modules/gr-dedispersion_oot` | Block sources and Companion definitions in the [block designs archive](../../reference/experiments/README.md#block-designs) |
 | `gr_oot_modules/gr-howto` | Selected examples and tests in the same archive |
 | `c/` | A README only; it held no code |

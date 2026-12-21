@@ -1,21 +1,47 @@
-# Historical transient benches
+# Transient bench graphs
 
-These GNU Radio 3.7-era graphs are design references and require porting before current use.
-Their original parameters and absolute data paths remain unchanged.
-The variable `sinc_window` was `sinc` in the originals. That name made it depend on itself.
+Andrew Dyck built these GNU Radio graphs in 2019 to test a pulse search on simulated data.
+They now open and run in GNU Radio 3.10.
 
-| File | Purpose |
-| --- | --- |
-| [pipeline-comparison.grc](pipeline-comparison.grc) | Larger comparison bench, formerly `Benchtesting.grc` |
-| [spectrometer-bench.grc](spectrometer-bench.grc) | Smaller spectral bench, formerly `bench_testing.grc` |
-| [full-detection-flowgraph.grc](full-detection-flowgraph.grc) | Shared-block detection variant |
-| [dual-stream-detection.grc](dual-stream-detection.grc) | Separate signal and noise processing paths |
-| [noise-collection.grc](noise-collection.grc) | Noise recording experiment |
-| [pulsar-file-detection.grc](pulsar-file-detection.grc) | File-based pulsar detection experiment |
-| [legacy_bench.py](legacy_bench.py) | Original Python 2-era generated program |
-| [bench-development.ipynb](bench-development.ipynb) | Original trial-and-error notebook |
+| File | Purpose | Expected result |
+| --- | --- | --- |
+| [dual-stream-detection.grc](dual-stream-detection.grc) | Pulse search with separate signal and noise paths | Prints `PULSAR DETECTED` and plots the pulses |
+| [pipeline-comparison.grc](pipeline-comparison.grc) | The same search, plotted beside the notebook's saved result | Prints `PULSAR DETECTED` and plots the pulses |
+| [full-detection-flowgraph.grc](full-detection-flowgraph.grc) | Signal-to-noise ratio for one dispersion measure (DM), using recorded noise | A ratio of about 3.7 at DM 20 |
+| [pulsar-file-detection.grc](pulsar-file-detection.grc) | Search for a known pulse period in the spectrum, DM 1 to 200 | Prints `NO PULSAR DETECTED` |
+| [noise-collection.grc](noise-collection.grc) | Records dedispersed noise | Writes an HDF5 file in your home folder |
+| [spectrometer-bench.grc](spectrometer-bench.grc) | The spectrometer alone | Plots the spectrum |
+| [legacy_bench.py](legacy_bench.py) | Original generated program, Python 2 | Does not run today |
+| [bench-development.ipynb](bench-development.ipynb) | Original trial-and-error notebook | Kept with its saved results |
 
-The two detection graphs differ; both remain available.
-The six XML graphs depend on older block definitions and may contain disconnected or unresolved ports after conversion.
-The notebook and generated program preserve the original experiment, including its environment assumptions.
-Read the [bench notes](../../../docs/transients/bench.md) and [block migration](../../../docs/dspira-block-move.md) before adapting them.
+## Run a graph
+
+1. Install GNU Radio 3.10.
+2. Download or clone the whole repository. The graphs read the [2019 samples](../README.md#reference-data) by relative path.
+3. Open a graph in GNU Radio Companion and press Run.
+
+`noise-collection.grc` also needs the HDF5 recorder from [DSPIRA software](https://github.com/WVURAIL/dspira-software).
+Set `DSPIRA_OUTPUT_DIR` to save its file in another folder.
+In `pulsar-file-detection.grc` the recorder is turned off. The graph opens without DSPIRA software, but shows that block as missing.
+
+Set `dms` to choose the DMs to try. The signal file gives its highest ratio near DM 600, although its original name says 60.
+A graph that tries only low DMs therefore finds nothing in it.
+
+## Changes from 2019
+
+The retired blocks for dedispersion and pulse detection are now Python blocks inside each graph.
+Double-click one to read or edit its code. Nothing else has to be installed for them.
+Frame sizes are fixed in that code: 750 spectra of 400 channels.
+
+On the 2019 samples, the ported blocks give the same results as the original Python code.
+They differ from the original blocks in three places:
+
+- The C++ `dedispersed` block placed some samples wrongly at the start of each frame. The ported block shifts them correctly.
+- `Period_Pulse_detection` started some sections of the spectrum from the wrong place when their lengths were unequal. The ported block lines them up.
+- The detection blocks stopped with an error when a frame had no peaks. The ported blocks count that frame as no detection.
+
+`full-detection-flowgraph.grc` read a signal file as its recorded noise.
+It now reads `noise-dedispersed-dm20.bin`, one frame recorded with `noise-collection.grc`.
+
+The GNU Radio 3.7 versions are in the [Git history](https://github.com/WVURAIL/radio-research-software/tree/3f158dea3b6052c9e2005bc627da83afac970dbd/examples/transients/bench).
+Read the [bench notes](../../../docs/transients/bench.md) for the 2019 tests and figures.
