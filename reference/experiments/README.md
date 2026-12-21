@@ -36,7 +36,7 @@ For the recorded calculations, inspect the saved cells with notebook trust disab
 
 [Download the 2019 pulse blocks and bench](pulse-blocks-2019.zip). Compare the two implementations using the original directory names inside the ZIP.
 
-- `gr-transient` contains the July 13 bench, its `dedispersion_oot` block sources and XML definitions, plus selected `gr-howto` examples and tests. The bench runs two inputs through `dedisperse_roll` and `Pulse_Detection`. The [July 17 bench](../../examples/transients/bench/legacy_bench.py) uses `radio_astro` instead. For a comparison of the designs, see the [bench notes](../../docs/transients/bench-notes.md).
+- `gr-transient` contains the July 13 bench, its `dedispersion_oot` block sources and XML definitions, plus selected `gr-howto` examples and tests. The bench runs two inputs through `dedisperse_roll` and `Pulse_Detection`. The [July 17 bench](https://github.com/WVURAIL/radio-research-software/blob/15bb4bb807a49b5737a4b5045db397a7ddb1c81f/examples/transients/bench/legacy_bench.py) uses `radio_astro` to remove the dispersion instead. For a comparison of the designs, see the [bench notes](../../docs/transients/bench-notes.md).
 - `gr-radio_astro` contains `Pulse_detection.py` and `Period_Pulse_detection.py` with their Companion definitions. Read the two threshold decisions and the handling of multiple input vectors before porting either block.
 
 The conversion exercises retain the original `10e-26` literal, which evaluates to `1e-25`. Check units and scale factors before using them for calibration.
