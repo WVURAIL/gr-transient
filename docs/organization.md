@@ -15,8 +15,7 @@ The NSF settings retain their existing observation names.
 Applications read those settings, calibration samples, and the stylesheet from their working directory.
 Follow the [launch instructions](../applications/nsf/README.md) to select that directory.
 Each application filename matches its YAML graph ID, so regenerated Python files keep the same names.
-The six [transient bench graphs](../examples/transients/bench/) are GNU Radio 3.7 XML, kept as records.
-One variable was renamed, as their README explains.
+The [transient bench graphs](../examples/transients/bench/) use hyphens in filenames and underscores in graph IDs.
 
 ## File moves
 

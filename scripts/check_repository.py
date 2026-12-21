@@ -59,8 +59,8 @@ def main():
             continue
         match = re.search(r'^    id: (\w+)$', text, re.M)
         graphs += 1
-        if not match or match[1] != path.stem:
-            errors.append(f'{path.relative_to(ROOT)}: graph ID must match filename')
+        if not match or match[1] != path.stem.replace('-', '_'):
+            errors.append(f'{path.relative_to(ROOT)}: graph ID must match filename, with underscores for hyphens')
 
     for error in errors:
         print(error, file=sys.stderr)

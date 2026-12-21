@@ -19,10 +19,8 @@ The destination installs `gnuradio.dspira`. GRC identifiers retain their previou
 the new module. Reopen and regenerate a saved flowgraph after installing the new package.
 Previously generated Python files do not update themselves.
 
-The historical `examples/transients/bench/noise-collection.grc` and
-`examples/transients/bench/pulsar-file-detection.grc` use the HDF5 recorder. Install DSPIRA software to obtain
-that block when porting those older examples. They already require compatibility
-work and are outside the supported application test set.
+`examples/transients/bench/noise-collection.grc` uses the HDF5 recorder, so it needs DSPIRA software.
+`examples/transients/bench/pulsar-file-detection.grc` contains the same recorder, turned off.
 
 The remaining research and DSPIRA packages install separate Python modules and
 disjoint GRC definitions. Neither repository duplicates the moved block implementations.

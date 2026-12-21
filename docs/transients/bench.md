@@ -108,17 +108,13 @@ to a maximum of 10e6 samples per second when using 100 DMs. This is due to the P
 This directory comes from the `dedisperse` branch, which stayed unmerged from
 October 2019 until the branch audit. The tag **`v2019.10-dedisperse`** holds
 all nine of that branch's commits. The write-up and figures are kept as
-historical documentation. The flowgraphs come with a compatibility caveat.
+historical documentation.
 
-**The five original `.grc` files in [the bench folder](../../examples/transients/bench/) are GNU Radio 3.7 XML.** `../../examples/transients/bench/pipeline-comparison.grc`,
-`../../examples/transients/bench/full-detection-flowgraph.grc`, `../../examples/transients/bench/noise-collection.grc`,
-`../../examples/transients/bench/pulsar-file-detection.grc` and `../../examples/transients/bench/spectrometer-bench.grc` all carry
-`created='3.7.11'`. Current GNU Radio Companion releases can try to convert
-that XML. With GNU Radio 3.10.9.2, `../../examples/transients/bench/spectrometer-bench.grc` converts with deprecated
-block warnings. The other four still have unresolved or disconnected legacy
-ports after conversion. Treat them as a record of what was built. They are not
-supported examples. The generated `../../examples/transients/bench/legacy_bench.py` is a Python 2-era
-file kept for provenance and is not a current Python program.
+The six graphs in [the bench folder](../../examples/transients/bench/) were
+GNU Radio 3.7 files and now run in GNU Radio 3.10. The
+[bench README](../../examples/transients/bench/README.md) says how to run them and
+what changed. The generated `../../examples/transients/bench/legacy_bench.py` is a
+Python 2 file kept for provenance and does not run today.
 
 The rest of the `dedisperse` branch was **not** merged: the `dedispersed` and
 `dedispersion_old` blocks, their SWIG bindings and the `.xml` block

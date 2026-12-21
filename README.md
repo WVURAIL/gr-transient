@@ -9,7 +9,7 @@ This repository was formerly named `gr-radio_astro`.
 
 - NSF Integrate and Detect applications for spectral acquisition and event recording.
 - Research blocks for integration, event detection, median filtering, and dedispersion.
-- Transient simulation notebooks, reference data, and historical bench experiments.
+- Transient simulation notebooks, reference data, and bench graphs.
 
 Classroom telescope applications and all twelve DSPIRA processing blocks are in
 [dspira-software](https://github.com/WVURAIL/dspira-software).
@@ -50,7 +50,7 @@ Leave the old repository name unused so that GitHub keeps redirecting it here.
 | Folder | Contents |
 | --- | --- |
 | [applications/nsf](applications/nsf/) | Spectral acquisition and event recording applications, with shared observing settings |
-| [examples](examples/) | Receiver and vector demonstrations, transient notebooks, reference data, and historical bench experiments |
+| [examples](examples/) | Receiver and vector demonstrations, transient notebooks, reference data, and bench graphs |
 | [python/radio_astro](python/radio_astro/) | Installed Python blocks, astronomy utilities, and native bindings |
 | [lib](lib/) and [include](include/gnuradio/radio_astro/) | Native block implementations and public C++ headers |
 | [grc](grc/) | GNU Radio Companion block definitions |
