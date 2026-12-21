@@ -11,7 +11,7 @@ They now open and run in GNU Radio 3.10.
 | [pulsar-file-detection.grc](pulsar-file-detection.grc) | Search for a known pulse period in the spectrum, DM 1 to 200 | Prints `NO PULSAR DETECTED` |
 | [noise-collection.grc](noise-collection.grc) | Records dedispersed noise | Writes an HDF5 file in your home folder |
 | [spectrometer-bench.grc](spectrometer-bench.grc) | The spectrometer alone | Plots the spectrum |
-| [legacy_bench.py](legacy_bench.py) | Original generated program, Python 2 | Does not run today |
+| [legacy_bench.py](legacy_bench.py) | Python program: signal and noise side by side at DM 20 | Plots a ratio of about 3.7 |
 | [bench-development.ipynb](bench-development.ipynb) | Original trial-and-error notebook | Kept with its saved results |
 
 ## Run a graph
@@ -19,6 +19,8 @@ They now open and run in GNU Radio 3.10.
 1. Install GNU Radio 3.10.
 2. Download or clone the whole repository. The graphs read the [2019 samples](../README.md#reference-data) by relative path.
 3. Open a graph in GNU Radio Companion and press Run.
+
+To run the Python program, use `python3 legacy_bench.py`.
 
 `noise-collection.grc` also needs the HDF5 recorder from [DSPIRA software](https://github.com/WVURAIL/dspira-software).
 Set `DSPIRA_OUTPUT_DIR` to save its file in another folder.
@@ -32,6 +34,7 @@ A graph that tries only low DMs therefore finds nothing in it.
 The retired blocks for dedispersion and pulse detection are now Python blocks inside each graph.
 Double-click one to read or edit its code. Nothing else has to be installed for them.
 Frame sizes are fixed in that code: 750 spectra of 400 channels.
+`legacy_bench.py` has the same code in the file. It was a Python 2 program and now runs in Python 3.
 
 On the 2019 samples, the ported blocks give the same results as the original Python code.
 They differ from the original blocks in three places:
@@ -43,5 +46,5 @@ They differ from the original blocks in three places:
 `full-detection-flowgraph.grc` read a signal file as its recorded noise.
 It now reads `noise-dedispersed-dm20.bin`, one frame recorded with `noise-collection.grc`.
 
-The GNU Radio 3.7 versions are in the [Git history](https://github.com/WVURAIL/radio-research-software/tree/3f158dea3b6052c9e2005bc627da83afac970dbd/examples/transients/bench).
+The GNU Radio 3.7 versions are in the [Git history](https://github.com/WVURAIL/radio-research-software/tree/3f158dea3b6052c9e2005bc627da83afac970dbd/examples/transients/bench), with the Python 2 program.
 Read the [bench notes](../../../docs/transients/bench.md) for the 2019 tests and figures.
