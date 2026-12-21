@@ -30,6 +30,7 @@ They were written for Python 3.6.
 Three of them pass float sample counts to `numpy.linspace`, which current NumPy rejects.
 The two simulators save their output to absolute paths under the author's home directory.
 These notebooks are a historical record and are not maintained. For a working simulation, use the [transient examples](../../../examples/transients/README.md).
+Python 3 copies of three of them run on current NumPy, SciPy and Matplotlib: [analogue chain simulator](analogue-chain-simulator-python3.ipynb), [pulsar detection algorithm](pulsar-detection-algorithm-python3.ipynb) and [pulsar simulator](pulsar-simulator-python3.ipynb). Each lists its changes in its first cell. The two simulators need about 9 GB of memory.
 The correct-dispersion notebook is the original of [pulsar-search-development.ipynb](../../../examples/transients/pulsar-search-development.ipynb), which has portable paths and integer sample counts.
 
 ## Sources and attribution
