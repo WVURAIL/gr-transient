@@ -17,7 +17,7 @@ def look(kind, n):
     fg.rewrite()
     fg.validate()
     errors = sorted('%s: %s' % (getattr(e, 'name', e), ' '.join(str(m).split())) for e, m in fg.iter_error_messages())
-    fg.renew_namespace()
+    fg._renew_namespace()
     window = np.asarray(fg.namespace['custom_window'])
     made = 'not made'
     try:
