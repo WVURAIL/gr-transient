@@ -6,7 +6,7 @@ Review the graph dependencies before generating or running an example. Receiver 
 
 | Example | Files | Format |
 | --- | --- | --- |
-| `nsf_ping` | [Graph](legacy/nsf_ping.grc) · [Python](legacy/nsf_ping.py) | Legacy XML; needs porting |
+| `nsf_ping` | [Graph](legacy/nsf_ping.grc) · [Python](legacy/nsf_ping.py) | Legacy XML graph needs porting; the Python runs on GNU Radio 3.10 |
 | `vector_demo_complex` | [Graph](legacy/vector_demo_complex.grc) | Legacy XML; needs porting |
 | `vector_demo` | [Graph](vector_demo.grc) · [Python](vector_demo.py) | YAML |
 | `vector_demo_bokeh` | [Graph](vector_demo_bokeh.grc) | YAML |
