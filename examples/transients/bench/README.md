@@ -13,6 +13,7 @@ They now open and run in GNU Radio 3.10.
 | [spectrometer-bench.grc](spectrometer-bench.grc) | The spectrometer alone | Plots the spectrum |
 | [legacy_bench.py](legacy_bench.py) | Python program: signal and noise side by side at DM 20 | Plots a ratio of about 3.7 |
 | [bench-development.ipynb](bench-development.ipynb) | Original trial-and-error notebook | Kept with its saved results |
+| [bench-development-python3.ipynb](bench-development-python3.ipynb) | Python 3 copy of that notebook | Compares two output files you supply; see [below](#python-3-copy-of-the-notebook) |
 
 ## Run a graph
 
@@ -28,6 +29,19 @@ In `pulsar-file-detection.grc` the recorder is turned off. The graph opens witho
 
 Set `dms` to choose the DMs to try. The signal file gives its highest ratio near DM 600, although its original name says 60.
 A graph that tries only low DMs therefore finds nothing in it.
+
+## Python 3 copy of the notebook
+
+[bench-development-python3.ipynb](bench-development-python3.ipynb) runs on current NumPy and Matplotlib.
+It compares two float32 output files: `python_file` from the Python pulse search and `gnuradio_file` from GNU Radio.
+Andrew Dyck's 2019 files are not included. Put your own files with these names next to the notebook.
+It is saved without outputs.
+
+These parts changed on December 21, 2026:
+
+- `%matplotlib notebook` is now `%matplotlib inline`, which current Jupyter supports.
+- The files are read with `np.fromfile` from the notebook's folder. Current SciPy no longer provides `scipy.fromfile` or `scipy.float32`.
+- `numpy` is imported as `np`, the name the notebook uses.
 
 ## Changes from 2019
 
