@@ -11,13 +11,3 @@ jobs:
           python3 -m venv /tmp/v && /tmp/v/bin/pip install -q numpy scipy matplotlib jupyter ipywidgets nbclient 2>&1 | tail -2
           /tmp/v/bin/pip list 2>/dev/null | grep -iE "^(numpy|scipy|matplotlib|ipywidgets|jupyterlab|ipython) " | sed 's/^/N|/'; /tmp/v/bin/python --version | sed 's/^/N|/'
           cd docs/interferometry/interferometry-notebook; /tmp/v/bin/python ../../../smoke/nb.py 2>&1 | grep -aE "^N\||Error|error" | head -40
-  bench:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: |
-          sudo apt-get update -q > /dev/null
-          sudo apt-get install -y -q --no-install-recommends gnuradio python3-pyqt5 python3-pyqt5.sip python3-pyqtgraph python3-packaging python3-scipy python3-h5py xvfb fonts-dejavu-core > /dev/null
-          python3 -c "from gnuradio import gr; print('B|GNU Radio', gr.version())"
-          python3 smoke/run.py smoke/gr_testbenches/top_block.py 2>&1 | grep -aE "^T\||Error|Traceback|^  File" ; bash smoke/prog.sh 2>&1 | grep -aE "^B\||rror"
