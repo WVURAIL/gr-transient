@@ -114,7 +114,7 @@ class NsfPing(gr.top_block, Qt.QWidget):
         self._Gain1_line_edit = Qt.QLineEdit(str(self.Gain1))
         self._Gain1_tool_bar.addWidget(self._Gain1_line_edit)
         self._Gain1_line_edit.returnPressed.connect(
-        	lambda: self.set_Gain1(eng_notation.str_to_num(str(self._Gain1_line_edit.text().toAscii()))))
+        	lambda: self.set_Gain1(eng_notation.str_to_num(str(self._Gain1_line_edit.text()))))
         self.top_grid_layout.addWidget(self._Gain1_tool_bar, 0, 0, 1, 2)
         for r in range(0, 1):
             self.top_grid_layout.setRowStretch(r, 1)
@@ -141,7 +141,7 @@ class NsfPing(gr.top_block, Qt.QWidget):
         self._Attn1_line_edit = Qt.QLineEdit(str(self.Attn1))
         self._Attn1_tool_bar.addWidget(self._Attn1_line_edit)
         self._Attn1_line_edit.returnPressed.connect(
-        	lambda: self.set_Attn1(eng_notation.str_to_num(str(self._Attn1_line_edit.text().toAscii()))))
+        	lambda: self.set_Attn1(eng_notation.str_to_num(str(self._Attn1_line_edit.text()))))
         self.top_grid_layout.addWidget(self._Attn1_tool_bar, 1, 0, 1, 2)
         for r in range(1, 2):
             self.top_grid_layout.setRowStretch(r, 1)
@@ -305,7 +305,7 @@ class NsfPing(gr.top_block, Qt.QWidget):
         self._OffsetMHz_line_edit = Qt.QLineEdit(str(self.OffsetMHz))
         self._OffsetMHz_tool_bar.addWidget(self._OffsetMHz_line_edit)
         self._OffsetMHz_line_edit.returnPressed.connect(
-        	lambda: self.set_OffsetMHz(eng_notation.str_to_num(str(self._OffsetMHz_line_edit.text().toAscii()))))
+        	lambda: self.set_OffsetMHz(eng_notation.str_to_num(str(self._OffsetMHz_line_edit.text()))))
         self.top_grid_layout.addWidget(self._OffsetMHz_tool_bar, 1, 2, 1, 2)
         for r in range(1, 2):
             self.top_grid_layout.setRowStretch(r, 1)
@@ -316,7 +316,7 @@ class NsfPing(gr.top_block, Qt.QWidget):
         self._FreqMHz_line_edit = Qt.QLineEdit(str(self.FreqMHz))
         self._FreqMHz_tool_bar.addWidget(self._FreqMHz_line_edit)
         self._FreqMHz_line_edit.returnPressed.connect(
-        	lambda: self.set_FreqMHz(eng_notation.str_to_num(str(self._FreqMHz_line_edit.text().toAscii()))))
+        	lambda: self.set_FreqMHz(eng_notation.str_to_num(str(self._FreqMHz_line_edit.text()))))
         self.top_grid_layout.addWidget(self._FreqMHz_tool_bar, 0, 2, 1, 2)
         for r in range(0, 1):
             self.top_grid_layout.setRowStretch(r, 1)

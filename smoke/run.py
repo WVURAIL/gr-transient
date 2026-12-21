@@ -64,7 +64,7 @@ def stub(name, **kw):
     m.__dict__.update(kw)
 
     def get(n):
-        if "source" in n:
+        if "source" in n or n.startswith("rsp"):
             return source
         raise AttributeError(n)
     m.__getattr__ = get
@@ -74,7 +74,7 @@ def stub(name, **kw):
 
 
 for n in ("osmosdr", "sdrplay", "gnuradio.sdrplay3", "limesdr", "airspy"):
-    stub(n, time_spec_t=TimeSpec, ALL_MBOARDS=0, device=str, find=lambda *a: [])
+    stub(n, time_spec_t=TimeSpec, stream_args=TimeSpec, ALL_MBOARDS=0, device=str, find=lambda *a: [])
 stub("gnuradio.audio", sink=fake("fake sink", 1, 0, gr.sizeof_float))
 stub("gnuradio.soapy")
 from gnuradio import iio, radio_astro  # noqa: E402
@@ -90,8 +90,7 @@ if not hasattr(radio_astro, "hdf5_sink"):
 for n in ("pluto_source", "fmcomms2_source_fc32", "fmcomms2_source"):
     setattr(iio, n, source)
 for n in ("pluto_sink", "fmcomms2_sink_fc32"):
-    if hasattr(iio, n):
-        setattr(iio, n, fake("fake sink", 1, 0, gr.sizeof_gr_complex))
+    setattr(iio, n, fake("fake sink", 1, 0, gr.sizeof_gr_complex))
 
 try:
     qt = "Qt.QWidget" in src
@@ -110,9 +109,33 @@ try:
         if qt:
             app.processEvents()
         time.sleep(0.02)
+    bad = []
+    pressed = 0
+
+    def press(name, fn, *a):
+        global pressed
+        pressed += 1
+        try:
+            fn(*a)
+        except Exception as e:
+            x = [y for y in traceback.extract_tb(e.__traceback__) if y.filename == f]
+            bad.append("%s: %s %s @%s" % (name, type(e).__name__, str(e).splitlines()[0][:90], x[-1].lineno if x else "?"))
+    for n in sorted(vars(C[0])):
+        if n.startswith("set_") and hasattr(tb, "get_" + n[4:]):
+            press(n, getattr(tb, n), getattr(tb, "get_" + n[4:])())
+    if qt:
+        sys.excepthook = lambda t, v, k: bad.append("control: %s %s @%s" % (t.__name__, str(v)[:90], [y.lineno for y in traceback.extract_tb(k) if y.filename == f][-1:]))
+        for w in tb.findChildren(Qt.QLineEdit):
+            if w.objectName() != "qt_spinbox_lineedit":
+                press("text box", w.returnPressed.emit)
+        for w in tb.findChildren(Qt.QComboBox):
+            press("menu", w.currentIndexChanged[int].emit, w.currentIndex())
+        for w in tb.findChildren(Qt.QPushButton):
+            press("button", w.click)
+        app.processEvents()
     tb.stop()
     tb.wait()
-    res = "RUNS"
+    res = "RUNS, %d controls pressed" % pressed + ("" if not bad else ", %d FAIL: " % len(bad) + "; ".join(bad)[:330])
 except BaseException as e:
     tr = [x for x in traceback.extract_tb(e.__traceback__) if x.filename == f]
     msg = (str(e).strip().splitlines() or [""])[0][:170]
