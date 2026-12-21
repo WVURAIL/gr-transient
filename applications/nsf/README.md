@@ -68,8 +68,10 @@ The build tests the research library; hardware acquisition requires a separate o
 
 ## Historical variants
 
-These XML graphs and older generated programs remain as design references.
-They require conversion, dependency review, and testing before use with GNU Radio 3.10.
+The XML graphs remain as design references and need conversion before use with GNU Radio 3.10.
+The saved Python programs run on GNU Radio 3.10 and use the same radio drivers as the current programs: [gr-sdrplay3](https://github.com/fventuri/gr-sdrplay3) for the SDRplay and [SoapyPlutoSDR](https://github.com/pothosware/SoapyPlutoSDR) for the Pluto.
+They have been tested with simulated radios only.
+In the 90 programs, `Gain1` is the RSP1A's LNA step, 0 to 8 near 1420 MHz. In the 80 programs it is an attenuation in dB.
 The earlier Integrate 90 source graph is available from the historical source link below.
 The saved Python program and historical graph are separate revisions; their behavior has not been established as identical.
 Run any ported version from the same shared `configuration` directory.
