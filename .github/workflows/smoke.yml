@@ -17,6 +17,8 @@ jobs:
           export GRC_BLOCKS_PATH=/tmp/ds/grc
           python3 smoke/port.py 2>&1 | grep -aE "^P\||Traceback|Error|^  File"
           xvfb-run -a python3 smoke/shots.py 2>&1 | grep -aE "^S\||Traceback|Error|^  File"
+          rm -f smoke/bench/*.py smoke/gr_testbenches/*.py
+          for f in smoke/bench/*.grc smoke/gr_testbenches/*.grc; do grcc -o $(dirname $f) $f 2>&1 | grep -iE "error|warn|deprec" | sort -u | sed "s|^|G\|$f: |"; done
           bash smoke/all.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
