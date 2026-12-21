@@ -1,0 +1,2 @@
+cd /tmp; p=$GITHUB_WORKSPACE/smoke/gr_testbenches/top_block.py; export QT_QPA_PLATFORM=xcb
+for sig in INT TERM; do xvfb-run -a python3 -u $p > out.txt 2>&1 & sleep 9; q=$(pgrep -f "python3 -u .*top_block.py" | tail -1); kill -$sig $q; for i in $(seq 20); do kill -0 $q 2>/dev/null || break; sleep .5; done; if kill -0 $q 2>/dev/null; then echo "B|$sig still running"; kill -9 $q; else wait %% ; echo "B|$sig stopped, exit $?"; fi; sort out.txt | uniq -c | head -8 | sed 's/^/B|/'; done
