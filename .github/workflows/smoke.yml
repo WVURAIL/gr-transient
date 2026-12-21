@@ -1,0 +1,17 @@
+name: Open old graphs
+on: { push: { branches: [tmp-graph-check] } }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          mkdir -p /tmp/src; for r in dspira dspira-software dspira-site dspira-lessons gr-dspira gr-transient radio-research-software; do git clone -q --depth 1 https://github.com/WVURAIL/$r /tmp/src/$r & done
+          sudo apt-get update -q > /dev/null
+          sudo apt-get install -y -q --no-install-recommends gnuradio gr-osmosdr gr-limesdr python3-lxml python3-mako python3-yaml > /dev/null
+          wait
+          python3 -c 'from gnuradio import gr; print(gr.version())'
+          export GRC_BLOCKS_PATH=$PWD/grc:/tmp/src/dspira-software/grc
+          python3 smoke/check.py 2>&1 | grep -aE "^G\||Traceback|Error"
