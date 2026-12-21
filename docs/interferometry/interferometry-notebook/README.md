@@ -26,6 +26,7 @@ The copy has the same text and examples. These parts changed on December 21, 202
 
 - `print` statements, whole-number division, the plot style and font names, the unit impulses, and the slider code follow current versions.
 - The uv plots are corrected. The original passes the azimuth of each baseline as its elevation, and measures it from east instead of north. At transit this gives u = 0 for every baseline. The uv plots saved in the original have this error.
+- The axes of the uv plots now show every point. The original cut off the longest baselines.
 
 ## Sources and attribution
 
