@@ -113,8 +113,8 @@ historical documentation.
 The six graphs in [the bench folder](../../examples/transients/bench/) were
 GNU Radio 3.7 files and now run in GNU Radio 3.10. The
 [bench README](../../examples/transients/bench/README.md) says how to run them and
-what changed. The generated `../../examples/transients/bench/legacy_bench.py` is a
-Python 2 file kept for provenance and does not run today.
+what changed. The generated program there, `legacy_bench.py`, was Python 2 and now
+runs in Python 3.
 
 The rest of the `dedisperse` branch was **not** merged: the `dedispersed` and
 `dedispersion_old` blocks, their SWIG bindings and the `.xml` block
