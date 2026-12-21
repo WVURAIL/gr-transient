@@ -2,6 +2,7 @@
 
 These GNU Radio 3.7-era graphs are design references and require porting before current use.
 Their original parameters and absolute data paths remain unchanged.
+The variable `sinc_window` was `sinc` in the originals. That name made it depend on itself.
 
 | File | Purpose |
 | --- | --- |

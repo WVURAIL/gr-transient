@@ -75,7 +75,7 @@ class top_block(gr.top_block, Qt.QWidget):
         self.vec_length = vec_length = 400
         self.sinc_sample_locations = sinc_sample_locations = np.arange(-np.pi*4/2.0, np.pi*4/2.0, np.pi/vec_length)
         self.timenow = timenow = datetime.now().strftime("%Y-%m-%d_%H.%M.%S")
-        self.sinc = sinc = np.sinc(sinc_sample_locations/np.pi)
+        self.sinc_window = sinc_window = np.sinc(sinc_sample_locations/np.pi)
         self.prefix = prefix = "/home/dspradio/grc_data/"
         self.samp_rate = samp_rate = 10e6
         self.recfile = recfile = prefix + timenow + "rtl_drift.h5"
@@ -83,7 +83,7 @@ class top_block(gr.top_block, Qt.QWidget):
         self.dm_number = dm_number = 1
         self.display_integration = display_integration = 0.0002
         self.delay1 = delay1 = 0
-        self.custom_window = custom_window = sinc*np.hamming(4*vec_length)
+        self.custom_window = custom_window = sinc_window*np.hamming(4*vec_length)
 
         ##################################################
         # Blocks
@@ -396,7 +396,7 @@ class top_block(gr.top_block, Qt.QWidget):
 
     def set_vec_length(self, vec_length):
         self.vec_length = vec_length
-        self.set_custom_window(self.sinc*np.hamming(4*self.vec_length))
+        self.set_custom_window(self.sinc_window*np.hamming(4*self.vec_length))
         self.set_sinc_sample_locations(np.arange(-np.pi*4/2.0, np.pi*4/2.0, np.pi/self.vec_length))
         self.blocks_multiply_const_vxx_0_3.set_k((self.custom_window[0:self.vec_length]))
         self.blocks_multiply_const_vxx_0_2_0.set_k((self.custom_window[-self.vec_length:]))
@@ -418,7 +418,7 @@ class top_block(gr.top_block, Qt.QWidget):
 
     def set_sinc_sample_locations(self, sinc_sample_locations):
         self.sinc_sample_locations = sinc_sample_locations
-        self.set_sinc(np.sinc(self.sinc_sample_locations/np.pi))
+        self.set_sinc_window(np.sinc(self.sinc_sample_locations/np.pi))
 
     def get_timenow(self):
         return self.timenow
@@ -427,13 +427,12 @@ class top_block(gr.top_block, Qt.QWidget):
         self.timenow = timenow
         self.set_recfile(self.prefix + self.timenow + "rtl_drift.h5")
 
-    def get_sinc(self):
-        return self.sinc
+    def get_sinc_window(self):
+        return self.sinc_window
 
-    def set_sinc(self, sinc):
-        self.sinc = sinc
-        self.set_custom_window(self.sinc*np.hamming(4*self.vec_length))
-        self.set_sinc(np.sinc(self.sinc_sample_locations/np.pi))
+    def set_sinc_window(self, sinc_window):
+        self.sinc_window = sinc_window
+        self.set_custom_window(self.sinc_window*np.hamming(4*self.vec_length))
 
     def get_prefix(self):
         return self.prefix
