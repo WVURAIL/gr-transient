@@ -1,7 +1,8 @@
 # GNURadio Test Benches
 
 The three flowgraphs open and run in GNU Radio 3.10. The dedispersion and detection code is inside each graph, so the modules in `gr_oot_modules` are not needed.
-Keep the folders together: the graphs read the samples in `../jupyter`.
+`top_block.py` is the same test as `Benchtesting.grc`, as a Python program. Run it with `python3 top_block.py`.
+Keep the folders together: the graphs and the program read the samples in `../jupyter`.
 The other bench graphs and a list of changes are in [radio-research-software](https://github.com/WVURAIL/radio-research-software/tree/main/examples/transients/bench).
 The figures and notes below are from 2019.
 
