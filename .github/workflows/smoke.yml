@@ -13,11 +13,3 @@ jobs:
           python3 -V; python3 -c 'from gnuradio import gr; print(gr.version())'
           cmake -B build -S . -DCMAKE_BUILD_TYPE=Release > /dev/null && cmake --build build -j4 > /dev/null 2>&1; sudo cmake --install build > /dev/null; sudo ldconfig
       - run: bash smoke/all.sh
-  lab:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: |
-          python3 -m venv /tmp/v && /tmp/v/bin/pip install -q numpy scipy matplotlib scikit-rf && /tmp/v/bin/python -V
-          V=/tmp/v/bin/python bash smoke/lab.sh

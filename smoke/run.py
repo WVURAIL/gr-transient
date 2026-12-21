@@ -55,7 +55,7 @@ source = fake("fake source", 0, 1, gr.sizeof_gr_complex)
 
 
 class TimeSpec:
-    def __init__(self, *a):
+    def __init__(self, *a, **k):
         pass
 
 
@@ -92,6 +92,8 @@ for n in ("pluto_source", "fmcomms2_source_fc32", "fmcomms2_source"):
 for n in ("pluto_sink", "fmcomms2_sink_fc32"):
     setattr(iio, n, fake("fake sink", 1, 0, gr.sizeof_gr_complex))
 
+blocks.file_source = lambda size, *a: fake("fake file", 0, 1, size)()      # the recordings are not in the repository
+
 try:
     qt = "Qt.QWidget" in src
     if qt:
@@ -115,6 +117,7 @@ try:
     def press(name, fn, *a):
         global pressed
         pressed += 1
+        print("PRESS", name, flush=True)
         try:
             fn(*a)
         except Exception as e:
@@ -125,12 +128,20 @@ try:
             press(n, getattr(tb, n), getattr(tb, "get_" + n[4:])())
     if qt:
         sys.excepthook = lambda t, v, k: bad.append("control: %s %s @%s" % (t.__name__, str(v)[:90], [y.lineno for y in traceback.extract_tb(k) if y.filename == f][-1:]))
-        for w in tb.findChildren(Qt.QLineEdit):
+        def ours(w):                     # leave out the plots' own pop-up settings windows
+            p = w
+            while p is not None and p is not tb:
+                if p.metaObject().className().endswith("DisplayForm") or isinstance(p, Qt.QDialog):
+                    return False
+                p = p.parent()
+            return True
+        app.processEvents()
+        for w in filter(ours, tb.findChildren(Qt.QLineEdit)):
             if w.objectName() != "qt_spinbox_lineedit":
                 press("text box", w.returnPressed.emit)
-        for w in tb.findChildren(Qt.QComboBox):
+        for w in filter(ours, tb.findChildren(Qt.QComboBox)):
             press("menu", w.currentIndexChanged[int].emit, w.currentIndex())
-        for w in tb.findChildren(Qt.QPushButton):
+        for w in filter(ours, tb.findChildren(Qt.QPushButton)):
             press("button", w.click)
         app.processEvents()
     tb.stop()

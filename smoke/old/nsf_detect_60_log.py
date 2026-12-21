@@ -324,9 +324,9 @@ class NsfDetectLog60(gr.top_block, Qt.QWidget):
         self.rtlsdr_source_0.set_bandwidth(Bandwidth, 0)
 
         (self.rtlsdr_source_0).set_processor_affinity([3])
-        self.radio_astro_ra_event_sink_0 = radio_astro.ra_event_sink(ObsName+".not", fftsize, Frequency*1.E-6, Bandwidth*1.E-6, EventMode, 'Event Detection', Observer, Telescope, Device, float(Gain1), Azimuth, Elevation)
-        self.radio_astro_ra_event_log_0 = radio_astro.ra_event_log('', 'Event Detection', fftsize, Bandwidth*1.e-6)
-        self.radio_astro_detect_0 = radio_astro.detect(fftsize, nsigma, Frequency, Bandwidth, fftsize*1.e-6/Bandwidth, Mode)
+        self.radio_astro_ra_event_sink_0 = radio_astro.ra_event_sink(ObsName+".not", fftsize, Frequency, Bandwidth, EventMode, 'Event Detection', Observer, Telescope, Device, float(Gain1), Azimuth, Elevation)
+        self.radio_astro_ra_event_log_0 = radio_astro.ra_event_log('', 'Event Detection', fftsize, Bandwidth)
+        self.radio_astro_detect_0 = radio_astro.detect(fftsize, nsigma, Frequency, Bandwidth, fftsize/Bandwidth, Mode)
         self.qtgui_time_sink_x_0_0 = qtgui.time_sink_c(
         	fftsize, #size
         	Bandwidth, #samp_rate
@@ -738,7 +738,7 @@ class NsfDetectLog60(gr.top_block, Qt.QWidget):
         self.Frequency = Frequency
         Qt.QMetaObject.invokeMethod(self._Frequency_line_edit, "setText", Qt.Q_ARG("QString", eng_notation.num_to_str(self.Frequency)))
         self.rtlsdr_source_0.set_center_freq(self.Frequency, 0)
-        self.radio_astro_ra_event_sink_0.set_frequency( self.Frequency*1.E-6)
+        self.radio_astro_ra_event_sink_0.set_frequency( self.Frequency)
         self.radio_astro_detect_0.set_freq( self.Frequency)
         self._Frequencys_config = configparser.ConfigParser()
         self._Frequencys_config.read(self.ConfigFile)
@@ -791,8 +791,8 @@ class NsfDetectLog60(gr.top_block, Qt.QWidget):
         Qt.QMetaObject.invokeMethod(self._Bandwidth_line_edit, "setText", Qt.Q_ARG("QString", eng_notation.num_to_str(self.Bandwidth)))
         self.rtlsdr_source_0.set_sample_rate(self.Bandwidth)
         self.rtlsdr_source_0.set_bandwidth(self.Bandwidth, 0)
-        self.radio_astro_ra_event_sink_0.set_sample_rate( self.Bandwidth*1.E-6)
-        self.radio_astro_ra_event_log_0.set_sample_rate( self.Bandwidth*1.e-6)
+        self.radio_astro_ra_event_sink_0.set_sample_rate( self.Bandwidth)
+        self.radio_astro_ra_event_log_0.set_sample_rate( self.Bandwidth)
         self.radio_astro_detect_0.set_bw( self.Bandwidth)
         self.qtgui_time_sink_x_0_0.set_samp_rate(self.Bandwidth)
         self._Bandwidths_config = configparser.ConfigParser()
