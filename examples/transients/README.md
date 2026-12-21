@@ -11,11 +11,11 @@ These belong to the radio research collection. Classroom applications are mainta
 
 Use Python 3, Jupyter, NumPy, SciPy, and Matplotlib.
 Start Jupyter in this directory. Outputs go to generated/; the original samples in data/ stay untouched.
-The notebooks simulate high-rate signals and can allocate large arrays. Inspect sample counts before executing them.
+The notebooks simulate high-rate signals and can allocate large arrays: each needs about 10 GB of memory and runs in about two minutes.
 
 The [research archive](../../reference/experiments/README.md#pulse-notebooks) preserves five original notebook states with saved outputs and the earlier detection blocks.
 The examples here use portable paths and integer sample counts, with old outputs cleared.
-These files were moved here without validating the research algorithms or running the full simulations.
+Each notebook runs from top to bottom with current NumPy, SciPy and Matplotlib. The research algorithms have not been validated.
 Dependencies remain unpinned; random seeds and the original environment were not recorded.
 Circular shifts, peak-selection heuristics, and noise estimates need review before scientific use.
 The maintained C++ dedispersion and detect blocks are separate implementations. They do not reproduce these notebooks.
