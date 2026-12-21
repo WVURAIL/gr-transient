@@ -11,7 +11,7 @@ def ri(n): open(n,"w").write("".join(f"{x:.0f} {z.real} {z.imag} 2 0.1 0.01 0 {z
 for n in ("a.txt","b.txt"): lm(n)
 for n in ("c.txt","d.txt"): ri(n)
 def nf(n): np.save(n,np.c_[f/1e6,np.full(60,20.),np.full(60,1.2)])
-nf("n.npy"); open("ads.txt","w").write("".join(f"{x:.0f} 1.1 0.2 30 5\n" for x in f))
+open("n.npy","w").write("".join(f"{x/1e6},20.0,1.2\n" for x in f)); open("ads.txt","w").write("".join(f"{x:.0f} 1.1 0.2 30 5\n" for x in f))
 def t(name,fn,*a,**k):
     plt.close("all")
     try: r=fn(*a,**k); print("ok  ",name); return r
@@ -23,8 +23,8 @@ t("antpy s_smith",antpy.plot_s_smith,s,"x"); t("antpy impedance",antpy.getImpeda
 for g,n in ((antpy.read_logmag_data_from_files,"a.txt"),(antpy.read_smith_data_from_files,"c.txt"),(antpy.read_nf_data_from_ADS_files,"ads.txt")): t("antpy "+g.__name__,g,n)
 t("plots rect",m.plot_rectangular,f,s.real,"x","y","t"); t("plots cplx",m.plot_complex_rectangular,s); t("plots smith s",m.plot_smith,s,show_legend=False); t("plots save",m.save_all_figs,"./",["png"])
 L=["a.txt","b.txt"]; I=["c.txt","d.txt"]; lab=["one","two"]; y=None
-t("logmag mult",m.plt_logmag_mult,L,lab,y,y,y,y,"./"); t("logmag meas sim",m.plt_logmag_meas_sim_mult,L,L,lab*2,y,y,y,y,"./"); t("logmag range",m.plt_logmag_meas_sim_mult_freq_range,L,L,lab*2,[.4,.8],y,y,y,y,"./")
+t("logmag mult",m.plt_logmag_mult,L,lab,[-40,20],[-40,20],[-40,20],[-40,20],"./"); t("logmag meas sim",m.plt_logmag_meas_sim_mult,L,L,lab*2,[-40,20],[-40,20],[-40,20],[-40,20],"./"); t("logmag range",m.plt_logmag_meas_sim_mult_freq_range,L,L,lab*2,[.4,.8],[-40,20],[-40,20],[-40,20],[-40,20],"./")
 t("smith mult",m.plt_smith_mult,I,lab,"./"); t("smith meas sim",m.plt_smith_meas_sim_mult,I,I,lab*2,"./"); t("smith range",m.plt_smith_meas_sim_mult_freq_range,I,I,lab*2,"./")
 t("nf meas",m.plot_nf_no_sim,["n.npy"],["one"]); t("nf meas sim",m.plot_nf_meas_and_sim,["n.npy"],["ads.txt"],["one","sim"])
-t("K meas",m.plot_stab_fact_meas,I,"K",lab,y,"./"); t("mu",m.plot_mu_meas_sim,I,I,"mu",lab*2,y,"./")
+t("K meas",m.plot_stab_fact_meas,I,"K",lab*2,y,"./"); t("mu",m.plot_mu_meas_sim,I,I,"mu",lab*2,y,"./")
 print(len(os.listdir(".")),"files made")
