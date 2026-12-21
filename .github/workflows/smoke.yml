@@ -13,8 +13,7 @@ jobs:
           python3 -V; python3 -c 'from gnuradio import gr; print(gr.version())'
           git clone -q --depth 1 https://github.com/fventuri/gr-sdrplay3 /tmp/sdrplay3
           export GRC_BLOCKS_PATH=$PWD/grc:/tmp/sdrplay3/grc
-          python3 smoke/convert.py smoke/old/*.grc 2>&1 | tail -60
-          for g in NsfDetectHist60 NsfDetectLog60 vectordemo_c; do grcc -o smoke/out smoke/out/$g.grc 2>&1 | grep -iE "error|warn" | sed 's/^/NOTE|/'; done
+          mkdir -p smoke/out; for g in smoke/final/*.grc; do grcc -o smoke/out $g 2>&1 | grep -iE "error|warn" | sed 's/^/NOTE|/'; done
           echo "BEGINFILES"; tar -C smoke/out -czf - . | base64 -w 120 | sed 's/^/B64|/'
           ls smoke/out/*.py > /dev/null   # stop here when nothing was generated
           cmake -B build -S . -DCMAKE_BUILD_TYPE=Release > /dev/null && cmake --build build -j4 > /dev/null 2>&1; sudo cmake --install build > /dev/null; sudo ldconfig
