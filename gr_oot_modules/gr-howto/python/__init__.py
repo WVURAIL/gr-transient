@@ -26,13 +26,13 @@ description here (python/__init__.py).
 # import swig generated symbols into the howto namespace
 try:
 	# this might fail if the module is python-only
-	from howto_swig import *
+	from .howto_swig import *
 except ImportError:
 	pass
 
 # import any pure python here
-from square_ff import square_ff
-from Jans_to_Joule import Jans_to_Joule
-from general import general
-from decimator import decimator
+from .square_ff import square_ff
+from .Jans_to_Joule import Jans_to_Joule
+from .general import general
+from .decimator import decimator
 #

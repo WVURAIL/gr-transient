@@ -6,7 +6,7 @@
 # Generated: Sat Jul 13 12:53:42 2019
 ##################################################
 
-from distutils.version import StrictVersion
+from packaging.version import Version as StrictVersion
 
 if __name__ == '__main__':
     import ctypes
@@ -16,7 +16,7 @@ if __name__ == '__main__':
             x11 = ctypes.cdll.LoadLibrary('libX11.so')
             x11.XInitThreads()
         except:
-            print "Warning: failed to XInitThreads()"
+            print("Warning: failed to XInitThreads()")
 
 from PyQt5 import Qt
 from PyQt5 import Qt, QtCore
@@ -115,7 +115,7 @@ class top_block(gr.top_block, Qt.QWidget):
                   "magenta", "yellow", "dark red", "dark green", "dark blue"]
         alphas = [1.0, 1.0, 1.0, 1.0, 1.0,
                   1.0, 1.0, 1.0, 1.0, 1.0]
-        for i in xrange(2):
+        for i in range(2):
             if len(labels[i]) == 0:
                 self.qtgui_vector_sink_f_0_1.set_line_label(i, "Data {0}".format(i))
             else:
@@ -124,7 +124,7 @@ class top_block(gr.top_block, Qt.QWidget):
             self.qtgui_vector_sink_f_0_1.set_line_color(i, colors[i])
             self.qtgui_vector_sink_f_0_1.set_line_alpha(i, alphas[i])
 
-        self._qtgui_vector_sink_f_0_1_win = sip.wrapinstance(self.qtgui_vector_sink_f_0_1.pyqwidget(), Qt.QWidget)
+        self._qtgui_vector_sink_f_0_1_win = sip.wrapinstance(self.qtgui_vector_sink_f_0_1.qwidget(), Qt.QWidget)
         self.top_layout.addWidget(self._qtgui_vector_sink_f_0_1_win)
         self.qtgui_time_sink_x_0_2 = qtgui.time_sink_f(
         	750, #size
@@ -137,7 +137,7 @@ class top_block(gr.top_block, Qt.QWidget):
 
         self.qtgui_time_sink_x_0_2.set_y_label('Amplitude', "")
 
-        self.qtgui_time_sink_x_0_2.enable_tags(-1, True)
+        self.qtgui_time_sink_x_0_2.enable_tags(True)
         self.qtgui_time_sink_x_0_2.set_trigger_mode(qtgui.TRIG_MODE_FREE, qtgui.TRIG_SLOPE_POS, 0.0, 0, 0, "")
         self.qtgui_time_sink_x_0_2.enable_autoscale(True)
         self.qtgui_time_sink_x_0_2.enable_grid(False)
@@ -161,7 +161,7 @@ class top_block(gr.top_block, Qt.QWidget):
         alphas = [1.0, 1.0, 1.0, 1.0, 1.0,
                   1.0, 1.0, 1.0, 1.0, 1.0]
 
-        for i in xrange(1):
+        for i in range(1):
             if len(labels[i]) == 0:
                 self.qtgui_time_sink_x_0_2.set_line_label(i, "Data {0}".format(i))
             else:
@@ -172,7 +172,7 @@ class top_block(gr.top_block, Qt.QWidget):
             self.qtgui_time_sink_x_0_2.set_line_marker(i, markers[i])
             self.qtgui_time_sink_x_0_2.set_line_alpha(i, alphas[i])
 
-        self._qtgui_time_sink_x_0_2_win = sip.wrapinstance(self.qtgui_time_sink_x_0_2.pyqwidget(), Qt.QWidget)
+        self._qtgui_time_sink_x_0_2_win = sip.wrapinstance(self.qtgui_time_sink_x_0_2.qwidget(), Qt.QWidget)
         self.top_layout.addWidget(self._qtgui_time_sink_x_0_2_win)
         self.qtgui_time_sink_x_0_1 = qtgui.time_sink_f(
         	750, #size
@@ -185,7 +185,7 @@ class top_block(gr.top_block, Qt.QWidget):
 
         self.qtgui_time_sink_x_0_1.set_y_label('Amplitude', "")
 
-        self.qtgui_time_sink_x_0_1.enable_tags(-1, True)
+        self.qtgui_time_sink_x_0_1.enable_tags(True)
         self.qtgui_time_sink_x_0_1.set_trigger_mode(qtgui.TRIG_MODE_FREE, qtgui.TRIG_SLOPE_POS, 0.0, 0, 0, "")
         self.qtgui_time_sink_x_0_1.enable_autoscale(True)
         self.qtgui_time_sink_x_0_1.enable_grid(False)
@@ -209,7 +209,7 @@ class top_block(gr.top_block, Qt.QWidget):
         alphas = [1.0, 1.0, 1.0, 1.0, 1.0,
                   1.0, 1.0, 1.0, 1.0, 1.0]
 
-        for i in xrange(1):
+        for i in range(1):
             if len(labels[i]) == 0:
                 self.qtgui_time_sink_x_0_1.set_line_label(i, "Data {0}".format(i))
             else:
@@ -220,7 +220,7 @@ class top_block(gr.top_block, Qt.QWidget):
             self.qtgui_time_sink_x_0_1.set_line_marker(i, markers[i])
             self.qtgui_time_sink_x_0_1.set_line_alpha(i, alphas[i])
 
-        self._qtgui_time_sink_x_0_1_win = sip.wrapinstance(self.qtgui_time_sink_x_0_1.pyqwidget(), Qt.QWidget)
+        self._qtgui_time_sink_x_0_1_win = sip.wrapinstance(self.qtgui_time_sink_x_0_1.qwidget(), Qt.QWidget)
         self.top_layout.addWidget(self._qtgui_time_sink_x_0_1_win)
         self.fft_vxx_0_0 = fft.fft_vcc(400, True, (window.rectangular(vec_length)), True, 1)
         self.fft_vxx_0 = fft.fft_vcc(400, True, (window.rectangular(vec_length)), True, 1)

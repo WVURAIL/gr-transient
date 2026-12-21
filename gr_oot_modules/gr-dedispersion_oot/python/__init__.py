@@ -26,12 +26,12 @@ description here (python/__init__.py).
 # import swig generated symbols into the dedispersion_oot namespace
 try:
 	# this might fail if the module is python-only
-	from dedispersion_oot_swig import *
+	from .dedispersion_oot_swig import *
 except ImportError:
 	pass
 
 # import any pure python here
-from dedisperse_roll import dedisperse_roll
-from Pulse_Detection import Pulse_Detection
-from Kelvin_to_Janskey import Kelvin_to_Janskey
+from .dedisperse_roll import dedisperse_roll
+from .Pulse_Detection import Pulse_Detection
+from .Kelvin_to_Janskey import Kelvin_to_Janskey
 #
