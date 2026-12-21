@@ -12,7 +12,7 @@ COMMON = dict(affinity='', alias='', comment='', maxoutbuf='0', minoutbuf='0')
 def rsp1a(gaps):
     return dict(COMMON, AGC='False', agc_set_point='-30', bandwidth='8000e3', biasT='bool(BiasOn)', center_freq='Frequency',
                 dab_notch_filter='bool(DabNotch)', dc_offset_mode='bool(DcOffsetMode)', debug_mode='bool(DebugOn)', freq_corr='0',
-                if_gRdB='IF_attn', iq_balance_mode='bool(IQMode)', output_type='fc32', rf_gR_mode='LNA', rf_gRLNA='Gain1',
+                if_gRdB='IF_attn', iq_balance_mode='bool(IQMode)', output_type='fc32', rf_gR_mode='LNA', rf_gRLNA='int(Gain1)',
                 rf_notch_filter='bool(BroadcastNotch)', rsp_selector='', sample_rate='Bandwidth',
                 sample_sequence_gaps_check=str(gaps), show_gain_changes='True')
 
