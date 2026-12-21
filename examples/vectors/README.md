@@ -7,7 +7,7 @@ Review the graph dependencies before generating or running an example. Receiver 
 | Example | Files | Format |
 | --- | --- | --- |
 | `nsf_ping` | [Graph](legacy/nsf_ping.grc) · [Python](legacy/nsf_ping.py) | YAML; transmits a test signal with a Pluto |
-| `vector_demo_complex` | [Graph](legacy/vector_demo_complex.grc) | Legacy XML; needs porting |
+| `vector_demo_complex` | [Graph](legacy/vector_demo_complex.grc) | YAML |
 | `vector_demo` | [Graph](vector_demo.grc) · [Python](vector_demo.py) | YAML |
 | `vector_demo_bokeh` | [Graph](vector_demo_bokeh.grc) | YAML |
 | `vector_demo_complex_2` | [Graph](vector_demo_complex_2.grc) · [Python](vector_demo_complex_2.py) | YAML |

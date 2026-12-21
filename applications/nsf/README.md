@@ -68,8 +68,8 @@ The build tests the research library; hardware acquisition requires a separate o
 
 ## Historical variants
 
-The Detect 90, Watch 90 and 45 histogram graphs open and generate in GNU Radio 3.10.
-The two 60 graphs are still GNU Radio 3.7 XML and need conversion before use.
+The graphs in the `legacy` folder open and generate in GNU Radio 3.10.
+The two 60 graphs use gr-osmosdr, as the current Detect 60 graph does.
 The saved Python programs also run on GNU Radio 3.10. The SDRplay and Pluto variants use the same radio drivers as the current programs: [gr-sdrplay3](https://github.com/fventuri/gr-sdrplay3) for the SDRplay and [SoapyPlutoSDR](https://github.com/pothosware/SoapyPlutoSDR) for the Pluto.
 They have been tested with simulated radios only.
 In the 90 programs, `Gain1` is the RSP1A's LNA step, 0 to 8 near 1420 MHz. In the 80 programs it is an attenuation in dB.
@@ -81,7 +81,7 @@ Run any ported version from the same shared `configuration` directory.
 | Application | Source graph | Saved Python |
 | --- | --- | --- |
 | `nsf_detect_45_histogram` | [Graph](flowgraphs/legacy/nsf_detect_45_histogram.grc) | [Python](python/legacy/nsf_detect_45_histogram.py) |
-| `nsf_detect_60_histogram` | [Graph](flowgraphs/legacy/nsf_detect_60_histogram.grc) | Not retained |
+| `nsf_detect_60_histogram` | [Graph](flowgraphs/legacy/nsf_detect_60_histogram.grc) | Generate from the graph |
 | `nsf_detect_60_log` | [Graph](flowgraphs/legacy/nsf_detect_60_log.grc) | [Python](python/legacy/nsf_detect_60_log.py) |
 | `nsf_detect_90` | [Graph](flowgraphs/legacy/nsf_detect_90.grc) | [Python](python/legacy/nsf_detect_90.py) |
 | `nsf_integrate_90` | [Historical graph](https://raw.githubusercontent.com/WVURAIL/radio-research-software/9011f194a58e6d7f5f14bd908b4468dec440ed13/examples/NsfIntegrate90.grc) | [Python](python/legacy/nsf_integrate_90.py) |
