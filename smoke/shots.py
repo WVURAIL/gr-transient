@@ -5,6 +5,12 @@ gi.require_version('PangoCairo', '1.0')
 from gnuradio import gr
 from gnuradio.grc.gui.Platform import Platform
 from gnuradio.grc.gui import Utils
+from gnuradio.grc.gui.canvas import flowgraph as canvas
+from gi.repository import Gtk, Gio
+Gtk.init([])
+app = Gtk.Application(application_id='org.example.shots', flags=Gio.ApplicationFlags.NON_UNIQUE)
+app.set_default()
+canvas._ContextMenu = lambda window: None
 p = Platform(version=gr.version(), version_parts=(gr.major_version(), gr.api_version(), gr.minor_version()), prefs=gr.prefs(), install_prefix=gr.prefix())
 p.build_library()
 os.makedirs('smoke/png', exist_ok=True)

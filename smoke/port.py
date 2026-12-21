@@ -80,7 +80,7 @@ for name, job in JOBS.items():
         for old, (new, src, params) in job['new'].items():
             b = blocks[old]
             assert b['id'].startswith(('dedispersion_oot_', 'radio_astro_')), b['id']
-            b.update(id='epy_block', name=new, parameters=dict(params, _source_code=SRC[src], comment=b['parameters'].get('comment', '')))
+            b.update(id='epy_block', name=new, parameters=dict(dict(f_obs='1400.0', bw='10.0', time_length='0.15') if src == 'dedisperse' else {}, **params, _source_code=SRC[src], comment=b['parameters'].get('comment', '')))
             rename[old] = new
         for old, change in job['change'].items():
             for k in change:
