@@ -1,0 +1,30 @@
+name: Legacy bench
+on: { push: { branches: [tmp-legacy-bench] } }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env: { QT_QPA_PLATFORM: offscreen }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          sudo apt-get update -q > /dev/null
+          sudo apt-get install -y -q --no-install-recommends gnuradio python3-pyqt5 python3-pyqt5.sip python3-scipy fonts-dejavu-core x11-utils > /dev/null
+          python3 --version
+          python3 smoke/t.py 2>&1 | grep -aE "^T\||Error|Traceback|^  File|arn"
+          P=$PWD/examples/transients/bench/legacy_bench.py; cd /tmp
+          for s in INT TERM; do python3 $P > out_$s 2>&1 & p=$!; sleep 8; cp /proc/$p/status st 2>/dev/null; kill -$s $p; timeout 20 tail --pid=$p -f /dev/null; wait $p; echo "T| started from another folder, stopped with $s: exit $?, $(grep Threads st)"; sed 's/^/T| said: /' out_$s | head; done
+          python3 - $P <<'X'
+          import runpy, sys
+          from PyQt5 import Qt
+          path = sys.argv[1]; sys.argv = [path]
+          class App(Qt.QApplication):
+              def __init__(self, a):
+                  super().__init__(a); Qt.QTimer.singleShot(6000, self.closeAllWindows)
+          Qt.QApplication = App
+          runpy.run_path(path, run_name='__main__'); print('T| window closed, program ended by itself')
+          X
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with: { name: window, path: smoke/window.png }
