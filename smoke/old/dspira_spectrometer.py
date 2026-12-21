@@ -81,7 +81,7 @@ class spectrometer(gr.top_block, Qt.QWidget):
         ##################################################
         # Blocks
         ##################################################
-        self.radio_astro_hdf5_sink_0 = radio_astro.hdf5_sink(vec_length, recfile, 'AZ: 180, EL: 30', freq - samp_rate/2, samp_rate/vec_length, 'testing az el etc')
+        self.radio_astro_hdf5_sink_0 = radio_astro.hdf5_sink(float, 1, vec_length, 'True', recfile, 'AZ: 180, EL: 30', freq - samp_rate/2, samp_rate/vec_length, 'testing az el etc')
         self.qtgui_vector_sink_f_0 = qtgui.vector_sink_f(
             vec_length,
             freq - samp_rate/2,
@@ -129,7 +129,7 @@ class spectrometer(gr.top_block, Qt.QWidget):
         
         self.qtgui_time_sink_x_0.set_y_label('Amplitude', "")
         
-        self.qtgui_time_sink_x_0.enable_tags(-1, True)
+        self.qtgui_time_sink_x_0.enable_tags(True)
         self.qtgui_time_sink_x_0.set_trigger_mode(qtgui.TRIG_MODE_FREE, qtgui.TRIG_SLOPE_POS, 0.0, 0, 0, "")
         self.qtgui_time_sink_x_0.enable_autoscale(True)
         self.qtgui_time_sink_x_0.enable_grid(False)

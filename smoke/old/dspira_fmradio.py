@@ -95,8 +95,8 @@ class fmradio(gr.top_block, Qt.QWidget):
         self.rational_resampler_xxx_0 = filter.rational_resampler_ccc(
                 interpolation=12,
                 decimation=5,
-                taps=None,
-                fractional_bw=None,
+                taps=[],
+                fractional_bw=0,
         )
         self.qtgui_sink_x_0 = qtgui.sink_c(
         	1024, #fftsize

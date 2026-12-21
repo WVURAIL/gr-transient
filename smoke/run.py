@@ -15,7 +15,8 @@ h = tempfile.mkdtemp()
 os.environ["HOME"] = h
 os.environ["XDG_RUNTIME_DIR"] = h
 os.makedirs(h + "/.gnuradio", exist_ok=True)
-os.chdir(h)
+os.makedirs(h + "/a/b/c")
+os.chdir(h + "/a/b/c")
 sys.argv = [f]
 
 from gnuradio import blocks, gr  # noqa: E402
@@ -53,6 +54,11 @@ def dir_names(s):
 source = fake("fake source", 0, 1, gr.sizeof_gr_complex)
 
 
+class TimeSpec:
+    def __init__(self, *a):
+        pass
+
+
 def stub(name, **kw):
     m = types.ModuleType(name)
     m.__dict__.update(kw)
@@ -67,11 +73,20 @@ def stub(name, **kw):
         setattr(sys.modules["gnuradio"], name.split(".")[1], m)
 
 
-for n in ("osmosdr", "sdrplay", "sdrplay3", "limesdr", "airspy"):
-    stub(n)
+for n in ("osmosdr", "sdrplay", "gnuradio.sdrplay3", "limesdr", "airspy"):
+    stub(n, time_spec_t=TimeSpec, ALL_MBOARDS=0, device=str, find=lambda *a: [])
 stub("gnuradio.audio", sink=fake("fake sink", 1, 0, gr.sizeof_float))
 stub("gnuradio.soapy")
-from gnuradio import iio  # noqa: E402
+from gnuradio import iio, radio_astro  # noqa: E402
+top = os.environ["SMOKE"]
+sys.path.insert(0, top + "/mods")          # the gr-transient blocks, as the package dedispersion_oot
+spec = importlib.util.spec_from_file_location("hdf5_sink", top + "/hdf5_sink.py")   # this one is in gr-radio_astro
+hs = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(hs)
+if not hasattr(radio_astro, "hdf5_sink"):
+    def hdf5_sink(intype, n, v, toggle, fname, *a, **k):
+        return hs.hdf5_sink(intype, n, v, toggle, os.path.basename(fname), *a, **k)
+    radio_astro.hdf5_sink = hdf5_sink
 for n in ("pluto_source", "fmcomms2_source_fc32", "fmcomms2_source"):
     setattr(iio, n, source)
 for n in ("pluto_sink", "fmcomms2_sink_fc32"):

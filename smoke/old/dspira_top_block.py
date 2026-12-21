@@ -102,7 +102,7 @@ class top_block(gr.top_block, Qt.QWidget):
         [self.top_grid_layout.setColumnStretch(c,1) for c in range(3,4)]
         _mute_check_box = Qt.QCheckBox('Do not Let Signal Through')
         self._mute_choices = {True: True, False: False}
-        self._mute_choices_inv = dict((v,k) for k,v in self._mute_choices.iteritems())
+        self._mute_choices_inv = dict((v,k) for k,v in self._mute_choices.items())
         self._mute_callback = lambda i: Qt.QMetaObject.invokeMethod(_mute_check_box, "setChecked", Qt.Q_ARG("bool", self._mute_choices_inv[i]))
         self._mute_callback(self.mute)
         _mute_check_box.stateChanged.connect(lambda i: self.set_mute(self._mute_choices[bool(i)]))
@@ -121,7 +121,7 @@ class top_block(gr.top_block, Qt.QWidget):
 
         self.qtgui_time_sink_x_0_0.set_y_label('Amplitude', "")
 
-        self.qtgui_time_sink_x_0_0.enable_tags(-1, True)
+        self.qtgui_time_sink_x_0_0.enable_tags(True)
         self.qtgui_time_sink_x_0_0.set_trigger_mode(qtgui.TRIG_MODE_FREE, qtgui.TRIG_SLOPE_POS, 0.0, 0, 0, "")
         self.qtgui_time_sink_x_0_0.enable_autoscale(True)
         self.qtgui_time_sink_x_0_0.enable_grid(True)

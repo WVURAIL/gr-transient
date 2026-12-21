@@ -212,7 +212,7 @@ class NsfDetect90(gr.top_block, Qt.QWidget):
             self.top_grid_layout.setColumnStretch(c, 1)
         _IQMode_check_box = Qt.QCheckBox('IQMode')
         self._IQMode_choices = {True: True, False: False}
-        self._IQMode_choices_inv = dict((v,k) for k,v in self._IQMode_choices.iteritems())
+        self._IQMode_choices_inv = dict((v,k) for k,v in self._IQMode_choices.items())
         self._IQMode_callback = lambda i: Qt.QMetaObject.invokeMethod(_IQMode_check_box, "setChecked", Qt.Q_ARG("bool", self._IQMode_choices_inv[i]))
         self._IQMode_callback(self.IQMode)
         _IQMode_check_box.stateChanged.connect(lambda i: self.set_IQMode(self._IQMode_choices[bool(i)]))
@@ -256,7 +256,7 @@ class NsfDetect90(gr.top_block, Qt.QWidget):
             self.top_grid_layout.setColumnStretch(c, 1)
         _EventMode_check_box = Qt.QCheckBox('Event Write')
         self._EventMode_choices = {True: True, False: False}
-        self._EventMode_choices_inv = dict((v,k) for k,v in self._EventMode_choices.iteritems())
+        self._EventMode_choices_inv = dict((v,k) for k,v in self._EventMode_choices.items())
         self._EventMode_callback = lambda i: Qt.QMetaObject.invokeMethod(_EventMode_check_box, "setChecked", Qt.Q_ARG("bool", self._EventMode_choices_inv[i]))
         self._EventMode_callback(self.EventMode)
         _EventMode_check_box.stateChanged.connect(lambda i: self.set_EventMode(self._EventMode_choices[bool(i)]))
@@ -289,7 +289,7 @@ class NsfDetect90(gr.top_block, Qt.QWidget):
             self.top_grid_layout.setColumnStretch(c, 1)
         _DebugOn_check_box = Qt.QCheckBox('DebugOn')
         self._DebugOn_choices = {True: True, False: False}
-        self._DebugOn_choices_inv = dict((v,k) for k,v in self._DebugOn_choices.iteritems())
+        self._DebugOn_choices_inv = dict((v,k) for k,v in self._DebugOn_choices.items())
         self._DebugOn_callback = lambda i: Qt.QMetaObject.invokeMethod(_DebugOn_check_box, "setChecked", Qt.Q_ARG("bool", self._DebugOn_choices_inv[i]))
         self._DebugOn_callback(self.DebugOn)
         _DebugOn_check_box.stateChanged.connect(lambda i: self.set_DebugOn(self._DebugOn_choices[bool(i)]))
@@ -300,7 +300,7 @@ class NsfDetect90(gr.top_block, Qt.QWidget):
             self.top_grid_layout.setColumnStretch(c, 1)
         _DcOffsetMode_check_box = Qt.QCheckBox('DcOffsetMode')
         self._DcOffsetMode_choices = {True: True, False: False}
-        self._DcOffsetMode_choices_inv = dict((v,k) for k,v in self._DcOffsetMode_choices.iteritems())
+        self._DcOffsetMode_choices_inv = dict((v,k) for k,v in self._DcOffsetMode_choices.items())
         self._DcOffsetMode_callback = lambda i: Qt.QMetaObject.invokeMethod(_DcOffsetMode_check_box, "setChecked", Qt.Q_ARG("bool", self._DcOffsetMode_choices_inv[i]))
         self._DcOffsetMode_callback(self.DcOffsetMode)
         _DcOffsetMode_check_box.stateChanged.connect(lambda i: self.set_DcOffsetMode(self._DcOffsetMode_choices[bool(i)]))
@@ -311,7 +311,7 @@ class NsfDetect90(gr.top_block, Qt.QWidget):
             self.top_grid_layout.setColumnStretch(c, 1)
         _DabNotch_check_box = Qt.QCheckBox('DabNotch')
         self._DabNotch_choices = {True: True, False: False}
-        self._DabNotch_choices_inv = dict((v,k) for k,v in self._DabNotch_choices.iteritems())
+        self._DabNotch_choices_inv = dict((v,k) for k,v in self._DabNotch_choices.items())
         self._DabNotch_callback = lambda i: Qt.QMetaObject.invokeMethod(_DabNotch_check_box, "setChecked", Qt.Q_ARG("bool", self._DabNotch_choices_inv[i]))
         self._DabNotch_callback(self.DabNotch)
         _DabNotch_check_box.stateChanged.connect(lambda i: self.set_DabNotch(self._DabNotch_choices[bool(i)]))
@@ -322,7 +322,7 @@ class NsfDetect90(gr.top_block, Qt.QWidget):
             self.top_grid_layout.setColumnStretch(c, 1)
         _BroadcastNotch_check_box = Qt.QCheckBox('BroadcastNotch')
         self._BroadcastNotch_choices = {True: True, False: False}
-        self._BroadcastNotch_choices_inv = dict((v,k) for k,v in self._BroadcastNotch_choices.iteritems())
+        self._BroadcastNotch_choices_inv = dict((v,k) for k,v in self._BroadcastNotch_choices.items())
         self._BroadcastNotch_callback = lambda i: Qt.QMetaObject.invokeMethod(_BroadcastNotch_check_box, "setChecked", Qt.Q_ARG("bool", self._BroadcastNotch_choices_inv[i]))
         self._BroadcastNotch_callback(self.BroadcastNotch)
         _BroadcastNotch_check_box.stateChanged.connect(lambda i: self.set_BroadcastNotch(self._BroadcastNotch_choices[bool(i)]))
@@ -333,7 +333,7 @@ class NsfDetect90(gr.top_block, Qt.QWidget):
             self.top_grid_layout.setColumnStretch(c, 1)
         _BiasOn_check_box = Qt.QCheckBox('BiasOn')
         self._BiasOn_choices = {True: True, False: False}
-        self._BiasOn_choices_inv = dict((v,k) for k,v in self._BiasOn_choices.iteritems())
+        self._BiasOn_choices_inv = dict((v,k) for k,v in self._BiasOn_choices.items())
         self._BiasOn_callback = lambda i: Qt.QMetaObject.invokeMethod(_BiasOn_check_box, "setChecked", Qt.Q_ARG("bool", self._BiasOn_choices_inv[i]))
         self._BiasOn_callback(self.BiasOn)
         _BiasOn_check_box.stateChanged.connect(lambda i: self.set_BiasOn(self._BiasOn_choices[bool(i)]))
@@ -382,7 +382,7 @@ class NsfDetect90(gr.top_block, Qt.QWidget):
 
         self.qtgui_time_sink_x_0_0.set_y_label('Event', "")
 
-        self.qtgui_time_sink_x_0_0.enable_tags(-1, True)
+        self.qtgui_time_sink_x_0_0.enable_tags(True)
         self.qtgui_time_sink_x_0_0.set_trigger_mode(qtgui.TRIG_MODE_FREE, qtgui.TRIG_SLOPE_POS, 0.0, 0, 0, "")
         self.qtgui_time_sink_x_0_0.enable_autoscale(True)
         self.qtgui_time_sink_x_0_0.enable_grid(False)
