@@ -1,0 +1,28 @@
+name: Port bench graphs
+on: { push: { branches: [tmp-port-bench] } }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          sudo apt-get update -q > /dev/null
+          sudo apt-get install -y -q --no-install-recommends gnuradio gnuradio-dev cmake g++ python3-yaml python3-lxml python3-mako python3-h5py python3-matplotlib python3-ephem python3-pyqt5 python3-pyqt5.sip python3-pyqtgraph python3-packaging python3-scipy python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-pango-1.0 xvfb fonts-dejavu-core > /dev/null
+          python3 smoke/port.py 2>&1 | grep -aE "^P\||Traceback|Error" | grep -a "noise\|done\|valid False\|Error\|Traceback" | sed 's/^/without the recorder: /'
+          rm -rf smoke/bench smoke/gr_testbenches
+          git clone -q --depth 1 https://github.com/WVURAIL/dspira-software /tmp/ds
+          cmake -S /tmp/ds -B /tmp/ds/build -DPYTHON_EXECUTABLE=/usr/bin/python3 > /dev/null && cmake --build /tmp/ds/build > /dev/null && sudo cmake --install /tmp/ds/build > /dev/null
+          export GRC_BLOCKS_PATH=/tmp/ds/grc
+          python3 smoke/port.py 2>&1 | grep -aE "^P\||Traceback|Error|^  File"
+          xvfb-run -a python3 smoke/shots.py 2>&1 | grep -aE "^S\||Traceback|Error|^  File"
+          bash smoke/all.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ported
+          path: |
+            smoke/bench
+            smoke/gr_testbenches
+            smoke/png
