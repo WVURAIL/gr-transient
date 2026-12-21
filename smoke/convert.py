@@ -2,9 +2,9 @@
 import os
 import sys
 from gnuradio import gr
-from gnuradio.grc.converter import flow_graph as conv
 from gnuradio.grc.core import Messages
 from gnuradio.grc.core.platform import Platform
+from gnuradio.grc.converter import flow_graph as conv
 
 COMMON = dict(affinity='', alias='', comment='', maxoutbuf='0', minoutbuf='0')
 
