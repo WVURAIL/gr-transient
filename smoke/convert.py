@@ -30,7 +30,8 @@ RADIO = {
 platform = Platform(name='convert', prefs=gr.prefs(), version=gr.version(),
                     version_parts=(gr.major_version(), gr.api_version(), gr.minor_version()))
 platform.build_library()
-Messages.register_messenger(lambda m: None)
+Messages.register_messenger(lambda m: print('NOTE|message|' + m.strip()) if m.strip() else None)
+os.makedirs('smoke/out', exist_ok=True)
 bad = 0
 for f in sys.argv[1:]:
     name = os.path.basename(f)[:-4]
@@ -60,10 +61,9 @@ for f in sys.argv[1:]:
     for c in data['connections']:
         for i in (0, 2):
             c[i] = renamed.get(c[i], c[i])
-    tmp = '/tmp/%s.yml.grc' % name
-    with open(tmp, 'w') as o:
-        conv.dump(data, o)
-    fg = platform.make_flow_graph(tmp)
+    fg = platform.make_flow_graph()
+    fg.grc_file_path = os.path.abspath(f)
+    fg.import_data(data)
     # settings that the 3.10 blocks do not know would be dropped without a message, so look for them
     for b in data['blocks']:
         g = fg.get_block(b['name'])
