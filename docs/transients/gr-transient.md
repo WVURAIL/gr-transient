@@ -47,7 +47,7 @@ The [bench comparisons](bench.md) and [plot descriptions](plot-notes.md) show th
 
 | gr-transient folder | Location in this repository |
 | --- | --- |
-| `jupyter/` notebooks | [Transient examples](../../examples/transients/README.md): three notebooks with portable paths. Five saved notebook states with outputs are in the [pulse notebooks archive](../../reference/experiments/README.md#pulse-notebooks). Four June notebooks, with their original bytes, are in [early transient notebooks](early-notebooks-2019/README.md). |
+| `jupyter/` notebooks | [Transient examples](../../examples/transients/README.md): three notebooks with portable paths. Five saved notebook states with outputs are in the [pulse notebooks archive](../../reference/experiments/README.md#pulse-notebooks). Four June notebooks, with their original bytes, and Python 3 copies of three of them are in [early transient notebooks](early-notebooks-2019/README.md). |
 | `jupyter/` data files | [data/pulse-simulation-2019](../../examples/transients/data/pulse-simulation-2019/), original bytes under shorter names |
 | `jupyter/` plots | Two PDFs and two PNGs in [images/transients/early-notebooks-2019](../images/transients/early-notebooks-2019/), described in [early transient notebooks](early-notebooks-2019/README.md) |
 | `jupyter/README.md` | [Simulation notes](simulation-notes.md) |
