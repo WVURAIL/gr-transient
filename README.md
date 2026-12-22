@@ -21,7 +21,7 @@ The [LightWork memo series](https://rail.wvu.edu/lightwork/) documents research 
 
 ## Installing from source
 
-The research package targets GNU Radio 3.10. On Ubuntu 22.04 or 24.04, install dependencies:
+The research package targets GNU Radio 3.10. On Ubuntu 22.04, 24.04 or 26.04, install dependencies:
 
 ```sh
 sudo apt-get update
