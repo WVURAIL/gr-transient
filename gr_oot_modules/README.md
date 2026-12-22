@@ -1,7 +1,18 @@
-# GNURadio Out of Tree Modules
+# GNU Radio out-of-tree modules
 
-To install the gnuradio OOT modules, follow these steps:
+`gr-dedispersion_oot` holds the 2019 dedispersion, pulse detection and Kelvin-to-jansky blocks.
+`gr-howto` holds the jansky-to-joule, decimator and tutorial blocks.
+Both use SWIG and need GNU Radio 3.7.2, so they do not build with GNU Radio 3.10.
 
-1: create a build directory if it does not already exist. To check if it exists, type in ls while in the gr-detection repository. If build is not seen in the response, type `mkdir build` while in the gr-detection repository. Then type cd build/. If the directory already exists, type cd build/.
+The bench graphs in [`gr_testbenches`](../gr_testbenches) run in GNU Radio 3.10 and carry their own copies of this code, so they do not need these modules.
 
-2:Once in the directory, type `cmake ../` Then type `make` and look for any error messages. If none, then type `sudo make install`
+To build a module on a system with GNU Radio 3.7:
+
+```sh
+cd gr-dedispersion_oot   # or gr-howto
+mkdir build && cd build
+cmake ..
+make
+sudo make install
+sudo ldconfig
+```
