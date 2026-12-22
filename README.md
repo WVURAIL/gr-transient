@@ -21,11 +21,11 @@ The [LightWork memo series](https://rail.wvu.edu/lightwork/) documents research 
 
 ## Installing from source
 
-The research package targets GNU Radio 3.10. On Ubuntu, install dependencies:
+The research package targets GNU Radio 3.10. On Ubuntu 22.04 or 24.04, install dependencies:
 
 ```sh
 sudo apt-get update
-sudo apt-get install gnuradio-dev gr-osmosdr airspy cmake build-essential libboost-all-dev python3-h5py python3-ephem python3-pybind11 pybind11-dev
+sudo apt-get install gnuradio-dev gr-osmosdr airspy cmake build-essential pkg-config libboost-all-dev libgmp-dev liborc-0.4-dev libsndfile1-dev python3-dev python3-numpy python3-h5py python3-ephem pybind11-dev python3-pybind11
 ```
 
 Clone, build, test, and install:
