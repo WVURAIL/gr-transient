@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the file map, links and graph IDs."""
+"""Check the file map and links."""
 
 import json
 from pathlib import Path
@@ -9,6 +9,7 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+GR_RAIL = 'https://github.com/WVURAIL/gr-rail/blob/main/'    # these files are not checked here
 
 
 def main():
@@ -27,6 +28,8 @@ def main():
 
     mapping = json.loads((ROOT / 'docs/file-map.json').read_text())
     for old, new in mapping['moves'].items():
+        if new.startswith(GR_RAIL):
+            continue
         target = (ROOT / new).resolve()
         if not target.is_relative_to(ROOT) or not target.is_file():
             errors.append(f'File map destination missing: {old} -> {new}')
@@ -47,21 +50,9 @@ def main():
             elif target.is_dir() and not any(p.is_relative_to(target) for p in files):
                 errors.append(f'{path.relative_to(ROOT)}: empty linked directory {href}')
 
-    graphs = 0
-    for path in files:
-        if path.suffix != '.grc':
-            continue
-        text = path.read_text()
-        if text.lstrip().startswith('<?xml'):
-            continue
-        match = re.search(r'^    id: (\w+)$', text, re.M)
-        graphs += 1
-        if not match or match[1] != path.stem.replace('-', '_'):
-            errors.append(f'{path.relative_to(ROOT)}: graph ID must match filename, with underscores for hyphens')
-
     for error in errors:
         print(error, file=sys.stderr)
-    print(f'Checked {len(mapping["moves"])} moved paths, {links} local links, and {graphs} graph IDs.')
+    print(f'Checked {len(mapping["moves"])} moved paths and {links} local links.')
     return bool(errors)
 
 

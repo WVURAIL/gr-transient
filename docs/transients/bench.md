@@ -111,11 +111,9 @@ October 2019. The
 still holds all nine of its commits. The write-up and figures are kept as
 historical documentation.
 
-The six graphs in [the bench folder](../../examples/transients/bench/) were
-GNU Radio 3.7 files and now run in GNU Radio 3.10. The
-[bench README](../../examples/transients/bench/README.md) says how to run them and
-what changed. The generated program there, `legacy_bench.py`, was Python 2 and now
-runs in Python 3.
+The six graphs were GNU Radio 3.7 files. They now run in GNU Radio 3.10 and are in
+[gr-rail](https://github.com/WVURAIL/gr-rail/tree/main/examples/transient), with the program `legacy_bench.py`.
+The README there says how to run them and what changed.
 
 The rest of the `dedisperse` branch was **not** merged: the `dedispersed` and
 `dedispersion_old` blocks, their SWIG bindings and the `.xml` block
