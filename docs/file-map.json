@@ -1,6 +1,6 @@
 {
   "source_revision": "bee25dccf721d65b11d24f43e392f7eb4ffdd3ca",
-  "note": "Paths before September 2026 and their current places. Glen Langston's programs, their blocks and their data are in WVURAIL/lightwork-software.",
+  "note": "Paths before September 2026 and their current places. Glen Langston's programs, their data and the GNU Radio blocks are in WVURAIL/gr-rail.",
   "moves": {
     "docs/transient_benchtesting/Benchtesting.grc": "examples/transients/bench/pipeline-comparison.grc",
     "docs/transient_benchtesting/FFT_conjugate_integrate.png": "docs/images/transients/pipeline/fft-conjugate-integrate.png",

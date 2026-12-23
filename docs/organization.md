@@ -14,12 +14,12 @@ Changed copies have their own names, such as `-python3`.
 ## Earlier paths
 
 Most files were copied from `gr-transient` and `gr-radio_astro`. [file-map.json](file-map.json) gives the current place of each earlier path.
-Until December 2026 this repository was called `radio-research-software` and also held Glen Langston's programs. Those are now in [lightwork-software](https://github.com/WVURAIL/lightwork-software).
+Until December 2026 this repository was called `radio-research-software` and also held GNU Radio blocks and Glen Langston's programs. Those are now in [gr-rail](https://github.com/WVURAIL/gr-rail).
 
-Run `python3 scripts/check_repository.py` to check the file map, links and graph IDs.
+## Checks
 
-## Add a block
+Run these after a change:
 
-The dedispersion block has GNU Radio's standard package layout. The package is `gr-transient_search`, and Python loads it with `from gnuradio import transient_search`.
-GNU Radio's own tool makes the files for a new block, for example `gr_modtool add square_ff`. End the name with the input and output types: `ff` is float in and out, `cc` is complex in and out, and a `v` means vectors.
-Keep the ID of the existing block, `radio_astro_dedispersion`, because saved graphs look for it.
+- `python3 scripts/check_repository.py` checks the file map, links and graph IDs.
+- `python3 scripts/check_experiments.py` checks that the original records are unchanged.
+- `python3 scripts/check_graphs.py` generates the bench graphs with GNU Radio. It needs gr-rail, or `GRC_BLOCKS_PATH` set to the `grc` folder of a copy of it.

@@ -8,7 +8,7 @@ Andrew Dyck developed the search at West Virginia University in 2019. Pranav San
 
 *A simulated pulse train with noise. Dispersion delays the lower frequencies, and the search has to undo that delay.*
 
-## Find what you need
+## What is here
 
 | Folder | Contents |
 | --- | --- |
@@ -16,39 +16,46 @@ Andrew Dyck developed the search at West Virginia University in 2019. Pranav San
 | [docs/transients](docs/transients/) | How the search works, with [figures](docs/images/) and the [first notebooks](docs/transients/early-notebooks-2019/) |
 | [reference/experiments](reference/experiments/) | A recorded event from 2021, and the original notebooks and block designs |
 | [docs/rfi](docs/rfi/buckhannon-field-test-2018/), [docs/interferometry](docs/interferometry/) | Pranav Sanghavi's 2018 notes on radio interference, telescope beams and interferometry |
-| [lib](lib/), [include](include/), [python](python/), [grc](grc/) | A dedispersion block for GNU Radio, in C++ and GNU Radio's standard package layout |
 
 You can [read the notebooks online](https://rail.wvu.edu/dspira/research-examples/) without installing anything.
 They are research code, and the search has not been validated.
 
-## Install the dedispersion block
+## Get the files
 
-The notebooks and graphs above do not need this block. It is for your own graphs in GNU Radio 3.10 on Ubuntu 22.04, 24.04 or 26.04.
+These commands are for Ubuntu 22.04, 24.04 or 26.04:
 
 ```sh
 sudo apt-get update
-sudo apt-get install gnuradio-dev cmake build-essential git python3-yaml
-```
-
-```sh
+sudo apt-get install git
 git clone https://github.com/WVURAIL/transient-search.git
 cd transient-search
-cmake -S . -B build -DPYTHON_EXECUTABLE=/usr/bin/python3
-cmake --build build
-ctest --test-dir build --output-on-failure
-sudo cmake --install build
-sudo ldconfig
-python3 -c "from gnuradio import transient_search; print(transient_search.__file__)"
 ```
 
-The block appears in GNU Radio Companion under **Transient search**.
-Its identifier is still `radio_astro_dedispersion`, so graphs saved with `gr-radio_astro` open here too.
+## Run a graph
+
+Install GNU Radio 3.10, open a graph in GNU Radio Companion and press Run:
+
+```sh
+sudo apt-get install gnuradio gir1.2-gtk-3.0
+gnuradio-companion examples/transients/bench/dual-stream-detection.grc
+```
+
+This one searches the 2019 samples, prints `PULSAR DETECTED` and plots the pulses. The [bench page](examples/transients/bench/) describes the other graphs.
+
+`noise-collection.grc` also needs the HDF5 recorder from gr-rail, the lab's GNU Radio package. [Install gr-rail](https://github.com/WVURAIL/gr-rail/blob/main/docs/installation.md) to use that graph.
+
+## Run a notebook
+
+```sh
+sudo apt-get install jupyter-notebook python3-scipy python3-matplotlib
+jupyter notebook examples/transients/pulsar-simulation.ipynb
+```
+
+Then run all cells. Each notebook needs about 10 GB of memory.
 
 ## Related repositories
 
-- [lightwork-software](https://github.com/WVURAIL/lightwork-software): Glen Langston's programs for hydrogen spectra and event detection
-- [dspira-software](https://github.com/WVURAIL/dspira-software): telescope programs for classrooms
+- [gr-rail](https://github.com/WVURAIL/gr-rail): the lab's GNU Radio blocks and programs, with the dedispersion block that used to be here
 - [gr-transient](https://github.com/WVURAIL/gr-transient): Andrew Dyck's original 2019 project, kept as it was
-- [gr-radio_astro](https://github.com/WVURAIL/gr-radio_astro): the older GNU Radio package that the dedispersion block comes from
 
 The [repository notes](docs/organization.md) explain file names and earlier paths.

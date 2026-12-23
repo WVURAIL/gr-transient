@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the file map, catalog links, and application naming."""
+"""Check the file map, links and graph IDs."""
 
 import json
 from pathlib import Path
@@ -61,7 +61,7 @@ def main():
 
     for error in errors:
         print(error, file=sys.stderr)
-    print(f'Checked {len(mapping["moves"])} moved paths, {links} local links, and {graphs} application IDs.')
+    print(f'Checked {len(mapping["moves"])} moved paths, {links} local links, and {graphs} graph IDs.')
     return bool(errors)
 
 

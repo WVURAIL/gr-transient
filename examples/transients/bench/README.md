@@ -17,15 +17,16 @@ They now open and run in GNU Radio 3.10.
 
 ## Run a graph
 
-1. Install GNU Radio 3.10.
+1. [Install GNU Radio 3.10](../../../README.md#run-a-graph).
 2. Download or clone the whole repository. The graphs read the [2019 samples](../README.md#reference-data) by relative path.
 3. Open a graph in GNU Radio Companion and press Run.
 
 To run the Python program, use `python3 legacy_bench.py`.
 
-`noise-collection.grc` also needs the HDF5 recorder from [DSPIRA software](https://github.com/WVURAIL/dspira-software).
+`noise-collection.grc` also needs the HDF5 recorder, `rail_hdf5_sink`, from [gr-rail](https://github.com/WVURAIL/gr-rail/blob/main/docs/installation.md).
+Without gr-rail the graph opens and shows the recorder as a missing block, but you cannot run it.
 Set `DSPIRA_OUTPUT_DIR` to save its file in another folder.
-In `pulsar-file-detection.grc` the recorder is turned off. The graph opens without DSPIRA software, but shows that block as missing.
+In `pulsar-file-detection.grc` the recorder is turned off, so that graph also runs without gr-rail.
 
 Set `dms` to choose the DMs to try. The signal file gives its highest ratio near DM 600, although its original name says 60.
 A graph that tries only low DMs therefore finds nothing in it.

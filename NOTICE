@@ -1,10 +1,10 @@
 Transient search contains material from WVURAIL/gr-transient and WVURAIL/gr-radio_astro
 with several file-level license notices.
-Some files specify GPL-3.0-only, others specify GPL-3.0-or-later, and retained
-utility files include BSD terms. The GPL-3.0 text in LICENSE is supplied for
-the GPL-covered portions of the repository; it does not replace the notices in
-individual files. Those file-level notices remain the authoritative terms for
-their contents.
+Most of these specify GPL version 3 or later. Two programs in
+reference/experiments/receiver-experiments.zip specify GPL-3.0. The GPL-3.0 text
+in LICENSE is supplied for the GPL-covered portions of the repository; it does
+not replace the notices in individual files. Those file-level notices remain the
+authoritative terms for their contents.
 
 The historical Buckhannon field-test record in docs/rfi/buckhannon-field-test-2018
 and its plots in docs/images/rfi/buckhannon-field-test-2018 retain their source
