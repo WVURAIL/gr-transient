@@ -13,7 +13,7 @@ Changed copies have their own names, such as `-python3`.
 ## Earlier paths
 
 Most files were copied from `gr-transient` and `gr-radio_astro`. [file-map.json](file-map.json) gives the current place of each earlier path.
-This is the `transient-search` branch of `gr-transient`. Until December 2026 it was a repository of its own, called `radio-research-software`, which also held GNU Radio blocks, graphs and Glen Langston's programs. Those are now in [gr-rail](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail), with the data that the graphs read.
+This is the `transient-search` branch of `gr-transient`. Until December 23, 2026 it was a repository of its own, called `radio-research-software` and then `transient-search`. It also held GNU Radio blocks, graphs and Glen Langston's programs. Those are now in [gr-rail](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail), with the data that the graphs read.
 
 ## Checks
 

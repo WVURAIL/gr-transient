@@ -5,8 +5,8 @@ A Python notebook simulates a dispersed pulse train and writes it to a file.
 A GNU Radio flowgraph then reads that file, forms a spectrum, removes the dispersion over a list of trial dispersion measures (DMs) and searches for pulses.
 The notebook runs the same steps so that each block can be checked against it.
 
-This page carries over the project page of [WVURAIL/gr-transient](https://github.com/WVURAIL/gr-transient).
-The notebooks, figures and notes are in this repository, and the flowgraphs in [gr-rail](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail/examples/transient); the table below lists where.
+This page carries over the project page from the [`main` branch](https://github.com/WVURAIL/gr-transient), which holds the original project.
+The notebooks, figures and notes are on this branch, `transient-search`, and the flowgraphs are in [gr-rail](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail/examples/transient); the table below lists where.
 
 ## How the pipeline works
 
@@ -45,7 +45,7 @@ The [bench comparisons](bench.md) and [plot descriptions](plot-notes.md) show th
 
 ## Where the parts are
 
-| gr-transient folder | Location in this repository |
+| Folder on the `main` branch | Where it is now |
 | --- | --- |
 | `jupyter/` notebooks | [Transient examples](../../examples/transients/README.md): three notebooks with portable paths. Five saved notebook states with outputs are in the [pulse notebooks archive](../../reference/experiments/README.md#pulse-notebooks). Four June notebooks, with their original bytes, and Python 3 copies of three of them are in [early transient notebooks](early-notebooks-2019/README.md). |
 | `jupyter/` data files | Original bytes under shorter names: the signal, the noise and the correlation in [gr-rail](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail/examples/transient/data), the others in [data/pulse-simulation-2019](../../examples/transients/data/pulse-simulation-2019/) |
@@ -61,7 +61,7 @@ The gr-rail blocks [dedispersion](https://github.com/WVURAIL/gr-radio_astro/blob
 The notebooks and blocks have not been validated; read the [example guide](../../examples/transients/README.md) before using them.
 
 The OOT module build files, generated Doxygen pages and the rest of the gr-howto template were not copied.
-They remain in the [original repository](https://github.com/WVURAIL/gr-transient/tree/1b1ba13bdcd4498a070205c89ad14d58d552eec7).
+They remain on the [`main` branch](https://github.com/WVURAIL/gr-transient/tree/main/gr_oot_modules).
 
 ## Credits
 
