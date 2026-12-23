@@ -45,7 +45,8 @@ Its identifier is still `radio_astro_dedispersion`, so graphs saved with `gr-rad
 
 ## Related repositories
 
-- [dspira-software](https://github.com/WVURAIL/dspira-software): telescope programs for classrooms, including Glen Langston's programs for hydrogen spectra and event detection
+- [lightwork-software](https://github.com/WVURAIL/lightwork-software): Glen Langston's programs for hydrogen spectra and event detection
+- [dspira-software](https://github.com/WVURAIL/dspira-software): telescope programs for classrooms
 - [gr-transient](https://github.com/WVURAIL/gr-transient): Andrew Dyck's original 2019 project, kept as it was
 - [gr-radio_astro](https://github.com/WVURAIL/gr-radio_astro): the older GNU Radio package that the dedispersion block comes from
 

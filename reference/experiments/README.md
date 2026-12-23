@@ -2,7 +2,7 @@
 
 Use the [recorded event](#recorded-event) to compare a receiver capture with its log without an SDR. The [pulse notebooks](#pulse-notebooks) show how the search and background estimates evolved. The [block designs](#block-designs) preserve the implementations behind earlier experiments.
 
-To detect events with a receiver, use the [NSF programs](https://github.com/WVURAIL/dspira-software/tree/main/applications/nsf) in DSPIRA software. The files here stay outside the installed package. All downloads are local to this repository.
+To detect events with a receiver, use Glen Langston's programs in [lightwork-software](https://github.com/WVURAIL/lightwork-software). The files here stay outside the installed package. All downloads are local to this repository.
 
 ## Recorded event
 

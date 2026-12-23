@@ -57,7 +57,7 @@ The [bench comparisons](bench.md) and [plot descriptions](plot-notes.md) show th
 | `gr_oot_modules/gr-howto` | Selected examples and tests in the same archive |
 | `c/` | A README only; it held no code |
 
-The library's own [dedispersion](../../lib/dedispersion_impl.cc) and [detect](https://github.com/WVURAIL/dspira-software/blob/main/lib/detect_impl.cc) blocks are separate C++ implementations.
+The library's own [dedispersion](../../lib/dedispersion_impl.cc) and [detect](https://github.com/WVURAIL/lightwork-software/blob/main/lib/detect_impl.cc) blocks are separate C++ implementations.
 They do not reproduce the 2019 blocks or notebooks.
 The notebooks and blocks have not been validated; read the [example guide](../../examples/transients/README.md) before using them.
 

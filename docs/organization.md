@@ -14,6 +14,6 @@ Changed copies have their own names, such as `-python3`.
 ## Earlier paths
 
 Most files were copied from `gr-transient` and `gr-radio_astro`. [file-map.json](file-map.json) gives the current place of each earlier path.
-Until December 2026 this repository was called `radio-research-software` and also held Glen Langston's NSF programs. Those are now in [dspira-software](https://github.com/WVURAIL/dspira-software/tree/main/applications/nsf).
+Until December 2026 this repository was called `radio-research-software` and also held Glen Langston's programs. Those are now in [lightwork-software](https://github.com/WVURAIL/lightwork-software).
 
 Run `python3 scripts/check_repository.py` to check the file map, links and graph IDs.
