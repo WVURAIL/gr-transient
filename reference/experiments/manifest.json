@@ -538,8 +538,8 @@
     }
   ],
   "archives": {
-    "pulse-blocks-2019.zip": "f4326430e418b2edf06815ac4054944b61504399657857f8ca24e48ef68fc112",
-    "pulse-notebooks-2019.zip": "7d69d8737701f410e125eafbd375865c74a603d370f7a31019281f8aed6c00c3",
-    "receiver-experiments.zip": "629de4b657cf9bda2048ddf03c020f73ce2313df3d2d9ef3f4b97003a413531c"
+    "pulse-blocks-2019.zip": "cb35363f5d06d9e4ad85653aaa4a82dd11514243f30445d93458b3bc45c3c049",
+    "pulse-notebooks-2019.zip": "a993d38747b9164b28eb605e55532527ffec5f4582d6b54c3ea4e84ab10d1fd8",
+    "receiver-experiments.zip": "2162fe6cf693daa5bb36c62c160061853a40c1983351caadefc7e81de45339e4"
   }
 }
