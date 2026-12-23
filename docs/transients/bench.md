@@ -112,7 +112,7 @@ still holds all nine of its commits. The write-up and figures are kept as
 historical documentation.
 
 The six graphs were GNU Radio 3.7 files. They now run in GNU Radio 3.10 and are in
-[gr-rail](https://github.com/WVURAIL/gr-rail/tree/main/examples/transient), with the program `legacy_bench.py`.
+[gr-rail](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail/examples/transient), with the program `legacy_bench.py`.
 The README there says how to run them and what changed.
 
 The rest of the `dedisperse` branch was **not** merged: the `dedispersed` and

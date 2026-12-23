@@ -1,7 +1,7 @@
 # Notebooks for the bench tests
 
 In 2019 Andrew Dyck compared the pulse search in GNU Radio with the same steps in Python.
-These two notebooks belong to that comparison. The GNU Radio graphs are in [gr-rail](https://github.com/WVURAIL/gr-rail/tree/main/examples/transient).
+These two notebooks belong to that comparison. The GNU Radio graphs are in [gr-rail](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail/examples/transient).
 
 | Notebook | What it is |
 | --- | --- |
@@ -9,7 +9,7 @@ These two notebooks belong to that comparison. The GNU Radio graphs are in [gr-r
 | [bench-development-python3.ipynb](bench-development-python3.ipynb) | A copy for Python 3 |
 
 The [bench notes](../../../docs/transients/bench.md) show the 2019 tests and figures.
-The GNU Radio 3.7 graphs are in the [Git history](https://github.com/WVURAIL/transient-search/tree/3f158dea3b6052c9e2005bc627da83afac970dbd/examples/transients/bench).
+The GNU Radio 3.7 graphs are in the [Git history](https://github.com/WVURAIL/gr-transient/tree/3f158dea3b6052c9e2005bc627da83afac970dbd/examples/transients/bench).
 
 ## Python 3 copy of the notebook
 

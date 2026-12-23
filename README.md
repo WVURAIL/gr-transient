@@ -27,7 +27,7 @@ These commands are for Ubuntu 22.04, 24.04 or 26.04:
 ```sh
 sudo apt-get update
 sudo apt-get install git
-git clone https://github.com/WVURAIL/transient-search.git
+git clone --branch transient-search --single-branch https://github.com/WVURAIL/gr-transient.git transient-search
 cd transient-search
 ```
 
@@ -40,11 +40,11 @@ jupyter notebook examples/transients/pulsar-simulation.ipynb
 
 Then run all cells. Each notebook needs about 10 GB of memory.
 
-To run the search in GNU Radio, use the [flowgraphs in gr-rail](https://github.com/WVURAIL/gr-rail/tree/main/examples/transient).
+To run the search in GNU Radio, use the [flowgraphs in gr-rail](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail/examples/transient).
 
-## Related repositories
+## Related work
 
-- [gr-rail](https://github.com/WVURAIL/gr-rail): the lab's GNU Radio blocks and programs, with the [2019 pulse search as flowgraphs](https://github.com/WVURAIL/gr-rail/tree/main/examples/transient) and the simulated data
-- [gr-transient](https://github.com/WVURAIL/gr-transient): Andrew Dyck's original 2019 project, kept as it was
+- [gr-rail](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail): the lab's GNU Radio blocks and programs, with the [2019 pulse search as flowgraphs](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail/examples/transient) and the simulated data
+- [gr-transient](https://github.com/WVURAIL/gr-transient): Andrew Dyck's original 2019 project, kept as it was on the `main` branch of this repository
 
 The [repository notes](docs/organization.md) explain file names and earlier paths.

@@ -9,7 +9,7 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-GR_RAIL = 'https://github.com/WVURAIL/gr-rail/blob/main/'    # these files are not checked here
+GR_RAIL = 'https://github.com/WVURAIL/gr-radio_astro/blob/gr-rail/'    # these files are not checked here
 
 
 def main():

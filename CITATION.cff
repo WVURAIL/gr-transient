@@ -4,7 +4,7 @@ title: "Transient search: notebooks and notes for finding pulsars and fast radio
 authors:
   - name: "WVU Radio Astronomy Instrumentation Lab"
     website: "https://github.com/WVURAIL"
-repository-code: "https://github.com/WVURAIL/transient-search"
+repository-code: "https://github.com/WVURAIL/gr-transient/tree/transient-search"
 url: "https://rail.wvu.edu/"
 keywords:
   - "radio-astronomy"

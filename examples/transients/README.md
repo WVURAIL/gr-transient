@@ -1,7 +1,7 @@
 # Transient simulation examples
 
 Research notebooks and simulation data from Andrew Dyck's 2019 transient project.
-The GNU Radio graphs of the project are in [gr-rail](https://github.com/WVURAIL/gr-rail/tree/main/examples/transient).
+The GNU Radio graphs of the project are in [gr-rail](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail/examples/transient).
 
 ## Notebooks
 
@@ -27,11 +27,11 @@ Shorter filenames describe each processing stage; the original names remain in t
 
 | Current filename | Original suffix | Recorded writer format |
 | --- | --- | --- |
-| [signal-int16.bin](https://github.com/WVURAIL/gr-rail/blob/main/examples/transient/data/signal-int16.bin) in gr-rail | `.bin` | Interleaved signed 16-bit complex samples |
-| [noise-int16.bin](https://github.com/WVURAIL/gr-rail/blob/main/examples/transient/data/noise-int16.bin) in gr-rail | `_noise.bin` | Interleaved signed 16-bit complex samples |
+| [signal-int16.bin](https://github.com/WVURAIL/gr-radio_astro/blob/gr-rail/examples/transient/data/signal-int16.bin) in gr-rail | `.bin` | Interleaved signed 16-bit complex samples |
+| [noise-int16.bin](https://github.com/WVURAIL/gr-radio_astro/blob/gr-rail/examples/transient/data/noise-int16.bin) in gr-rail | `_noise.bin` | Interleaved signed 16-bit complex samples |
 | [integrated-fft.bin](data/pulse-simulation-2019/integrated-fft.bin) | `_integrated_FFT.bin` | Version-dependent; see below |
 | [dispersed.bin](data/pulse-simulation-2019/dispersed.bin) | `_dispersed.bin` | Later notebook writes float32 |
-| [correlation.bin](https://github.com/WVURAIL/gr-rail/blob/main/examples/transient/data/correlation.bin) in gr-rail | `_corr.bin` | Later notebook writes float32 |
+| [correlation.bin](https://github.com/WVURAIL/gr-radio_astro/blob/gr-rail/examples/transient/data/correlation.bin) in gr-rail | `_corr.bin` | Later notebook writes float32 |
 | [snr.bin](data/pulse-simulation-2019/snr.bin) | `_SNR.bin` | Producer not identified |
 
 The filename parameters are historical labels, not independently verified metadata.
@@ -51,7 +51,7 @@ The [file map](../../docs/file-map.json) connects those paths to the current fil
 - [Plot descriptions](../../docs/transients/plot-notes.md)
 - [Existing diagnostic plots](../../docs/transients/pipeline.md)
 - [Notebooks for the bench tests](bench/README.md)
-- [Graphs for GNU Radio 3.10](https://github.com/WVURAIL/gr-rail/tree/main/examples/transient), in gr-rail
+- [Graphs for GNU Radio 3.10](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail/examples/transient), in gr-rail
 
 The original notes describe the older experiment and may reference its former paths.
 
