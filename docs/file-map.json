@@ -128,17 +128,5 @@
     "examples/transients/dual-stream-detection.grc.png": "docs/images/transients/bench/dual-stream-detection.png",
     "examples/transients/plot-notes.md": "docs/transients/plot-notes.md",
     "examples/transients/simulation-notes.md": "docs/transients/simulation-notes.md"
-  },
-  "removed_scaffolding": {
-    "apps/CMakeLists.txt": "Unused scaffold; the build uses python/radio_astro and its bindings.",
-    "examples/DSPIRA/README.md": "Classroom repository link consolidated into the root and examples catalogs.",
-    "python/CMakeLists.txt": "Unused scaffold; the build uses python/radio_astro and its bindings.",
-    "python/__init__.py": "Unused scaffold; the build uses python/radio_astro and its bindings.",
-    "python/bindings/CMakeLists.txt": "Unused scaffold; the build uses python/radio_astro and its bindings.",
-    "python/bindings/README.md": "Unused scaffold; the build uses python/radio_astro and its bindings.",
-    "python/bindings/bind_oot_file.py": "Unused scaffold; the build uses python/radio_astro and its bindings.",
-    "python/bindings/docstrings/README.md": "Unused scaffold; the build uses python/radio_astro and its bindings.",
-    "python/bindings/header_utils.py": "Unused scaffold; the build uses python/radio_astro and its bindings.",
-    "python/bindings/python_bindings.cc": "Unused scaffold; the build uses python/radio_astro and its bindings."
   }
 }

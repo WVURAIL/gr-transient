@@ -21,7 +21,7 @@
 #ifndef INCLUDED_TRANSIENT_SEARCH_DEDISPERSION_IMPL_H
 #define INCLUDED_TRANSIENT_SEARCH_DEDISPERSION_IMPL_H
 
-#include "dedispersion.h"
+#include <gnuradio/transient_search/dedispersion.h>
 
 namespace gr {
   namespace transient_search {

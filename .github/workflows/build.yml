@@ -33,7 +33,7 @@ jobs:
           set -euo pipefail
           apt-get install -y $(sed -n 's/^sudo apt-get install //p' README.md)
           commands=$(sed -n '/^cmake -S/,/^python3 -c/p' README.md | sed 's/^sudo //')
-          test "$(echo "$commands" | wc -l)" -eq 5
+          test "$(echo "$commands" | wc -l)" -eq 6
           bash -euxc "$commands"
       - name: Open the bench graphs that need no other package
         run: |

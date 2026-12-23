@@ -16,7 +16,7 @@ Andrew Dyck developed the search at West Virginia University in 2019. Pranav San
 | [docs/transients](docs/transients/) | How the search works, with [figures](docs/images/) and the [first notebooks](docs/transients/early-notebooks-2019/) |
 | [reference/experiments](reference/experiments/) | A recorded event from 2021, and the original notebooks and block designs |
 | [docs/rfi](docs/rfi/buckhannon-field-test-2018/), [docs/interferometry](docs/interferometry/) | Pranav Sanghavi's 2018 notes on radio interference, telescope beams and interferometry |
-| [lib](lib/), [python](python/), [grc](grc/) | A dedispersion block for GNU Radio, in C++ |
+| [lib](lib/), [include](include/), [python](python/), [grc](grc/) | A dedispersion block for GNU Radio, in C++ and GNU Radio's standard package layout |
 
 You can [read the notebooks online](https://rail.wvu.edu/dspira/research-examples/) without installing anything.
 They are research code, and the search has not been validated.
@@ -37,6 +37,7 @@ cmake -S . -B build -DPYTHON_EXECUTABLE=/usr/bin/python3
 cmake --build build
 ctest --test-dir build --output-on-failure
 sudo cmake --install build
+sudo ldconfig
 python3 -c "from gnuradio import transient_search; print(transient_search.__file__)"
 ```
 

@@ -1,0 +1,6 @@
+/*!
+ * \defgroup block GNU Radio TRANSIENT_SEARCH C++ Signal Processing Blocks
+ * \brief All C++ blocks that can be used from the TRANSIENT_SEARCH GNU Radio
+ *        module are listed here or in the subcategories below.
+ *
+ */

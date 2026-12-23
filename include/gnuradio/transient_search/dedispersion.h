@@ -21,6 +21,7 @@
 #ifndef INCLUDED_TRANSIENT_SEARCH_DEDISPERSION_H
 #define INCLUDED_TRANSIENT_SEARCH_DEDISPERSION_H
 
+#include <gnuradio/transient_search/api.h>
 #include <gnuradio/block.h>
 
 namespace gr {
@@ -31,7 +32,7 @@ namespace gr {
      * \ingroup transient_search
      *
      */
-    class dedispersion : virtual public gr::block
+    class TRANSIENT_SEARCH_API dedispersion : virtual public gr::block
     {
      public:
       typedef std::shared_ptr<dedispersion> sptr;

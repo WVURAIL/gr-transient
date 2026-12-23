@@ -7,7 +7,7 @@ import numpy as np
 import yaml
 from gnuradio import blocks, gr, transient_search
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DISPERSION = 4148808.    # ms MHz^2 for DM 1
 
 
