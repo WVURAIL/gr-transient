@@ -1,7 +1,7 @@
 # Transient simulation examples
 
-Research notebooks, simulation data, and bench references from Andrew Dyck's 2019 transient project.
-Classroom programs are in [dspira-software](https://github.com/WVURAIL/dspira-software).
+Research notebooks and simulation data from Andrew Dyck's 2019 transient project.
+The GNU Radio graphs of the project are in [gr-rail](https://github.com/WVURAIL/gr-rail/tree/main/examples/transient).
 
 ## Notebooks
 
@@ -18,24 +18,21 @@ The examples here use portable paths and integer sample counts, with old outputs
 Each notebook runs from top to bottom with current NumPy, SciPy and Matplotlib. The research algorithms have not been validated.
 Dependencies remain unpinned; random seeds and the original environment were not recorded.
 Circular shifts, peak-selection heuristics, and noise estimates need review before scientific use.
-The [dedispersion block](../../README.md#install-the-dedispersion-block) here and the `detect` block in [lightwork-software](https://github.com/WVURAIL/lightwork-software) are separate C++ code. They do not reproduce these notebooks.
 
 ## Reference data
 
-The six 2019 files in [data/pulse-simulation-2019](data/pulse-simulation-2019/) preserve their original bytes.
+The project saved six files in 2019. They keep their original bytes.
+Three of them are in gr-rail, next to the graphs that read them. The others are in [data/pulse-simulation-2019](data/pulse-simulation-2019/).
 Shorter filenames describe each processing stage; the original names remain in the source manifest.
 
 | Current filename | Original suffix | Recorded writer format |
 | --- | --- | --- |
-| [signal-int16.bin](data/pulse-simulation-2019/signal-int16.bin) | `.bin` | Interleaved signed 16-bit complex samples |
-| [noise-int16.bin](data/pulse-simulation-2019/noise-int16.bin) | `_noise.bin` | Interleaved signed 16-bit complex samples |
+| [signal-int16.bin](https://github.com/WVURAIL/gr-rail/blob/main/examples/transient/data/signal-int16.bin) in gr-rail | `.bin` | Interleaved signed 16-bit complex samples |
+| [noise-int16.bin](https://github.com/WVURAIL/gr-rail/blob/main/examples/transient/data/noise-int16.bin) in gr-rail | `_noise.bin` | Interleaved signed 16-bit complex samples |
 | [integrated-fft.bin](data/pulse-simulation-2019/integrated-fft.bin) | `_integrated_FFT.bin` | Version-dependent; see below |
 | [dispersed.bin](data/pulse-simulation-2019/dispersed.bin) | `_dispersed.bin` | Later notebook writes float32 |
-| [correlation.bin](data/pulse-simulation-2019/correlation.bin) | `_corr.bin` | Later notebook writes float32 |
+| [correlation.bin](https://github.com/WVURAIL/gr-rail/blob/main/examples/transient/data/correlation.bin) in gr-rail | `_corr.bin` | Later notebook writes float32 |
 | [snr.bin](data/pulse-simulation-2019/snr.bin) | `_SNR.bin` | Producer not identified |
-
-[noise-dedispersed-dm20.bin](data/pulse-simulation-2019/noise-dedispersed-dm20.bin) was made in 2026 from `noise-int16.bin` with [noise-collection.grc](bench/noise-collection.grc).
-It holds one frame of 750 float32 samples, dedispersed at DM 20.
 
 The filename parameters are historical labels, not independently verified metadata.
 Notebook parameters changed during development, so rerunning them need not reproduce these samples.
@@ -53,15 +50,10 @@ The [file map](../../docs/file-map.json) connects those paths to the current fil
 - [Original bench procedure](../../docs/transients/bench-notes.md)
 - [Plot descriptions](../../docs/transients/plot-notes.md)
 - [Existing diagnostic plots](../../docs/transients/pipeline.md)
-- [Bench graphs for GNU Radio 3.10](bench/README.md)
-- [Full detection flowgraph](bench/dual-stream-detection.grc)
+- [Notebooks for the bench tests](bench/README.md)
+- [Graphs for GNU Radio 3.10](https://github.com/WVURAIL/gr-rail/tree/main/examples/transient), in gr-rail
 
 The original notes describe the older experiment and may reference its former paths.
-The bench graphs run in GNU Radio 3.10 on the 2019 samples. They hold their own copies of the retired blocks.
-Do not install the retired block packages.
 
 Original credits and notices are retained in CONTRIBUTORS.md and SOURCE-NOTICE.txt.
 See LICENSE.txt and notices within individual files for licensing.
-
-The dual-stream graph has separate signal and noise processing paths.
-The other detection graph, bench/full-detection-flowgraph.grc, compares the signal with recorded noise.

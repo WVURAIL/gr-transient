@@ -1,5 +1,5 @@
 # Examples
 
-- [Transient search](transients/README.md): pulsar notebooks, simulation samples and GNU Radio graphs.
+- [Transient search](transients/README.md): notebooks that simulate and search for a pulsar.
 
-Classroom telescope programs are in [dspira-software](https://github.com/WVURAIL/dspira-software).
+The GNU Radio graphs are in [gr-rail](https://github.com/WVURAIL/gr-rail/tree/main/examples).
