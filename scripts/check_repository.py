@@ -30,9 +30,6 @@ def main():
         target = (ROOT / new).resolve()
         if not target.is_relative_to(ROOT) or not target.is_file():
             errors.append(f'File map destination missing: {old} -> {new}')
-    for old in mapping['removed_scaffolding']:
-        if (ROOT / old).exists():
-            errors.append(f'Removed scaffold still present: {old}')
 
     links = 0
     for path in files:

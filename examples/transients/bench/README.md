@@ -60,5 +60,5 @@ They differ from the original blocks in three places:
 `full-detection-flowgraph.grc` read a signal file as its recorded noise.
 It now reads `noise-dedispersed-dm20.bin`, one frame recorded with `noise-collection.grc`.
 
-The GNU Radio 3.7 versions are in the [Git history](https://github.com/WVURAIL/radio-research-software/tree/3f158dea3b6052c9e2005bc627da83afac970dbd/examples/transients/bench), with the Python 2 program.
+The GNU Radio 3.7 versions are in the [Git history](https://github.com/WVURAIL/transient-search/tree/3f158dea3b6052c9e2005bc627da83afac970dbd/examples/transients/bench), with the Python 2 program.
 Read the [bench notes](../../../docs/transients/bench.md) for the 2019 tests and figures.

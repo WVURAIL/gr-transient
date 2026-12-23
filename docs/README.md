@@ -1,22 +1,20 @@
-# Research documentation
+# Notes
 
-- [gr-transient pipeline, 2019](transients/gr-transient.md)
-- [Early transient notebooks, 2019](transients/early-notebooks-2019/README.md)
-- [Transient simulation notes](transients/simulation-notes.md)
-- [Transient processing pipeline and plots](transients/pipeline.md)
-- [Bench comparisons](transients/bench.md)
-- [Imported bench procedure](transients/bench-notes.md)
-- [Imported plot descriptions](transients/plot-notes.md)
-- [Buckhannon RFI field test, 2018](rfi/buckhannon-field-test-2018/README.md)
-- [Telescope beams memo, 2018](interferometry/telescope-beams-2018/README.md)
-- [Interferometry and correlators memo, 2018](interferometry/interferometry-and-correlators-2018/README.md)
+The pulsar and FRB search:
+
+- [How the 2019 search works](transients/gr-transient.md)
+- [Processing steps with plots](transients/pipeline.md)
+- [Simulation notes](transients/simulation-notes.md)
+- [Bench comparisons](transients/bench.md) and the [original bench procedure](transients/bench-notes.md)
+- [Plot descriptions](transients/plot-notes.md)
+- [First notebooks, 2019](transients/early-notebooks-2019/README.md)
+
+Pranav Sanghavi's 2018 notes:
+
+- [Buckhannon radio interference test](rfi/buckhannon-field-test-2018/README.md)
+- [Telescope beams](interferometry/telescope-beams-2018/README.md)
+- [Interferometry and correlators](interferometry/interferometry-and-correlators-2018/README.md)
 - [Interferometry notebook](interferometry/interferometry-notebook/README.md)
-- [NSF observing notes, 2020](nsf-observing-notes.md)
-- [Classroom block migration](dspira-block-move.md)
-- [Repository organization](organization.md)
 
-Research figures live in [images](images/README.md).
-Runnable material belongs in [applications](../applications/) or [examples](../examples/), alongside its usage notes.
-The [Doxygen sources](doxygen/) generate the native API documentation during the build.
-
-Historical research notes describe their original experiments. They do not validate the current library.
+The [figures](images/README.md) are grouped by topic. The [repository notes](organization.md) explain file names and earlier paths.
+These notes describe the original experiments. They do not test the current code.

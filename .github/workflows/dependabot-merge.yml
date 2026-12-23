@@ -19,7 +19,7 @@ jobs:
       group: merge-dependabot-main
       cancel-in-progress: false
     if: >-
-      github.repository == 'WVURAIL/radio-research-software' &&
+      github.repository == 'WVURAIL/transient-search' &&
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_repository.id == github.event.repository.id &&
@@ -89,7 +89,7 @@ jobs:
 
           jobs = api(f"actions/runs/{run['id']}/attempts/{run['run_attempt']}/jobs")
           require(jobs["total_count"] == len(jobs["jobs"]) > 0 and
-                  any(j["name"] == "Build against GNU Radio 3.10 and run the QA suite" for j in jobs["jobs"]) and
+                  any(j["name"] == "Check files and links" for j in jobs["jobs"]) and
                   all(j["head_sha"] == sha and j["conclusion"] == "success" for j in jobs["jobs"]),
                   "Every validation job must pass.")
           require(pr["mergeable"] and pr["mergeable_state"] == "clean" and

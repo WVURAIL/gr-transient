@@ -1,7 +1,7 @@
 # Transient simulation examples
 
 Research notebooks, simulation data, and bench references from Andrew Dyck's 2019 transient project.
-These belong to the radio research collection. Classroom applications are maintained separately.
+Classroom programs are in [dspira-software](https://github.com/WVURAIL/dspira-software).
 
 ## Notebooks
 
@@ -18,7 +18,7 @@ The examples here use portable paths and integer sample counts, with old outputs
 Each notebook runs from top to bottom with current NumPy, SciPy and Matplotlib. The research algorithms have not been validated.
 Dependencies remain unpinned; random seeds and the original environment were not recorded.
 Circular shifts, peak-selection heuristics, and noise estimates need review before scientific use.
-The maintained C++ dedispersion and detect blocks are separate implementations. They do not reproduce these notebooks.
+The [dedispersion block](../../README.md#install-the-dedispersion-block) here and the `detect` block in [lightwork-software](https://github.com/WVURAIL/lightwork-software) are separate C++ code. They do not reproduce these notebooks.
 
 ## Reference data
 
