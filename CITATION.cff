@@ -1,13 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software in your research, please cite it as below."
-title: "Transient search: notebooks and GNU Radio graphs for finding pulsars and fast radio bursts"
+title: "Transient search: notebooks and notes for finding pulsars and fast radio bursts"
 authors:
   - name: "WVU Radio Astronomy Instrumentation Lab"
     website: "https://github.com/WVURAIL"
 repository-code: "https://github.com/WVURAIL/transient-search"
 url: "https://rail.wvu.edu/"
 keywords:
-  - "gnu-radio"
   - "radio-astronomy"
   - "dsp"
   - "pulsars"
