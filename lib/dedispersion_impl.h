@@ -18,13 +18,13 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef INCLUDED_RADIO_ASTRO_DEDISPERSION_IMPL_H
-#define INCLUDED_RADIO_ASTRO_DEDISPERSION_IMPL_H
+#ifndef INCLUDED_TRANSIENT_SEARCH_DEDISPERSION_IMPL_H
+#define INCLUDED_TRANSIENT_SEARCH_DEDISPERSION_IMPL_H
 
-#include <gnuradio/radio_astro/dedispersion.h>
+#include <gnuradio/transient_search/dedispersion.h>
 
 namespace gr {
-  namespace radio_astro {
+  namespace transient_search {
 
     class dedispersion_impl : public dedispersion
     {
@@ -52,8 +52,8 @@ namespace gr {
            gr_vector_void_star &output_items);
     };
 
-  } // namespace radio_astro
+  } // namespace transient_search
 } // namespace gr
 
-#endif /* INCLUDED_RADIO_ASTRO_DEDISPERSION_IMPL_H */
+#endif /* INCLUDED_TRANSIENT_SEARCH_DEDISPERSION_IMPL_H */
 

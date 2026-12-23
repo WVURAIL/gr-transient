@@ -106,8 +106,9 @@ to a maximum of 10e6 samples per second when using 100 DMs. This is due to the P
 ## Archive note (2026)
 
 This directory comes from the `dedisperse` branch, which stayed unmerged from
-October 2019 until the branch audit. The tag **`v2019.10-dedisperse`** holds
-all nine of that branch's commits. The write-up and figures are kept as
+October 2019. The
+[`dedisperse` branch of gr-radio_astro](https://github.com/WVURAIL/gr-radio_astro/tree/dedisperse)
+still holds all nine of its commits. The write-up and figures are kept as
 historical documentation.
 
 The six graphs in [the bench folder](../../examples/transients/bench/) were
@@ -119,9 +120,7 @@ runs in Python 3.
 The rest of the `dedisperse` branch was **not** merged: the `dedispersed` and
 `dedispersion_old` blocks, their SWIG bindings and the `.xml` block
 definitions. It is 3.7-era code that would bring back the pre-3.8 module
-layout: `swig/`, a flat `python/`, and `include/radio_astro/` next to the
-current `include/gnuradio/radio_astro/`. To revive this work, start from
-`v2019.10-dedisperse` and port it. These figures do not correspond to code in
-`main`:
+layout. To revive this work, start from that branch and port it. These figures
+do not correspond to code here:
 
-    git checkout -b dedisperse-port v2019.10-dedisperse
+    git clone --branch dedisperse https://github.com/WVURAIL/gr-radio_astro.git

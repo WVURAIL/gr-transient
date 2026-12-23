@@ -1,10 +1,10 @@
 id: radio_astro_dedispersion
 label: dedispersion
-category: '[radio_astro]'
+category: '[Transient search]'
 
 templates:
-  imports: from gnuradio import radio_astro
-  make: radio_astro.dedispersion(${vec_length}, ${dms}, ${f_obs}, ${bw}, ${t_int}, ${nt})
+  imports: from gnuradio import transient_search
+  make: transient_search.dedispersion(${vec_length}, ${dms}, ${f_obs}, ${bw}, ${t_int}, ${nt})
 
 #  Make one 'parameters' list entry for every parameter you want settable from the GUI.
 #     Keys include:
