@@ -1,0 +1,39 @@
+name: Check transient-search
+on:
+  push:
+    branches-ignore: ['dependabot/**']    # their pull requests run the same checks
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    name: Check files and links
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 scripts/check_repository.py
+      - run: python3 scripts/check_experiments.py
+  graphs:
+    name: Generate the graphs on Ubuntu ${{ matrix.ubuntu }}
+    strategy:
+      fail-fast: false
+      matrix:
+        ubuntu: ["22.04", "24.04", "26.04"]
+    runs-on: ubuntu-24.04
+    container: ubuntu:${{ matrix.ubuntu }}
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - run: apt-get update && apt-get install -y ca-certificates git
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: WVURAIL/gr-rail    # it defines the HDF5 recorder in noise-collection.grc
+          path: gr-rail
+      - name: Install the packages named in the README
+        run: apt-get install -y $(sed -n 's/^sudo apt-get install //p' README.md)
+      - run: python3 scripts/check_graphs.py
+        env:
+          GRC_BLOCKS_PATH: ${{ github.workspace }}/gr-rail/grc
+          QT_QPA_PLATFORM: offscreen
