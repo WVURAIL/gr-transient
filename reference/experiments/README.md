@@ -2,7 +2,7 @@
 
 Use the [recorded event](#recorded-event) to compare a receiver capture with its log without an SDR. The [pulse notebooks](#pulse-notebooks) show how the search and background estimates evolved. The [block designs](#block-designs) preserve the implementations behind earlier experiments.
 
-For an installation, start with the [research library](../../README.md#installing-from-source). The files here stay outside the installed package. All downloads are local to this repository.
+To detect events with a receiver, use the [NSF programs](https://github.com/WVURAIL/dspira-software/tree/main/applications/nsf) in DSPIRA software. The files here stay outside the installed package. All downloads are local to this repository.
 
 ## Recorded event
 
@@ -10,7 +10,7 @@ The [I/Q capture](records/21-02-01T150541_807.eve) and [event log](records/Event
 
 To find this trigger in the log, match `EMJD` in the capture to the first column of the ten-field event row. Its modified Julian date is 59246.628956105204. Event 1 has a peak of 0.012797 and an RMS value of 0.002580 at the precision of the log. The six-field rows record status. A trigger alone does not identify its source.
 
-The separate [hot](records/Hot.hot) and [cold](records/Cold.ast) spectra use a common grid of 2,048 frequencies. Read each data row as channel number, frequency in Hz and measured counts. Both headers identify a bubble-wrap horn and later acquisition times. Keep those samples separate from the pyramid-horn event and the [current observing settings](../../applications/nsf/configuration/).
+The separate [hot](records/Hot.hot) and [cold](records/Cold.ast) spectra use a common grid of 2,048 frequencies. Read each data row as channel number, frequency in Hz and measured counts. Both headers identify a bubble-wrap horn and later acquisition times. Keep those samples separate from the pyramid-horn event and the [current observing settings](https://github.com/WVURAIL/dspira-software/tree/main/applications/nsf).
 
 From the repository root, run the following check with Python 3. It checks the downloads, matches the event time and statistics, and compares both channel grids. It uses the standard library and does not execute the archived programs.
 
@@ -36,7 +36,7 @@ For the recorded calculations, inspect the saved cells with notebook trust disab
 
 [Download the 2019 pulse blocks and bench](pulse-blocks-2019.zip). Compare the two implementations using the original directory names inside the ZIP.
 
-- `gr-transient` contains the July 13 bench, its `dedispersion_oot` block sources and XML definitions, plus selected `gr-howto` examples and tests. The bench runs two inputs through `dedisperse_roll` and `Pulse_Detection`. The [July 17 bench](https://github.com/WVURAIL/radio-research-software/blob/15bb4bb807a49b5737a4b5045db397a7ddb1c81f/examples/transients/bench/legacy_bench.py) uses `radio_astro` to remove the dispersion instead. For a comparison of the designs, see the [bench notes](../../docs/transients/bench-notes.md).
+- `gr-transient` contains the July 13 bench, its `dedispersion_oot` block sources and XML definitions, plus selected `gr-howto` examples and tests. The bench runs two inputs through `dedisperse_roll` and `Pulse_Detection`. The [July 17 bench](https://github.com/WVURAIL/transient-search/blob/15bb4bb807a49b5737a4b5045db397a7ddb1c81f/examples/transients/bench/legacy_bench.py) uses `radio_astro` to remove the dispersion instead. For a comparison of the designs, see the [bench notes](../../docs/transients/bench-notes.md).
 - `gr-radio_astro` contains `Pulse_detection.py` and `Period_Pulse_detection.py` with their Companion definitions. Read the two threshold decisions and the handling of multiple input vectors before porting either block.
 
 The conversion exercises retain the original `10e-26` literal, which evaluates to `1e-25`. Check units and scale factors before using them for calibration.

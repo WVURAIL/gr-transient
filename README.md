@@ -1,77 +1,52 @@
-# Radio research software
+# Transient search
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.14583457.svg)](https://doi.org/10.5281/zenodo.14583457)
+Notebooks, GNU Radio graphs and data for finding pulsars and fast radio bursts (FRBs).
 
-Research applications and GNU Radio blocks for radio astronomy with software-defined receivers.
-This repository was formerly named `gr-radio_astro`.
+Andrew Dyck developed the search at West Virginia University in 2019. Pranav Sanghavi set up and documented the project.
 
-## What belongs here
+![A simulated pulse train with noise, spread out in time by dispersion](docs/images/transients/simulations/dispersed-pulse-with-noise-dm-400.png)
 
-- NSF Integrate and Detect applications for spectral acquisition and event recording.
-- Research blocks for integration, event detection, median filtering, and dedispersion.
-- Transient simulation notebooks, reference data, and bench graphs.
-
-Classroom telescope applications and all twelve DSPIRA processing blocks are in
-[dspira-software](https://github.com/WVURAIL/dspira-software).
-They are installed together from that repository.
-Board designs belong in [dspira-hardware](https://github.com/WVURAIL/dspira-hardware).
-
-The [DSPIRA website](https://rail.wvu.edu/dspira/) provides classroom installation and observing instructions.
-The [LightWork memo series](https://rail.wvu.edu/lightwork/) documents research and instrument development.
-
-## Installing from source
-
-The research package targets GNU Radio 3.10. On Ubuntu 22.04, 24.04 or 26.04, install dependencies:
-
-```sh
-sudo apt-get update
-sudo apt-get install gnuradio-dev gr-osmosdr airspy cmake build-essential pkg-config libboost-all-dev libgmp-dev liborc-0.4-dev libsndfile1-dev python3-dev python3-numpy python3-h5py python3-ephem pybind11-dev python3-pybind11
-```
-
-Clone, build, test, and install:
-
-```sh
-git clone https://github.com/WVURAIL/radio-research-software.git
-cd radio-research-software
-cmake -S . -B build -DPYTHON_EXECUTABLE=/usr/bin/python3
-cmake --build build
-ctest --test-dir build --output-on-failure
-sudo cmake --install build
-sudo ldconfig
-python3 -c "from gnuradio import radio_astro; print(radio_astro.__file__)"
-```
-
-The Python module remains `gnuradio.radio_astro` for compatibility with research applications.
-The repository name does not change the research block identifiers or C++ interface.
-Leave the old repository name unused so that GitHub keeps redirecting it here.
+*A simulated pulse train with noise. Dispersion delays the lower frequencies, and the search has to undo that delay.*
 
 ## Find what you need
 
 | Folder | Contents |
 | --- | --- |
-| [applications/nsf](applications/nsf/) | Spectral acquisition and event recording applications, with shared observing settings |
-| [examples](examples/) | Receiver and vector demonstrations, transient notebooks, reference data, and bench graphs |
-| [python/radio_astro](python/radio_astro/) | Installed Python blocks, astronomy utilities, and native bindings |
-| [lib](lib/) and [include](include/gnuradio/radio_astro/) | Native block implementations and public C++ headers |
-| [grc](grc/) | GNU Radio Companion block definitions |
-| [tests](tests/) | The nine research block QA tests |
-| [scripts](scripts/) | Repository catalog and naming checks |
-| [data](data/) | Timestamped telescope spectra |
-| [docs](docs/) | Research notes, figures, migration guidance, and history |
-| [reference](reference/) | Historical observations, research code, timing configuration and uninstalled Python utilities |
+| [examples/transients](examples/transients/) | Notebooks that simulate and search for a pulsar, the 2019 samples, and [graphs for GNU Radio 3.10](examples/transients/bench/) |
+| [docs/transients](docs/transients/) | How the search works, with [figures](docs/images/) and the [first notebooks](docs/transients/early-notebooks-2019/) |
+| [reference/experiments](reference/experiments/) | A recorded event from 2021, and the original notebooks and block designs |
+| [docs/rfi](docs/rfi/buckhannon-field-test-2018/), [docs/interferometry](docs/interferometry/) | Pranav Sanghavi's 2018 notes on radio interference, telescope beams and interferometry |
+| [lib](lib/), [python](python/), [grc](grc/) | A dedispersion block for GNU Radio, in C++ |
 
-Start with the [NSF application catalog](applications/nsf/README.md) or the [example catalog](examples/README.md).
-Some historical flowgraphs require retired blocks or an older GNU Radio environment.
-Their catalogs distinguish these references from the tested library.
+You can [read the notebooks online](https://rail.wvu.edu/dspira/research-examples/) without installing anything.
+They are research code, and the search has not been validated.
 
-See [organization and naming](docs/organization.md) for conventions and the old-to-new file map.
+## Install the dedispersion block
 
-## History
+The notebooks and graphs above do not need this block. It is for your own graphs in GNU Radio 3.10 on Ubuntu 22.04, 24.04 or 26.04.
 
-The [research archive](reference/experiments/README.md) connects a 2021 I/Q capture to its event log.
-It also includes original calibration spectra, saved pulsar notebooks and earlier GNU Radio block designs.
-Each source file has a recorded revision and SHA-256 checksum.
+```sh
+sudo apt-get update
+sudo apt-get install gnuradio-dev cmake build-essential git python3-yaml
+```
 
-Earlier import records and branch notes remain available in Git history.
-Old tags preserve earlier environments, including the GNU Radio 3.8 releases.
-The published DOI and original notices remain unchanged.
+```sh
+git clone https://github.com/WVURAIL/transient-search.git
+cd transient-search
+cmake -S . -B build -DPYTHON_EXECUTABLE=/usr/bin/python3
+cmake --build build
+ctest --test-dir build --output-on-failure
+sudo cmake --install build
+python3 -c "from gnuradio import transient_search; print(transient_search.__file__)"
+```
+
+The block appears in GNU Radio Companion under **Transient search**.
+Its identifier is still `radio_astro_dedispersion`, so graphs saved with `gr-radio_astro` open here too.
+
+## Related repositories
+
+- [dspira-software](https://github.com/WVURAIL/dspira-software): telescope programs for classrooms, including Glen Langston's programs for hydrogen spectra and event detection
+- [gr-transient](https://github.com/WVURAIL/gr-transient): Andrew Dyck's original 2019 project, kept as it was
+- [gr-radio_astro](https://github.com/WVURAIL/gr-radio_astro): the older GNU Radio package that the dedispersion block comes from
+
+The [repository notes](docs/organization.md) explain file names and earlier paths.

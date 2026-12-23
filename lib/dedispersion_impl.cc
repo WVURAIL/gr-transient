@@ -28,7 +28,7 @@
 #include "dedispersion_impl.h"
 
 namespace gr {
-  namespace radio_astro {
+  namespace transient_search {
 
     dedispersion::sptr
     dedispersion::make(int vec_length, float dms, float f_obs, float bw, float t_int, int nt)
@@ -112,6 +112,6 @@ namespace gr {
       return 0;
     }
 
-  } /* namespace radio_astro */
+  } /* namespace transient_search */
 } /* namespace gr */
 
