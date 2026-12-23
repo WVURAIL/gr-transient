@@ -648,8 +648,8 @@ blocks:
     coordinate: [296, 208]
     rotation: 0
     state: enabled
-- name: radio_astro_hdf5_sink_0
-  id: radio_astro_hdf5_sink
+- name: rail_hdf5_sink_0
+  id: rail_hdf5_sink
   parameters:
     affinity: ''
     alias: ''
@@ -696,7 +696,7 @@ connections:
 - [blocks_stream_to_vector_2_0, '0', dedisperse_noise, '0']
 - [blocks_throttle_0, '0', blocks_stream_to_vector_1_1, '0']
 - [blocks_vector_to_stream_0_1, '0', blocks_throttle_0, '0']
-- [dedisperse_noise, '0', radio_astro_hdf5_sink_0, '0']
+- [dedisperse_noise, '0', rail_hdf5_sink_0, '0']
 - [fft_vxx_0_0, '0', blocks_multiply_conjugate_cc_0_0, '0']
 - [fft_vxx_0_0, '0', blocks_multiply_conjugate_cc_0_0, '1']
 
