@@ -36,5 +36,7 @@ jobs:
           mkdir -p /tmp/graphs
           for graph in dual-stream-detection full-detection-flowgraph pipeline-comparison spectrometer-bench; do
             grcc -o /tmp/graphs "examples/transients/bench/$graph.grc"
+            test -s "/tmp/graphs/$(echo "$graph" | tr - _).py"
           done
-          test "$(ls /tmp/graphs/*.py | wc -l)" -eq 4
+        env:
+          QT_QPA_PLATFORM: offscreen
