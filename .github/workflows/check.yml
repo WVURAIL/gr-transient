@@ -1,4 +1,4 @@
-name: Check transient-search
+name: Check the new-site branch
 on:
   push:
   pull_request:

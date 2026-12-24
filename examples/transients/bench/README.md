@@ -1,7 +1,7 @@
 # Notebooks for the bench tests
 
 In 2019 Andrew Dyck compared the pulse search in GNU Radio with the same steps in Python.
-These two notebooks belong to that comparison. The GNU Radio graphs are in [gr-rail](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail/examples/transient).
+These two notebooks belong to that comparison. The GNU Radio graphs are in [gr-rail](https://github.com/WVURAIL/gr-radio_astro/tree/new-site/examples/transient).
 
 | Notebook | What it is |
 | --- | --- |

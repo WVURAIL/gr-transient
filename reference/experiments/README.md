@@ -2,7 +2,7 @@
 
 Use the [recorded event](#recorded-event) to compare a receiver capture with its log without an SDR. The [pulse notebooks](#pulse-notebooks) show how the search and background estimates evolved. The [block designs](#block-designs) preserve the implementations behind earlier experiments.
 
-To detect events with a receiver, use Glen Langston's programs in [gr-rail](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail/examples/nsf). All downloads are local to this repository.
+To detect events with a receiver, use Glen Langston's programs in [gr-rail](https://github.com/WVURAIL/gr-radio_astro/tree/new-site/examples/nsf). All downloads are local to this repository.
 
 ## Recorded event
 
@@ -10,7 +10,7 @@ The [I/Q capture](records/21-02-01T150541_807.eve) and [event log](records/Event
 
 To find this trigger in the log, match `EMJD` in the capture to the first column of the ten-field event row. Its modified Julian date is 59246.628956105204. Event 1 has a peak of 0.012797 and an RMS value of 0.002580 at the precision of the log. The six-field rows record status. A trigger alone does not identify its source.
 
-The separate [hot](records/Hot.hot) and [cold](records/Cold.ast) spectra use a common grid of 2,048 frequencies. Read each data row as channel number, frequency in Hz and measured counts. Both headers identify a bubble-wrap horn and later acquisition times. Keep those samples separate from the pyramid-horn event and the [current observing settings](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail/examples/nsf).
+The separate [hot](records/Hot.hot) and [cold](records/Cold.ast) spectra use a common grid of 2,048 frequencies. Read each data row as channel number, frequency in Hz and measured counts. Both headers identify a bubble-wrap horn and later acquisition times. Keep those samples separate from the pyramid-horn event and the [current observing settings](https://github.com/WVURAIL/gr-radio_astro/tree/new-site/examples/nsf).
 
 From the repository root, run the following check with Python 3. It checks the downloads, matches the event time and statistics, and compares both channel grids. It uses the standard library and does not execute the archived programs.
 
