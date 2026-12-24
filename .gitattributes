@@ -1,0 +1,14 @@
+# Keep text files as LF regardless of the local core.autocrlf setting.
+* text=auto eol=lf
+
+# Binary files: no line-ending conversion.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.zip binary
+*.gz  binary
+*.bin binary
+
+# Preserve native line endings and trailing field padding in original instrument records.
+reference/experiments/records/* -text -whitespace

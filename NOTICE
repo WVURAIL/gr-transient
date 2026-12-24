@@ -1,0 +1,25 @@
+Transient search contains material from WVURAIL/gr-transient and WVURAIL/gr-radio_astro
+with several file-level license notices.
+Most of these specify GPL version 3 or later. Two programs in
+reference/experiments/receiver-experiments.zip specify GPL-3.0. The GPL-3.0 text
+in LICENSE is supplied for the GPL-covered portions of the repository; it does
+not replace the notices in individual files. Those file-level notices remain the
+authoritative terms for their contents.
+
+The historical Buckhannon field-test record in docs/rfi/buckhannon-field-test-2018
+and its plots in docs/images/rfi/buckhannon-field-test-2018 retain their source
+attributions and notices. See that record's README.md for the template license
+and original licensing status. Their inclusion does not apply the software's
+GPL license to these historical documents.
+
+The historical memos and notebook in docs/interferometry, imported from the same
+memo series, likewise retain their source attributions and notices. See each
+record's README.md for the template license, the GPL-2.0 course material in the
+notebook, and original licensing status. Their inclusion does not apply the
+software's GPL license to these historical documents.
+
+The early transient notebooks in docs/transients/early-notebooks-2019 and their
+plots in docs/images/transients/early-notebooks-2019, imported from
+gr-transient, likewise retain their source attributions. See that record's
+README.md and examples/transients/SOURCE-NOTICE.txt. Their inclusion does not
+apply the software's GPL license to these historical documents.
