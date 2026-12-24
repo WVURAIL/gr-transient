@@ -1,6 +1,10 @@
-# Transient search
+# Finding pulsars and fast radio bursts
 
-Notebooks, notes and records for finding pulsars and fast radio bursts (FRBs).
+Notebooks, notes and records of a search for pulsars and fast radio bursts (FRBs).
+
+**Who it is for:** students and researchers who want to see how such a search works. The notebooks use simulated signals, so you need no telescope. This is research code, and the search has not been validated.
+
+**Where to read it:** [rail.wvu.edu/dspira/research-examples](https://rail.wvu.edu/dspira/research-examples/) shows the notebooks without installing anything.
 
 Andrew Dyck developed the search at West Virginia University in 2019. Pranav Sanghavi set up and documented the project.
 
@@ -16,9 +20,6 @@ Andrew Dyck developed the search at West Virginia University in 2019. Pranav San
 | [docs/transients](docs/transients/) | How the search works, with [figures](docs/images/) and the [first notebooks](docs/transients/early-notebooks-2019/) |
 | [reference/experiments](reference/experiments/) | A recorded event from 2021, and the original notebooks and block designs |
 | [docs/rfi](docs/rfi/buckhannon-field-test-2018/), [docs/interferometry](docs/interferometry/) | Pranav Sanghavi's 2018 notes on radio interference, telescope beams and interferometry |
-
-You can [read the notebooks online](https://rail.wvu.edu/dspira/research-examples/) without installing anything.
-They are research code, and the search has not been validated.
 
 ## Get the files
 
@@ -42,9 +43,26 @@ Then run all cells. Each notebook needs about 10 GB of memory.
 
 To run the search in GNU Radio, use the [flowgraphs in gr-rail](https://github.com/WVURAIL/gr-radio_astro/tree/new-site/examples/transient).
 
-## Related work
+## Which repository do you need?
 
-- [gr-rail](https://github.com/WVURAIL/gr-radio_astro/tree/new-site): the lab's GNU Radio blocks and programs, with the [2019 pulse search as flowgraphs](https://github.com/WVURAIL/gr-radio_astro/tree/new-site/examples/transient) and the simulated data
-- [gr-transient](https://github.com/WVURAIL/gr-transient): Andrew Dyck's original 2019 project, kept as it was on the `main` branch of this repository
+The lab's telescope projects are in eight repositories, one for each purpose:
 
+| You want to | Repository |
+| --- | --- |
+| Teach a class with ready activities and worksheets | [cra](https://github.com/WVURAIL/cra/tree/new-site) |
+| Take the whole course, from signals to observations | [dspira](https://github.com/WVURAIL/dspira/tree/new-site) |
+| Build a horn telescope and observe with it | [dspira-lessons](https://github.com/WVURAIL/dspira-lessons/tree/new-site) |
+| Run the telescope software, or use its GNU Radio blocks | [gr-radio_astro](https://github.com/WVURAIL/gr-radio_astro/tree/new-site), where the package is called gr-rail |
+| Make the telescope's amplifier | [os_radio_astro_hw](https://github.com/WVURAIL/os_radio_astro_hw/tree/new-site) |
+| Read what other telescope builders made and measured | [lightwork](https://github.com/WVURAIL/lightwork/tree/new-site) |
+| See how a search for pulsars works | **This one** |
+| Change the website itself | [rail.wvu.github.io](https://github.com/WVURAIL/rail.wvu.github.io) |
+
+[This chart](https://github.com/WVURAIL/rail.wvu.github.io/blob/main/.github/REPOSITORIES.md) shows how they are related.
+
+gr-rail, in gr-radio_astro, has the [2019 pulse search as flowgraphs](https://github.com/WVURAIL/gr-radio_astro/tree/new-site/examples/transient) and the simulated data.
+
+## Two versions
+
+This is the `new-site` branch, with the current version. The [`main` branch](https://github.com/WVURAIL/gr-transient) keeps Andrew Dyck's original 2019 project as it was.
 The [repository notes](docs/organization.md) explain file names and earlier paths.
