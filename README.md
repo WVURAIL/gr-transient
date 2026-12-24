@@ -1,8 +1,8 @@
 # Finding pulsars and fast radio bursts
 
-A notebook that simulates a pulsar and finds it, an explanation of the search, and results from 2019.
+Two notebooks about finding pulsars, an explanation of the search, and results from 2019.
 
-**Who it is for:** students and researchers who want to see how a search for pulsars and fast radio bursts (FRBs) works. The notebook uses a simulated signal, so you need no telescope. This is research code, and the search has not been validated.
+**Who it is for:** students and researchers who want to see how a search for pulsars and fast radio bursts (FRBs) works. Both notebooks use simulated signals, so you need no telescope. This is research code, and the search has not been validated.
 
 **GNU Radio:** the blocks and flowgraphs of this search are in [gr-radio_astro](https://github.com/WVURAIL/gr-radio_astro/tree/new-site/examples/transient), on its branch `new-site`.
 
@@ -16,19 +16,24 @@ A notebook that simulates a pulsar and finds it, an explanation of the search, a
 
 | File | What it holds |
 | --- | --- |
+| [Recover a periodic pulse](notebooks/pulse-folding.ipynb) | A short exercise in aligning channels, folding pulses and averaging complex spectra |
 | [Pulsar simulation](notebooks/pulsar-simulation.ipynb) | The notebook. It makes the signal of a pulsar and looks for it |
 | [How the search works](docs/how-the-search-works.md) | The same search step by step, in Python and in GNU Radio |
 | [Results from 2019](docs/results.md) | A real pulsar, three simulated ones, and an observation with the 40-foot telescope in Green Bank |
 | [Radio interference in Buckhannon (PDF)](docs/rfi-test-buckhannon-2018.pdf) | Pranav Sanghavi's measurement at three places in Buckhannon, West Virginia, on March 29, 2018 |
 
-## Run the notebook
+## Run the notebooks
+
+For a short introduction, start with [Recover a periodic pulse](notebooks/pulse-folding.ipynb). The calculations need only NumPy. See the [observing notes](notebooks/README.md) for instructions and tests.
+
+### Run the 2019 simulation
 
 On Ubuntu 22.04, 24.04 or 26.04:
 
 ```sh
 sudo apt-get update
 sudo apt-get install git jupyter-notebook python3-scipy python3-matplotlib
-git clone https://github.com/WVURAIL/transient-search.git
+git clone --branch new-site https://github.com/WVURAIL/transient-search.git
 cd transient-search
 jupyter notebook notebooks/pulsar-simulation.ipynb
 ```
