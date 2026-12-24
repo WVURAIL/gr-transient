@@ -1,0 +1,22 @@
+[
+ {
+  "number": 2,
+  "title": "Recover the 40-foot telescope recordings (testfile.h5, testfile2.h5)",
+  "state": "open",
+  "author": "djgormley",
+  "created": "2026-10-23T17:46:35Z",
+  "closed": null,
+  "labels": [],
+  "text": "The historical notebook [Pulsar_detection_40ft.ipynb](https://github.com/WVURAIL/radio-research-software/blob/1c2f2e2aab7117c9347a9714ee5ff5bf06e6a7e8/examples/Pulsar_detection_python/Pulsar_detection_40ft.ipynb) (2019-08-19) reads two local HDF5 recordings from the 40-foot telescope, `testfile.h5` and `testfile2.h5`, that were never committed and are not in any preserved repository.\n\nIf you have a copy, attach it here or share a download link. The DSPIRA [historical experiments page](https://rail.wvu.edu/dspira/history/experiments/) links to this issue."
+ },
+ {
+  "number": 1,
+  "title": "Recover the observed-pulsar recording (5434_003_chB.sdf)",
+  "state": "open",
+  "author": "djgormley",
+  "created": "2026-10-23T17:46:34Z",
+  "closed": null,
+  "labels": [],
+  "text": "The historical notebook [Pulsar_Detection_Pipeline.ipynb](https://github.com/WVURAIL/radio-research-software/blob/e66fd1b86dcfb2cd8ecabf04437fdede4280c90b/examples/transient_jupyter_pipeline/Pulsar_Detection_Pipeline.ipynb) (2019-09-30) reads a local recording, `5434_003_chB.sdf`, that was never committed and is not in any preserved repository.\n\nIf you have a copy, attach it here or share a download link. The DSPIRA [historical experiments page](https://rail.wvu.edu/dspira/history/experiments/) links to this issue."
+ }
+]
