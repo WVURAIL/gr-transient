@@ -1,0 +1,7 @@
+Andrew Dyck wrote this search for pulsars and fast radio bursts in 2019 at West Virginia
+University: the notebook, the flowgraphs and blocks that are now in gr-radio_astro, and
+the notes and plots. Pranav Sanghavi set up the project and wrote the report
+docs/rfi-test-buckhannon-2018.pdf. Dylan Gormley edited the notebook and the documents in 2026.
+
+License: GNU General Public License, version 3 (LICENSE). It does not cover the report by
+Pranav Sanghavi, which has no license of its own.
