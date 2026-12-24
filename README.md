@@ -6,6 +6,8 @@ Notebooks, notes and records of a search for pulsars and fast radio bursts (FRBs
 
 **Where to read it:** [rail.wvu.edu/dspira/research-examples](https://rail.wvu.edu/dspira/research-examples/) shows the notebooks without installing anything.
 
+**Related:** gr-rail, in [gr-radio_astro](https://github.com/WVURAIL/gr-radio_astro/tree/new-site/examples/transient), has the 2019 pulse search as flowgraphs, and the simulated data.
+
 Andrew Dyck developed the search at West Virginia University in 2019. Pranav Sanghavi set up and documented the project.
 
 ![A simulated pulse train with noise, spread out in time by dispersion](docs/images/transients/simulations/dispersed-pulse-with-noise-dm-400.png)
@@ -45,22 +47,20 @@ To run the search in GNU Radio, use the [flowgraphs in gr-rail](https://github.c
 
 ## Which repository do you need?
 
-The lab's telescope projects are in eight repositories, one for each purpose:
+Each part of the lab's telescope projects has a page on the website and a repository:
 
-| You want to | Repository |
-| --- | --- |
-| Teach a class with ready activities and worksheets | [cra](https://github.com/WVURAIL/cra/tree/new-site) |
-| Take the whole course, from signals to observations | [dspira](https://github.com/WVURAIL/dspira/tree/new-site) |
-| Build a horn telescope and observe with it | [dspira-lessons](https://github.com/WVURAIL/dspira-lessons/tree/new-site) |
-| Run the telescope software, or use its GNU Radio blocks | [gr-radio_astro](https://github.com/WVURAIL/gr-radio_astro/tree/new-site), where the package is called gr-rail |
-| Make the telescope's amplifier | [os_radio_astro_hw](https://github.com/WVURAIL/os_radio_astro_hw/tree/new-site) |
-| Read what other telescope builders made and measured | [lightwork](https://github.com/WVURAIL/lightwork/tree/new-site) |
-| See how a search for pulsars works | **This one** |
-| Change the website itself | [rail.wvu.github.io](https://github.com/WVURAIL/rail.wvu.github.io) |
+| You want to | On the website | Repository |
+| --- | --- | --- |
+| Teach a class with ready activities and worksheets | [For teachers](https://rail.wvu.edu/dspira/teach/) | [cra](https://github.com/WVURAIL/cra/tree/new-site) |
+| Learn the subject, from signals to observations | [Course](https://rail.wvu.edu/dspira/course/) | [dspira](https://github.com/WVURAIL/dspira/tree/new-site) |
+| Build a horn telescope and observe with it | [Build a telescope](https://rail.wvu.edu/dspira/start/) | [dspira-lessons](https://github.com/WVURAIL/dspira-lessons/tree/new-site) |
+| Run the telescope software, or use its GNU Radio blocks | [Telescope software](https://rail.wvu.edu/dspira/software/) | [gr-radio_astro](https://github.com/WVURAIL/gr-radio_astro/tree/new-site), where the package is called gr-rail |
+| Make the telescope's amplifier | [Amplifier](https://rail.wvu.edu/dspira/hardware/) | [os_radio_astro_hw](https://github.com/WVURAIL/os_radio_astro_hw/tree/new-site) |
+| Read what other telescope builders made and measured | [LightWork memos](https://rail.wvu.edu/lightwork/) | [lightwork](https://github.com/WVURAIL/lightwork/tree/new-site) |
+| See how a search for pulsars works | [Pulsar search](https://rail.wvu.edu/dspira/research-examples/) | **This one** |
+| Change the website itself | [rail.wvu.edu](https://rail.wvu.edu/) | [rail.wvu.github.io](https://github.com/WVURAIL/rail.wvu.github.io) |
 
-[This chart](https://github.com/WVURAIL/rail.wvu.github.io/blob/main/.github/REPOSITORIES.md) shows how they are related.
-
-gr-rail, in gr-radio_astro, has the [2019 pulse search as flowgraphs](https://github.com/WVURAIL/gr-radio_astro/tree/new-site/examples/transient) and the simulated data.
+[This picture](https://github.com/WVURAIL/rail.wvu.github.io/blob/main/.github/REPOSITORIES.md) shows how they fit together.
 
 ## Two versions
 
