@@ -3,9 +3,16 @@
 Run [pulse-folding.ipynb](pulse-folding.ipynb) to see how a delay between
 radio channels affects a measured pulse. The exercise generates 32 channels
 of noisy power samples and compares three trial dispersion measures. It
-then estimates the period and folds the aligned samples by phase. A short
-interferometer example shows why averaging complex values can give a very
-different result from averaging their amplitudes.
+then estimates the period and folds the aligned samples by phase.
+
+Two short experiments follow the period measurement.
+
+- Give each channel the same one-sided tail. Alignment recovers the
+  broadened pulse with its area intact. Change the decay time and see
+  which part of the delay remains.
+- Compare two receivers during three matched integrations. The two
+  auto spectra let you distinguish cancellation across channels from
+  a loss of power in one receiver.
 
 From the repository root, with NumPy and Jupyter installed, run
 
@@ -40,9 +47,11 @@ original captures and their metadata together outside this repository.
   irregular times and weights each observed sample equally. It returns
   both the phase-bin means and the sample counts.
 - For complex visibilities, `band_mean` keeps real and imaginary components.
-  Inspect the phase only where the amplitude is meaningful. Apply the
-  same function separately to auto spectra to compare their band means.
-  The calculation assumes the selected channels can be averaged together.
+  Use the same times, channel order and masks in both auto spectra and
+  the cross spectrum. The example assumes the selected channels can be
+  averaged together. Check the phase convention before comparing receivers.
+  The normalized amplitude can be zero even when both powers are positive.
+  If either power is zero, the ratio is undefined.
 
 ## Where the exercise came from
 
@@ -55,7 +64,7 @@ in the lab collection.
 
 | 2018 source | Idea carried forward |
 | --- | --- |
-| `Simple_dedispersion.ipynb` and `Data_Simulation_Dedispersion.ipynb` | Test channel delays at several DMs. Trim the edges to avoid circular wrap. |
+| `Simple_dedispersion.ipynb` and `Data_Simulation_Dedispersion.ipynb` | Test channel delays at several DMs, avoid circular wrap and compare pulse shapes before and after broadening. |
 | `Folding_pulsar.ipynb` and `Data_Dedispersion.ipynb` | Build a broadband series and average by phase using observed times. |
 | `Pulsar detection.py` | Inspect periodicity in a Fourier spectrum after combining frequency channels. |
 | Two `sun transit anilyzer.py` scripts from the interferometer and heat-sink trials | Average complex spectra per integration, then examine amplitude, phase and auto spectra. |

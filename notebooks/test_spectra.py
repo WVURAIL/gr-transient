@@ -1,5 +1,9 @@
 """Run from this directory with python3 -m unittest."""
 
+from contextlib import redirect_stdout
+from io import StringIO
+import json
+from pathlib import Path
 import unittest
 
 import numpy as np
@@ -62,6 +66,43 @@ class TestSpectra(unittest.TestCase):
             fold([0], [1], 1, 0)
         with self.assertRaises(ValueError):
             power_spectrum([1, 2], 0)
+
+
+class TestPulseExercise(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        path = Path(__file__).with_name("pulse-folding.ipynb")
+        cls.run_data = {}
+        cases = {"setup", "pulse", "align-data", "period", "profiles",
+                 "tail", "visibility", "auto-power"}
+        with redirect_stdout(StringIO()), np.errstate(divide="raise", invalid="raise"):
+            for cell in json.loads(path.read_text(encoding="utf-8"))["cells"]:
+                if cell["cell_type"] == "code" and cell["id"] in cases:
+                    exec("".join(cell["source"]), cls.run_data)
+
+    def test_injected_period_and_coverage(self):
+        self.assertAlmostEqual(self.run_data["recovered"], 0.064)
+        np.testing.assert_array_equal(self.run_data["counts"], np.full(32, 128))
+
+    def test_tail_survives_alignment_without_wrap(self):
+        d = self.run_data
+        narrow, pulse = d["narrow"], d["restored"]
+        self.assertEqual(len(pulse), len(narrow) + len(d["response"]) - 1)
+        self.assertAlmostEqual(pulse.sum(), narrow.sum())
+        self.assertGreater(pulse.argmax(), narrow.argmax())
+        self.assertLess(pulse.max(), narrow.max())
+        self.assertGreater(pulse[-1], 0)
+        for i, start in enumerate(d["lag"]):
+            expected = np.pad(pulse, (start, d["lag"].max() - start))
+            np.testing.assert_allclose(d["single"][:, i], expected)
+
+    def test_cancellation_and_missing_power(self):
+        d = self.run_data
+        np.testing.assert_allclose(d["auto_a"], [16, 16, 0])
+        np.testing.assert_allclose(d["auto_b"], [0.25, 0.25, 0.25])
+        np.testing.assert_allclose(d["cross_mean"], [2j, 0, 0])
+        np.testing.assert_allclose(d["rho"], [1j, 0, np.nan])
+        np.testing.assert_allclose(d["angle"], [np.pi / 2, np.nan, np.nan])
 
 
 if __name__ == "__main__":
