@@ -33,7 +33,7 @@ On Ubuntu 22.04, 24.04 or 26.04:
 ```sh
 sudo apt-get update
 sudo apt-get install git jupyter-notebook python3-scipy python3-matplotlib
-git clone --branch new-site https://github.com/WVURAIL/transient-search.git
+git clone https://github.com/WVURAIL/transient-search.git
 cd transient-search
 jupyter notebook notebooks/pulsar-simulation.ipynb
 ```
