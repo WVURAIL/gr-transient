@@ -68,21 +68,64 @@ class TestSpectra(unittest.TestCase):
             power_spectrum([1, 2], 0)
 
 
+def run_exercise(period=None):
+    """Run the calculation cells of the notebook, with another period if given."""
+    path = Path(__file__).with_name("pulse-folding.ipynb")
+    data = {}
+    cases = {"setup", "pulse", "align-data", "period", "profiles",
+             "tail", "visibility", "auto-power"}
+    with redirect_stdout(StringIO()), np.errstate(divide="raise", invalid="raise"):
+        for cell in json.loads(path.read_text(encoding="utf-8"))["cells"]:
+            if cell["cell_type"] == "code" and cell["id"] in cases:
+                source = "".join(cell["source"])
+                if period is not None:
+                    source = source.replace("period = 0.064", f"period = {period}")
+                exec(source, data)
+    if period is not None and data["period"] != period:
+        raise ValueError("The setup cell no longer sets period = 0.064")
+    return data
+
+
 class TestPulseExercise(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        path = Path(__file__).with_name("pulse-folding.ipynb")
-        cls.run_data = {}
-        cases = {"setup", "pulse", "align-data", "period", "profiles",
-                 "tail", "visibility", "auto-power"}
-        with redirect_stdout(StringIO()), np.errstate(divide="raise", invalid="raise"):
-            for cell in json.loads(path.read_text(encoding="utf-8"))["cells"]:
-                if cell["cell_type"] == "code" and cell["id"] in cases:
-                    exec("".join(cell["source"]), cls.run_data)
+        cls.run_data = run_exercise()
 
     def test_injected_period_and_coverage(self):
         self.assertAlmostEqual(self.run_data["recovered"], 0.064)
         np.testing.assert_array_equal(self.run_data["counts"], np.full(32, 128))
+
+    def test_period_between_fourier_bins(self):
+        # 4.096 s holds 81.92 periods of 50 ms, so the strongest bin is 82.
+        d = run_exercise(0.050)
+        self.assertEqual(d["harmonic"], 1)
+        self.assertAlmostEqual(d["recovered"], 4.096 / 82)
+        self.assertAlmostEqual(d["drift"], 0.08)
+        self.assertTrue(0.25 < d["peak_phase"] < 0.25 + 0.08)
+
+    def test_strongest_bin_can_be_a_harmonic(self):
+        # 4.096 s holds 64.504 periods of 63.5 ms and 21.333 periods of 192 ms.
+        # The second harmonic is near bin 129 and the third is on bin 64.
+        for period, harmonic, recovered in ((0.0635, 2, 8.192 / 129), (0.192, 3, 0.192)):
+            with self.subTest(period=period):
+                d = run_exercise(period)
+                self.assertEqual(d["harmonic"], harmonic)
+                self.assertAlmostEqual(d["recovered"], recovered)
+
+    def test_whole_millisecond_periods(self):
+        # Every cell must run. For these periods the strongest bin is the
+        # one nearest a harmonic, so it misses by at most half a bin.
+        for ms in range(20, 201):
+            with self.subTest(period_ms=ms):
+                d = run_exercise(ms / 1000)
+                miss = abs(d["peak_hz"] - d["harmonic"] * 1000 / ms)
+                self.assertLessEqual(miss, d["hz"][1] / 2)
+
+    def test_empty_phase_bins(self):
+        # With a period of 16 samples some of the 32 phase bins get no sample.
+        d = run_exercise(0.016)
+        self.assertEqual(d["counts"].min(), 0)
+        self.assertLess(abs(d["peak_phase"] - 0.25), 0.05)
 
     def test_tail_survives_alignment_without_wrap(self):
         d = self.run_data

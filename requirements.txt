@@ -1,0 +1,6 @@
+# Packages for notebooks/pulse-folding.ipynb and its tests.
+# NumPy does the calculations, Matplotlib draws the plots and
+# Jupyter Notebook opens and runs the notebook.
+matplotlib
+notebook
+numpy

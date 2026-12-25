@@ -7,14 +7,19 @@ then estimates the period and folds the aligned samples by phase.
 
 Two short experiments follow the period measurement.
 
-- Give each channel the same one-sided tail. Alignment recovers the
-  broadened pulse with its area intact. Change the decay time and see
-  which part of the delay remains.
+- Give each channel the same one-sided tail. Aligning the channels
+  undoes the delay between them and leaves the tail in place. The
+  recovered pulse is lower and wider than the original, with the same
+  area. Change the decay time and the tail changes, but the delay does
+  not. The same tail in every channel is a simplification. A real
+  scattering tail grows toward low frequency, roughly as frequency to
+  the power -4.
 - Compare two receivers during three matched integrations. The two
   auto spectra let you distinguish cancellation across channels from
   a loss of power in one receiver.
 
-From the repository root, with NumPy and Jupyter installed, run
+From the repository root, with the packages in
+[requirements.txt](../requirements.txt) installed, run
 
 ```sh
 cd notebooks
@@ -58,9 +63,10 @@ original captures and their metadata together outside this repository.
 WVU RAIL's 2018 lab work supplied the questions behind this new Python 3
 example. The source notebooks do not establish individual authorship.
 The 2018 scripts use a workstation account in the author field. The
-exercise uses newly written code and synthetic data. The original
-notebooks, receiver settings, saved outputs and measurements remain
-in the lab collection.
+exercise uses newly written code and synthetic data. This folder holds
+teaching versions. The 2018 notebooks and scripts named in the table
+below are not in this repository. Send questions to
+[rail@wvu.edu](mailto:rail@wvu.edu).
 
 | 2018 source | Idea carried forward |
 | --- | --- |
