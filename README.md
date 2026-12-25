@@ -16,7 +16,7 @@ Two notebooks about finding pulsars, an explanation of the search, and results f
 
 | File | What it holds |
 | --- | --- |
-| [Recover a periodic pulse](notebooks/pulse-folding.ipynb) | A short exercise in aligning channels, folding pulses and averaging complex spectra |
+| [Recover a periodic pulse](notebooks/pulse-folding.ipynb) | Align and fold a pulse, explore a one-sided tail and compare the signals from two receivers |
 | [Pulsar simulation](notebooks/pulsar-simulation.ipynb) | The notebook. It makes the signal of a pulsar and looks for it |
 | [How the search works](docs/how-the-search-works.md) | The same search step by step, in Python and in GNU Radio |
 | [Results from 2019](docs/results.md) | A real pulsar, three simulated ones, and an observation with the 40-foot telescope in Green Bank |
